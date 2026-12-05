@@ -74,8 +74,21 @@ export function Navbar() {
     if (!brand || !cover) return;
 
     const mm = gsap.matchMedia();
+    const INTRO_QUERY = "(min-width: 992px) and (prefers-reduced-motion: no-preference)";
 
-    mm.add("(min-width: 992px) and (prefers-reduced-motion: no-preference)", () => {
+    /* **The intro is a page-load moment, so it plays at most once, and only
+       if the page loaded at desktop width** (2026-12-04 fix). `matchMedia`
+       re-runs its callback every time the query starts matching again, so
+       resizing (or toggling DevTools' device mode) from mobile back to
+       desktop replayed the sequence on a scrolled page: the wordmark jumped
+       to the viewport's centre at 2.6x and was left floating over the
+       footer. The query is still used, so a resize *during* the intro
+       reverts it cleanly. */
+    let introDone = !window.matchMedia(INTRO_QUERY).matches;
+
+    mm.add(INTRO_QUERY, () => {
+      if (introDone) return;
+      introDone = true;
       const parts = [".nav__star", ".nav__logo", ".nav__brand-lead", ".nav__brand-accent"];
       // The hero headline's reveal used to ride this timeline; it moved to
       // Hero.tsx (2026-10-20) and now waits for the preloader to lift, because

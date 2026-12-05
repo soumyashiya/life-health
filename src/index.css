@@ -281,6 +281,19 @@ select {
   color: inherit;
 }
 
+/* iOS Safari zooms the whole page in when a text field under 16px takes focus,
+   and the reader has to pinch back out — the site's fields ran 14.4–15.2px.
+   Mobile widths only, so the desktop type scale is untouched. Checkboxes and
+   radios are excluded: they never trigger the zoom and font-size would only
+   disturb their layout. */
+@media (max-width: 991px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 img,
 svg,
 video {

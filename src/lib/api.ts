@@ -513,8 +513,13 @@ export type ApiOrderRow = {
 
 export function getOrdersByEmail(email: string) {
   const q = new URLSearchParams({ email }).toString();
+  /* The service now requires the signed-in user's token here (it answers
+     `401 {"error":"Missing token"}` without one), although both API docs in
+     the repo still list this endpoint as unauthenticated. URL and response
+     shape are unchanged — only the header is added. */
   return apiFetch<{ orders: ApiOrderRow[] }>(
     `/api/user-orders/by-email?${q}`,
+    { auth: true },
   );
 }
 

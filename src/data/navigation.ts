@@ -4,13 +4,22 @@ import {
   researchAreaHref,
   researchAreaProducts,
 } from "./research";
-import labFacility from "../assets/liora-healthcare-lab-facility-dubai.jpeg";
-import purityImg from "../assets/hplc-verified-peptide-purity.jpg";
-import learnImg from "../assets/nav/learn.webp";
-import supportImg from "../assets/nav/support.webp";
-import aboutImg from "../assets/about/hero-lattice.webp";
-import faqImg from "../assets/faq-seo.webp";
-import contactImg from "../assets/quick-support.avif";
+/* Thumbnails re-pointed 2026-12-04 (requested: better nav). The old set was
+   the dark-theme stock — gold molecules, a cyan lattice, a junk-food FAQ
+   still — and read as a different site inside the burgundy dropdown. Every
+   row now uses the site's own current photography. */
+import standardsImg from "../assets/science/delivery-still.webp";
+import aboutImg from "../assets/about/holding-box-burgundy.webp";
+import trackImg from "../assets/about/delivered-burgundy.webp";
+import faqImg from "../assets/faq/portrait-latest.webp";
+import contactImg from "../assets/contact/reta-20.webp";
+/* "Lab reports" was a crop of a published Janoshik scan — honest, but the row
+   renders at 48px, where a page of 8pt type is a grey smudge rather than a
+   document. It is now a square crop of the site's own `science/purity-still`
+   (Tirzepatide 40mg, a lot that DOES carry `labAnalysis`): a loupe over a
+   chromatogram reads as a report at thumbnail size. `report-thumb.webp` stays
+   on disk, unused. */
+import reportImg from "../assets/nav/report-loupe.webp";
 
 /**
  * Information architecture for the header.
@@ -82,6 +91,8 @@ export type NavRow = {
   meta: string;
   image: string;
   href: string;
+  /** `object-position` for the square thumb, when the subject is off-centre. */
+  imagePosition?: string;
 };
 
 export const researchRows: NavRow[] = researchAreas.map((area) => {
@@ -122,7 +133,7 @@ export const shopPanel = {
   rows: shopRows,
   /* Rendered as a compact wrapped row, not six more thumbnails — the panel has
      to stay short enough to scan. */
-  groupLabel: "Shop by research area",
+  groupLabel: "Shop by line",
   groupLinks: researchLinks,
   allLink: {
     label: "Shop all products",
@@ -141,30 +152,24 @@ export const learnPanel = {
   rows: [
     {
       id: "standards",
-      label: "Our standards",
-      meta: "How we work",
-      image: labFacility,
-      href: "#/science?s=standards",
-    },
-    {
-      id: "purity",
-      label: "Verified purity",
-      meta: "HPLC + mass spec",
-      image: purityImg,
-      href: "#/science?s=purity",
+      label: "Science",
+      meta: "How we source, test and pack",
+      image: standardsImg,
+      href: "#/science",
     },
     {
       id: "reports",
       label: "Lab reports",
-      meta: "Every published lot",
-      image: learnImg,
+      meta: `${projects.filter((p) => "labAnalysis" in p && p.labAnalysis).length} published reports`,
+      image: reportImg,
       href: "#/science?s=reports",
     },
     {
       id: "about",
       label: "About us",
-      meta: "Who we supply",
+      meta: "Our story",
       image: aboutImg,
+      imagePosition: "70% center",
       href: "#/about",
     },
   ] satisfies NavRow[],
@@ -181,9 +186,9 @@ export const supportPanel = {
   rows: [
     {
       id: "track",
-      label: "Track order",
-      meta: "By order number",
-      image: supportImg,
+      label: "Track an order",
+      meta: "With your order number",
+      image: trackImg,
       href: "#/track",
     },
     {
@@ -191,12 +196,13 @@ export const supportPanel = {
       label: "FAQ",
       meta: "Shipping, storage, payment",
       image: faqImg,
+      imagePosition: "center 30%",
       href: "#faq",
     },
     {
       id: "contact",
       label: "Contact us",
-      meta: "Email or WhatsApp",
+      meta: "A person replies, usually same day",
       image: contactImg,
       href: "#contact",
     },

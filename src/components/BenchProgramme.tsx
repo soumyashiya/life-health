@@ -77,7 +77,10 @@ export function BenchProgramme() {
     /* `id="bench"` is a real anchor — the footer's Laboratory column links to
        it, the way the reference links to its own `/bench` page. */
     <section id="bench" className="bench" ref={root} aria-labelledby="bench-title">
-      <div className="container bench__inner">
+      {/* Deliberately NOT `.container`: that caps at 88rem and centres, which
+          drifts from the header above ~1440. `.bench` carries the shared page
+          line instead — same move `.aboutband` and `.faq` made. */}
+      <div className="bench__inner">
         <div className="bench__copy">
           <span className="bench__eyebrow mono">{benchCopy.eyebrow}</span>
 

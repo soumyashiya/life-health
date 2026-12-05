@@ -32,9 +32,57 @@ import { projects, whyUs } from "./site";
    **No open compliance item**, the same as the About set: the pack is stocked,
    so the alts name it; the printed copy is the real artwork; nobody ingests
    anything and nothing reads as treatment. */
-import heroPack from "../assets/science/hero-pack.webp";
-import verifiedImg from "../assets/science/verified.webp";
-import paperworkImg from "../assets/science/paperwork.webp";
+/* ⚠ RE-SHOT AGAIN 2026-12-01 (Higgsfield gpt_image_2_6, requested: better
+   images in the site's burgundy/sand styling, using the product folder).
+   Three editorial still lifes, no people, each generated with that lot's
+   `products/*-beige.webp` packshot as the image reference — Retatrutide 20mg
+   (hero), Tirzepatide 40mg (purity), Glow 70mg (closing). All stocked, so the
+   alts name them. The printed copy was checked at 1:1 and comes through
+   faithfully (doses, storage line, strengths); the GMP seal ring is garbled
+   near-text, which is also true of the client's own artwork. The 10-21 set
+   described above stays on disk, unused. */
+/* Hero replaced again the same day (requested: "banner image is not good"):
+   the three-lot range on travertine blocks, a 21:9 plate generated with all
+   three packshots as references and the group prompted into the right
+   third, so the right-anchored cover crop keeps it clear of the headline. */
+/* ⚠ THE PURITY AND CLOSING IMAGES ARE CLIENT DROPS AS OF 2026-12-04
+   (requested) — `science/verified.jpeg` and `science/paper work.jpeg`, saved
+   into the assets folder under those names and converted at 1400w/q82 to
+   `verified-latest.webp` (1400x930) and `paperwork-latest.webp` (1400x1044).
+   The jpegs stay beside them untouched as the source of truth, the usual
+   convention; `purity-still.webp` / `delivery-still.webp` stay on disk, unused,
+   and `delivery-still.webp` is STILL the Learn dropdown's thumbnail
+   (`data/navigation.ts`), so neither is orphaned.
+
+   Both are on palette — burgundy wall, warm window light, no clinical framing —
+   and both picture **stocked** lots, so the alts name the pack. Two things were
+   checked at 1:1 against the real artwork in `products/*-beige.webp`, and the
+   second is open:
+
+   - **The NAD+ plate is faithful.** Seal, strapline, `1,000 mg`, the storage and
+     subcutaneous lines all match the client's own carton exactly.
+   - **⚠ THE BPC-157 & TB-500 PACK WAS RE-RENDERED, AND ITS COPY IS WRONG.** The
+     pen label reads *"Solution for injection in pro-filled oco"* (real:
+     *"in pre-filled pen"*), the spine reads *ALLTIVI* (real: *ALLUVI*), and the
+     blue seal reads **GOOD MANUFACTURING PRACTICE · ALLUVI CERTIFIED** where
+     that lot's real seal reads *PHARMACEUTICAL EXCELLENCE · QUALITY RESULTS*.
+     The GMP seal is real **on the NAD+ carton**, so it is not invented from
+     nothing — but it is a certification mark this pack does not carry, it is
+     legible at the size the card renders, and "never fabricate certifications"
+     is the rule it lands on. Raised when the drop came in; client-directed.
+     **To close it:** composite the real `products/bpc-tb-500-40mg-beige.webp`
+     face onto the plate (the Billboard / DocBand homography method), or ask for
+     the plate to be re-shot around the real carton.
+   - **Also worth knowing: the purity plate pictures NAD+ 1000mg (`p5`), the one
+     lot in the catalogue with NO `labAnalysis`.** Section 02 is the testing
+     section and the plate includes a sealed certificate, so the page now
+     illustrates "verified purity" with the only product that has no published
+     report. Nothing in the copy claims otherwise — the 2026-12-04 pass already
+     cut this page back to "each tested lot" — but a lot that carries a report
+     (`p1`, `p2`, `p3`, `p4`, `p6`) would say it better. */
+import heroPack from "../assets/science/hero-range.webp";
+import verifiedImg from "../assets/science/verified-latest.webp";
+import paperworkImg from "../assets/science/paperwork-latest.webp";
 
 /**
  * Content for the Science page.
@@ -64,14 +112,14 @@ export const scienceHero = {
      research-use-only position is untouched (it is printed on every lot in
      section 03 and on every product page). */
   title: "Read the report before you buy.",
-  lead: "Every lot in the shop is tested by an independent lab and listed with its own certificate — purity, batch number and the full compound breakdown, published exactly as it came back.",
+  lead: "Each tested lot is listed with its own certificate from an independent lab: purity, batch number and the full compound breakdown, published exactly as it came back.",
   image: heroPack,
   /* The alt NAMES the lot, which is only allowed because the pack in frame is
      a stocked one and its artwork is the real catalogue render — see the
      import block. On the bands picturing a carton the shop does not stock, the
      alt must name no compound. */
   imageAlt:
-    "A customer holding a Retatrutide 20mg carton up to the light in a sunlit room.",
+    "Retatrutide 20mg, Tirzepatide 40mg and Glow 70mg cartons on travertine blocks, with a Glow pen in front.",
   /* Added 2026-10-21 with the storefront pass. Both resolve: the reports
      section is on this page, `#/shop` is the collection page. The page is the
      evidence layer, so the primary action is to READ a report — the shop link
@@ -84,7 +132,7 @@ export const scienceHero = {
      analyst, and what every certificate carries. No claim here needs evidence
      the page does not already show. */
   marks: [
-    "Independent analysis on every lot",
+    "Independent lab analysis",
     "Batch-specific certificate",
     "Published as received",
   ],
@@ -96,22 +144,22 @@ export const standards = [
   {
     number: "01",
     title: "Verified sourcing",
-    body: "Materials come from manufacturers held to strict testing, handling and documentation requirements on every production run.",
+    body: "Every kit comes from ALLUVI Healthcare through our authorised partnership, so each lot can be traced back to its maker.",
   },
   {
     number: "02",
     title: "Controlled processes",
-    body: "Repeatable, documented handling so each unit matches the one before it — the point of a reference material is that it does not drift.",
+    body: "Each lot is made to one fixed spec and fill, so a reorder matches the unit you had before. A reference material is only useful if it doesn't drift.",
   },
   {
     number: "03",
     title: "Sealed packaging",
-    body: "Tamper-evident research kits, with cold-chain packing where the compound requires refrigeration.",
+    body: "Tamper-evident kits, kept refrigerated and shipped in an insulated mailer with a cold pack.",
   },
   {
     number: "04",
-    title: "Retained samples",
-    body: "A reference sample is kept from every lot, so a result can be cross-checked against the material it came from.",
+    title: "Published as received",
+    body: "Reports go up exactly as the lab sends them, original scan included, so the figures you read are the lab's own.",
   },
 ];
 
@@ -123,7 +171,8 @@ export const standards = [
  */
 export const purityMethod = {
   image: verifiedImg,
-  imageAlt: "A Retatrutide 20mg carton on a sunlit table, sealed and unopened.",
+  imageAlt:
+    "An ALLUVI NAD+ 1000mg carton on a desk in window light, with a brass magnifier resting on an analysis report showing a chromatogram trace.",
   steps: [
     {
       label: "Reverse-phase HPLC",
@@ -151,7 +200,7 @@ export const purityMethod = {
 export const teamPanel = {
   image: paperworkImg,
   imageAlt:
-    "A customer at a sunlit desk with a Retatrutide 20mg carton and the batch paperwork.",
+    "Hands lifting an ALLUVI BPC-157 & TB-500 40mg carton out of a foil-lined shipping box packed with two cold packs.",
 };
 
 /**

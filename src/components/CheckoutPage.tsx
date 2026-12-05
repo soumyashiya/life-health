@@ -485,54 +485,57 @@ export function CheckoutPage() {
           onClick={() => navigate({ name: "home" })}
           aria-hidden
         />
-        <div className="order-modal__card">
-          <button
-            type="button"
-            className="order-modal__close"
-            aria-label="Close"
-            onClick={() => navigate({ name: "home" })}
-          >
-            ×
-          </button>
-          <div className="order-modal__icon" aria-hidden>
-            <svg viewBox="0 0 60 60" fill="none">
-              <circle
-                cx="30"
-                cy="30"
-                r="27"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                opacity="0.35"
-              />
-              <path
-                d="M19 30.5 27 38 42 22"
-                stroke="currentColor"
-                strokeWidth="2.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </div>
-          <span className="mono eyebrow">Order confirmed</span>
-          <h2 id="order-modal-title" className="order-modal__title">
-            Thank you, {placed.address.firstName}
-          </h2>
+        {/* Receipt layout (2026-12-04, requested: better styling): a burgundy
+            masthead with the tick, the confirmation and the close control,
+            then the order facts as tiles, the same family as the product
+            page's certificate sheet. */}
+        <div className="order-modal__card order-modal__card--receipt">
+          <header className="order-modal__head">
+            <button
+              type="button"
+              className="order-modal__close"
+              aria-label="Close"
+              onClick={() => navigate({ name: "home" })}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+            <div className="order-modal__icon" aria-hidden>
+              <svg viewBox="0 0 60 60" fill="none">
+                <circle cx="30" cy="30" r="28" fill="currentColor" />
+                <path
+                  d="M19 30.5 27 38 42 22"
+                  stroke="var(--brand-primary)"
+                  strokeWidth="3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </div>
+            <span className="mono order-modal__eyebrow">Order confirmed</span>
+            <h2 id="order-modal-title" className="order-modal__title">
+              Thank you, {placed.address.firstName}
+            </h2>
+          </header>
+
+          <div className="order-modal__body">
           <p className="order-modal__lede">
             Your order has been received and is being processed. A confirmation
-            has been sent to {placed.contact.email}.
+            has been sent to <strong>{placed.contact.email}</strong>.
           </p>
 
           <dl className="order-modal__meta">
-            <div>
-              <dt className="mono">Reference</dt>
+            <div className="order-modal__fact order-modal__fact--ref">
+              <dt className="mono">Order reference</dt>
               <dd className="mono">{placed.ref}</dd>
             </div>
-            <div>
+            <div className="order-modal__fact">
               <dt className="mono">Total</dt>
-              <dd>{formatUsd(placed.total)}</dd>
+              <dd className="order-modal__total">{formatUsd(placed.total)}</dd>
             </div>
-            <div>
-              <dt className="mono">Address</dt>
+            <div className="order-modal__fact">
+              <dt className="mono">Ship to</dt>
               <dd>
                 {placed.address.city}
                 {placed.address.city && placed.address.country ? ", " : ""}
@@ -556,6 +559,7 @@ export function CheckoutPage() {
             >
               Back to home
             </button>
+          </div>
           </div>
         </div>
       </div>

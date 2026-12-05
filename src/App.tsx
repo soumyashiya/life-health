@@ -48,6 +48,35 @@ function AppShell() {
 
   const isHome = view.name === "home";
 
+  /* ⚠ THE HOME VIEW'S BANDS DO NOT MOUNT UNTIL HOME HAS BEEN SHOWN ONCE.
+     **This is the fix for the blank-storefront outage**, and it is a latch, not
+     a toggle: once home has been seen it stays `true`, so the existing
+     "home stays mounted, hidden, to protect its pins" behaviour is completely
+     unchanged for anyone who arrives on home and then navigates away.
+
+     What it fixes. On a *hard load* of any non-home route the home view used to
+     mount hidden and its ~15 bands each built their ScrollTriggers against
+     elements with no layout box. `ScrollTrigger.init` walks every existing
+     trigger (`while (i-- > 0)`, `i` captured once as `_triggers.indexOf(self)`)
+     and force-refreshes any whose `end` is falsy — which, with no layout box, is
+     all of them. One of those nested refreshes mutates `_triggers`, the captured
+     index falls out of range, and `_triggers[i].end` throws
+     `Cannot read properties of undefined (reading 'end')` with nothing to catch
+     it. React unmounted and `#root` was left empty, so **every direct link into
+     the site rendered a blank page**. Soft navigation never hit it, which is why
+     clicking through always looked fine — reproduce with a reload, not a click.
+
+     `safeRefreshScrollTriggers` does not cover this: it guards the *refresh*
+     calls, and the throw comes from a trigger being **created**. Guarding the
+     creation sites instead would mean touching every band, and any band added
+     later would reintroduce it. Not mounting a view that cannot be measured is
+     the same decision the project already makes for pins below 992px.
+
+     Deliberately keyed off "has been home", not off `ready`: the preloader can
+     complete on a non-home route too. */
+  const [homeSeen, setHomeSeen] = useState(isHome);
+  if (isHome && !homeSeen) setHomeSeen(true); // during render; never in an effect (set-state-in-effect is linted)
+
   // Keep ScrollTrigger from firing pins while the home view is hidden.
   useEffect(() => {
     document.body.classList.toggle("is-product-view", !isHome);
@@ -115,6 +144,11 @@ function AppShell() {
           and still correct — it simply has no targets. Images drift instead,
           on the about band's scrubbed parallax. */}
       <main className="view view--home" hidden={!isHome} aria-hidden={!isHome}>
+        {/* Gated on `homeSeen` — see the latch above. The `<main>` itself always
+            renders so the home anchors' container exists and nothing else in the
+            tree has to care. */}
+        {homeSeen && (
+          <>
         <Hero ready={ready} />
         {/* Quiet credential strip spanning the hero's two cards */}
         <TrustBar />
@@ -298,6 +332,8 @@ function AppShell() {
             `newsletterCopy.offer`. */}
         <NewsletterBand />
         <Contact />
+          </>
+        )}
       </main>
       {view.name === "shop" && (
         <main className="view view--page">

@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { gsap } from "gsap";
-import { projects } from "../data/site";
+import { projects, site } from "../data/site";
 import { useRouter } from "../hooks/useRouter";
+import { getLenis } from "../hooks/useSmoothScroll";
 import { useCart } from "../hooks/useCart";
 import { productsKlymeStatusByName } from "../lib/api";
 
@@ -31,10 +33,15 @@ export function ProductDetail({ id }: Props) {
   const [certOpen, setCertOpen] = useState(false);
   const [analysisOpen, setAnalysisOpen] = useState(false);
   const root = useRef<HTMLDivElement | null>(null);
+  const sheetTrigger = useRef<HTMLButtonElement | null>(null);
+  const sheetPanel = useRef<HTMLDivElement | null>(null);
+  const sheetClose = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setActiveImageIdx(0);
     setActiveTab("package");
+    // Open the lab analysis automatically every time a product page with lab
+    // data is opened; the on-page trigger reopens it after it is closed.
     const hasLab = !!(product && "labAnalysis" in product && product.labAnalysis);
     setAnalysisOpen(hasLab);
     setCertOpen(false);
@@ -99,11 +106,46 @@ export function ProductDetail({ id }: Props) {
     window.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    /* Lenis keeps scrolling through `overflow: hidden` (see PartnerModal). */
+    const lenis = getLenis();
+    lenis?.stop();
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
+      lenis?.start();
     };
   }, [certOpen, analysisOpen]);
+
+  /* Certificate sheet: focus moves in on open, Tab stays inside, and focus
+     returns to the trigger on close (unless the full report took over). */
+  useEffect(() => {
+    if (!analysisOpen) return;
+    sheetClose.current?.focus();
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab" || !sheetPanel.current) return;
+      const items = sheetPanel.current.querySelectorAll<HTMLElement>(
+        'button, a[href], [tabindex]:not([tabindex="-1"])'
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onTab);
+    const trigger = sheetTrigger.current;
+    return () => {
+      document.removeEventListener("keydown", onTab);
+      if (trigger && !document.querySelector(".cert-modal")) {
+        trigger.focus({ preventScroll: true });
+      }
+    };
+  }, [analysisOpen]);
 
   const labAnalysis = useMemo(
     () =>
@@ -194,12 +236,20 @@ export function ProductDetail({ id }: Props) {
                   alt={product.title}
                 />
               </div>
-              <span className="pdp__media-tag pdp__media-tag--tl">
-                Verified supply
-              </span>
-              <span className="pdp__media-tag pdp__media-tag--br">
-                Sealed & tested
-              </span>
+              {/* Only over the plain packshot. The detail and lifestyle frames
+                  carry their own headline and bullet list, so these corner tags
+                  land on composed copy there — "Sealed & tested" sat across the
+                  carton artwork, and the top-left tag crowds the headline. */}
+              {activeImageIdx === 0 && (
+                <>
+                  <span className="pdp__media-tag pdp__media-tag--tl">
+                    Verified supply
+                  </span>
+                  <span className="pdp__media-tag pdp__media-tag--br">
+                    Sealed & tested
+                  </span>
+                </>
+              )}
             </figure>
             {gallerySources.length > 1 && (
               <div className="pdp__thumbs" role="tablist" aria-label="Product images">
@@ -245,16 +295,28 @@ export function ProductDetail({ id }: Props) {
 
             {labAnalysis && (
               <>
-                <button
-                  type="button"
-                  className="pdp__cert-link"
-                  onClick={() => setCertOpen(true)}
-                  data-cursor
-                  aria-haspopup="dialog"
-                >
-                  <span className="pdp__cert-link-dot" aria-hidden />
-                  View Janoshik Analytical Report
-                </button>
+                <div className="pdp__cert-actions">
+                  <button
+                    type="button"
+                    className="pdp__cert-link"
+                    onClick={() => setCertOpen(true)}
+                    data-cursor
+                    aria-haspopup="dialog"
+                  >
+                    <span className="pdp__cert-link-dot" aria-hidden />
+                    View Janoshik Analytical Report
+                  </button>
+                  <button
+                    ref={sheetTrigger}
+                    type="button"
+                    className="pdp__cert-link pdp__cert-link--quiet"
+                    onClick={() => setAnalysisOpen(true)}
+                    data-cursor
+                    aria-haspopup="dialog"
+                  >
+                    Read the batch certificate
+                  </button>
+                </div>
 
                 <section className="lab" aria-label="Lab analysis">
                   <header className="lab__head">
@@ -279,8 +341,13 @@ export function ProductDetail({ id }: Props) {
                       </div>
                     )}
                   </dl>
+                  {/* The cells carry their column heading as `data-label` and the
+                      ARIA roles are restated: ≤480px the CSS stacks each row into
+                      a label/value block, and `display: block` strips a table's
+                      implicit semantics. Three columns cannot fit a phone — the
+                      wrap was a 170px sideways-scrolling window at 320. */}
                   <div className="lab__table-wrap">
-                    <table className="lab__table">
+                    <table className="lab__table" role="table">
                       <thead>
                         <tr>
                           <th scope="col">Compound</th>
@@ -288,12 +355,16 @@ export function ProductDetail({ id }: Props) {
                           <th scope="col">Verified Content</th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody role="rowgroup">
                         {labAnalysis.compounds.map((c) => (
-                          <tr key={c.name}>
-                            <td>{c.name}</td>
-                            <td>{c.concentration}</td>
-                            <td>{c.verified}</td>
+                          <tr key={c.name} role="row">
+                            <td role="cell" data-label="Compound">{c.name}</td>
+                            <td role="cell" data-label="Concentration">
+                              {c.concentration}
+                            </td>
+                            <td role="cell" data-label="Verified content">
+                              {c.verified}
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -454,107 +525,116 @@ export function ProductDetail({ id }: Props) {
         </footer>
       </div>
 
-      {analysisOpen && labAnalysis && (
-        <div
-          className="analysis-modal"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Janoshik lab analysis for ${product.title}`}
-          onClick={() => setAnalysisOpen(false)}
-        >
+      {analysisOpen && labAnalysis &&
+        createPortal(
+        <div className="lab-sheet" onClick={() => setAnalysisOpen(false)}>
           <div
-            className="analysis-modal__panel"
+            ref={sheetPanel}
+            className="lab-sheet__paper"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="lab-sheet-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              className="analysis-modal__close"
-              onClick={() => setAnalysisOpen(false)}
-              aria-label="Close lab analysis"
-            >
-              ×
-            </button>
-
-            <div className="analysis-modal__icon" aria-hidden>
-              <svg
-                viewBox="0 0 24 24"
-                width="24"
-                height="24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.75"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+            {/* Restyled 2026-12-01 (requested: better modal styling): a
+                burgundy masthead carrying the close control, the product and
+                its batch, then the three figures as tiles — purity leads,
+                since it is the number the sheet exists for. */}
+            <header className="lab-sheet__head">
+              <div className="lab-sheet__ref">
+                <span className="lab-sheet__issuer">{site.name}</span>
+                <h2 id="lab-sheet-title" className="lab-sheet__title">
+                  Certificate summary
+                </h2>
+              </div>
+              <button
+                ref={sheetClose}
+                type="button"
+                className="lab-sheet__close"
+                onClick={() => setAnalysisOpen(false)}
+                aria-label="Close certificate summary"
               >
-                <path d="M9 3h6" />
-                <path d="M10 3v6.5L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3" />
-                <path d="M7.5 14h9" />
-              </svg>
-            </div>
+                <svg viewBox="0 0 24 24" aria-hidden>
+                  <path d="M6 6l12 12M18 6L6 18" />
+                </svg>
+              </button>
+              <p className="lab-sheet__product">{product.title}</p>
+              <span className="lab-sheet__batch">
+                Batch {labAnalysis.batchNumber}
+              </span>
+            </header>
 
-            <h2 className="analysis-modal__title">Janoshik Third-Party Lab Analysis</h2>
-            <p className="analysis-modal__sub">
-              Independently tested and verified by {labAnalysis.lab}.
-            </p>
-
-            <dl className="analysis-modal__meta">
-              <div className="analysis-modal__meta-item">
-                <dt>Batch Number</dt>
-                <dd>{labAnalysis.batchNumber}</dd>
-              </div>
-              <div className="analysis-modal__meta-item">
-                <dt>Fill Volume</dt>
-                <dd>{labAnalysis.fillVolume}</dd>
-              </div>
+            <div className="lab-sheet__body">
+            <dl className="lab-sheet__facts">
               {labAnalysis.purity && (
-                <div className="analysis-modal__meta-item analysis-modal__meta-item--accent">
+                <div className="lab-sheet__fact lab-sheet__fact--key">
                   <dt>Purity</dt>
                   <dd>{labAnalysis.purity}</dd>
                 </div>
               )}
+              <div className="lab-sheet__fact">
+                <dt>Fill volume</dt>
+                <dd>{labAnalysis.fillVolume}</dd>
+              </div>
+              <div className="lab-sheet__fact">
+                <dt>Batch</dt>
+                <dd>{labAnalysis.batchNumber}</dd>
+              </div>
             </dl>
 
-            <div className="analysis-modal__table-wrap">
-              <table className="analysis-modal__table">
-                <thead>
-                  <tr>
-                    <th scope="col">Compound</th>
-                    <th scope="col">Concentration</th>
-                    <th scope="col">Verified Content</th>
+            {/* Same stacking contract as the lab card's table — see the note
+                there. The sheet is narrower still (a 321px body at 375), so it
+                was the surface that actually overflowed, by 14px at 320. */}
+            <table className="lab-sheet__table" role="table">
+              <caption className="lab-sheet__caption">Compounds assayed</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Compound</th>
+                  <th scope="col">Concentration</th>
+                  <th scope="col">Verified content</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                {labAnalysis.compounds.map((c) => (
+                  <tr key={c.name} role="row">
+                    <th scope="row" role="rowheader">{c.name}</th>
+                    <td role="cell" data-label="Concentration">
+                      {c.concentration}
+                    </td>
+                    <td role="cell" data-label="Verified content">
+                      {c.verified}
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {labAnalysis.compounds.map((c) => (
-                    <tr key={c.name}>
-                      <td>{c.name}</td>
-                      <td>{c.concentration}</td>
-                      <td>{c.verified}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
 
-            <p className="analysis-modal__note">
+            <p className="lab-sheet__note">
               Concentration is measured per ml; verified content reflects the
               total assayed mass across the stated fill volume.
             </p>
 
-            <button
-              type="button"
-              className="analysis-modal__cta"
-              onClick={() => {
-                setAnalysisOpen(false);
-                setCertOpen(true);
-              }}
-            >
-              View Full Janoshik Report
-            </button>
+            <footer className="lab-sheet__foot">
+              <span>Analysed independently by {labAnalysis.lab}</span>
+              <button
+                type="button"
+                className="lab-sheet__report"
+                onClick={() => {
+                  setAnalysisOpen(false);
+                  setCertOpen(true);
+                }}
+              >
+                View full report <span aria-hidden>→</span>
+              </button>
+            </footer>
+            </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
 
-      {certOpen && labAnalysis && (
+      {certOpen && labAnalysis &&
+        createPortal(
         <div
           className="cert-modal"
           role="dialog"
@@ -616,7 +696,8 @@ export function ProductDetail({ id }: Props) {
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

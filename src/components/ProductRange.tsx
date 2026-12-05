@@ -90,6 +90,10 @@ export function ProductRange() {
     if (!rail) return;
 
     const measure = () => {
+      /* A hidden home view (another route showing) lays the rail out at
+         0px, and `scrollWidth / 0` is Infinity — which `Array.from` for the
+         dots throws on, taking the whole app down. Skip until it has a box. */
+      if (rail.clientWidth === 0) return;
       const max = rail.scrollWidth - rail.clientWidth;
       const total = Math.max(1, Math.round(rail.scrollWidth / rail.clientWidth));
       setPages(total);

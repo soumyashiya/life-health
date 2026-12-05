@@ -224,12 +224,16 @@
 
 .announce__link {
   color: inherit;
-  text-underline-offset: 0.25em;
-  text-decoration-thickness: 1px;
+  font-weight: 600;
+  opacity: 0.85;
+  transition: opacity 0.3s var(--ease-out);
 }
 
+/* Knockout mono type on the bar's fill, so opacity is the only move that reads
+   on it — the two decoration-thickness rules this replaces were dead anyway,
+   `a { text-decoration: none }` in index.css had already killed the underline. */
 .announce__link:hover {
-  text-decoration-thickness: 2px;
+  opacity: 1;
 }
 
 .announce__close {
@@ -698,24 +702,20 @@
   transition: opacity 0.3s var(--ease-out);
 }
 
-.nav__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right center;
-  transition: transform 0.45s var(--ease-out);
+/* Hover/active is a colour change, never a rule under the word (2026-12-04,
+   requested: no underlines on links anywhere). The scrolled bar takes the
+   burgundy from `.nav__link:hover` above; over the hero the links are white on
+   the burgundy panel, where burgundy would vanish — so that state softens the
+   white instead. Keep both: one colour cannot serve both grounds. */
+.nav__link:focus-visible,
+.nav__link.is-active {
+  color: var(--color-accent);
 }
 
-.nav__link:hover::after,
-.nav__link:focus-visible::after,
-.nav__link.is-active::after {
-  transform: scaleX(1);
-  transform-origin: left center;
+.nav.is-transparent .nav__link:hover,
+.nav.is-transparent .nav__link:focus-visible,
+.nav.is-transparent .nav__link.is-active {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* The icons read as one group, then a clear step to the CTA and another to the
@@ -971,8 +971,11 @@
   flex: 0 0 auto;
   overflow: hidden;
   border-radius: 0.7rem;
-  background: var(--color-bg);
-  border: 1px solid var(--color-outline-soft);
+  /* The product packshots' own beige, so a 4:3 frame cropped into the
+     square never shows a white edge; the hairline was the dark theme's
+     white-alpha outline, i.e. invisible on the light panel. */
+  background: #e4dace;
+  border: 1px solid var(--brand-border);
 }
 
 .mega__thumb img {
@@ -1715,11 +1718,13 @@
      left margin. */
   /* A tight right inset — the reference's headline runs to about 94% of the
      panel, which it cannot do against a matching left/right margin. */
-  /* The left value is `--gutter` so the header can align to it — `.nav__row`
-     reads the same token. Hard-coding the clamp here again would let the two
-     drift the next time one is touched. */
+  /* The left value is `--gutter + --nav-pad-x`, the same tokens `.nav__row`
+     reads, so the headline starts exactly under the header's logo
+     (2026-12-04, requested). It was `--gutter` alone, which left the
+     headline `--nav-pad-x` (~23px at 1440) left of the logo once the bar
+     moved out a step on 10-17. */
   padding: clamp(7rem, 14vh, 10rem) clamp(1.25rem, 2.5vw, 2.5rem)
-    clamp(1.75rem, 4vh, 2.75rem) var(--gutter);
+    clamp(1.75rem, 4vh, 2.75rem) calc(var(--gutter) + var(--nav-pad-x));
 }
 
 .hero__content {
@@ -2065,15 +2070,24 @@
   .hero {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
+    /* The bar sits over the band, and stacked the photograph is the first
+       card — so without this the wordmark and the icon chips landed on her
+       face (2026-12-01, reported as "hero not responsive"). The extra top
+       padding puts the bar on the white page above the card instead; the
+       transparent bar is already ink-on-white at this width. */
+    padding-top: calc(var(--hero-pad-y) + 4.5rem);
   }
   .hero__visual {
     order: -1;
-    height: clamp(19rem, 46svh, 26rem);
+    height: clamp(14rem, 34svh, 26rem);
   }
   /* A short, wide card is capped by `max-height`, so she is sized by height
      here — give her a little more width to work with. */
   .hero__model {
     --hero-figure: 116%;
+    /* Headroom: the cut-out is trimmed tight to her hair, so at 100% the
+       crown touched the card edge and read as cropped. */
+    max-height: 94%;
   }
   /* Re-centred and sized to fit the card's width: off-centre and oversized it
      runs off the edge and the mark reads as a clipped fragment. */
@@ -2087,7 +2101,7 @@
      let the stacked hero drift a few px off the header and the bands below it
      the moment the gutter was widened. */
   .hero__panel {
-    padding: clamp(2.5rem, 6vw, 3.5rem) var(--gutter) clamp(2.5rem, 6vw, 3.5rem);
+    padding: clamp(2.5rem, 6vw, 3.5rem) var(--gutter) clamp(2.5rem, 6vw, 3.5rem) calc(var(--gutter) + var(--nav-pad-x));
   }
   .hero__content {
     max-width: 38rem;
@@ -2118,6 +2132,51 @@
   }
   .hero__shelf-item {
     width: clamp(4rem, 22vw, 5.5rem);
+  }
+}
+
+/* At 320 the nowrap proof label ran 4px past the panel. It is on its own row
+   here, so it may shrink and wrap without crowding the shelf. */
+@media (max-width: 374px) {
+  .hero__proof {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+  .hero__proof-text {
+    white-space: normal;
+  }
+}
+
+/* Phones held sideways and folded foldables (short and wide, 2026-12-01).
+   Stacked, the hero ran ~800px on a ~390px-tall screen and the photo card
+   shrank to a strip. Side by side — the desktop composition — both cards
+   fit in about one and a half screens. The bar still sits on the white page
+   above the cards, from the ≤991 rule. */
+@media (max-width: 991px) and (min-width: 600px) and (orientation: landscape) and (max-height: 600px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+  .hero__visual {
+    order: 0;
+    height: auto;
+    min-height: 16rem;
+  }
+  .hero__panel {
+    padding: 1.75rem var(--gutter) 1.5rem calc(var(--gutter) + var(--nav-pad-x));
+    gap: 1.25rem;
+  }
+  .hero__title {
+    font-size: clamp(1.75rem, 4.2vw, 2.75rem);
+  }
+  .hero__content {
+    gap: 1rem;
+  }
+  .hero__foot {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .hero__shelf {
+    display: none;
   }
 }
 
@@ -2417,7 +2476,7 @@
     padding: 0 2.5rem 2.5rem 0;
   }
   .about__stats {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .about__stat {
     flex-direction: row;
@@ -3180,6 +3239,17 @@
   }
 }
 
+/* The line is `nowrap`, and at 375 it sits ~4px over its box — which the
+   `padding-inline` slack on `.anim__line` absorbs. At 320 it runs 15px past the
+   viewport instead, far more than the slack, so the mask cuts the italic
+   "Asked" off. Wrapping is released for that range only: 375 and up keep the
+   one-line heading they are designed around. */
+@media (max-width: 374px) {
+  .faq__line {
+    white-space: normal;
+  }
+}
+
 /* Portrait on a burgundy ground — rounded, with a soft lift off the cream. */
 .faq__figure {
   position: relative;
@@ -3213,9 +3283,8 @@
 
 /* The reference's underlined text link. */
 .faq__more {
-  padding: 0 0 0.2rem;
+  padding: 0;
   border: 0;
-  border-bottom: 1px solid currentColor;
   background: none;
   font: inherit;
   font-size: 0.875rem;
@@ -3356,7 +3425,11 @@
   height: 150vmax;
   margin: -75vmax 0 0 -75vmax;
   border-radius: 50%;
-  background: #e6e5e1;
+  /* **Must match `.footer`'s fill** — the wipe runs straight into the footer and
+     any difference draws a seam across the join. Moved off `#e6e5e1` with it on
+     2026-12-01. The `mix-blend-mode: difference` type above is unaffected: it is
+     correct per pixel against whatever this value is. */
+  background: var(--brand-sand);
   z-index: -1;
   /* Hidden until the scrub starts — GSAP sets this from 0, and the inline
      default keeps it invisible on first paint too. */
@@ -3498,8 +3571,6 @@
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--contact-fg);
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid currentColor;
   transition: opacity 0.3s var(--ease-out);
 }
 
@@ -3537,11 +3608,12 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--contact-fg);
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid currentColor;
   transition: opacity 0.3s var(--ease-out);
 }
 
+/* The band's type runs on `mix-blend-mode: difference`, so a hover *colour*
+   would be inverted against whatever the growing disc is under it. Softening
+   the ink is the one affordance that reads correctly on both halves. */
 .contact__links a:hover {
   opacity: 0.6;
 }
@@ -3561,9 +3633,11 @@
   .contact {
     min-height: 0;
   }
+  /* Sized so the address holds one line on a phone (2026-12-01): at 11vw it
+     broke before ".com" and read as two fragments. */
   .contact__email {
-    white-space: normal;
-    font-size: clamp(1.5rem, 11vw, 2.75rem);
+    white-space: nowrap;
+    font-size: clamp(1.2rem, 7.6vw, 2.75rem);
     letter-spacing: -0.01em;
   }
   .contact__foot {
@@ -3582,33 +3656,60 @@
 }
 
 /* ===== Footer =====
-   Light, in the same tone as the contact disc, so the circular wipe above
-   carries straight through to the bottom of the page — as on the reference.
-   The tokens are re-pointed rather than every rule rewritten: everything in
-   the footer reads --color-fg / --color-accent / --color-outline already.
-   `--color-bg` flips too, so "text on an accent fill" stays legible. */
+   In the same tone as the contact disc, so the circular wipe above carries
+   straight through to the bottom of the page — as on the reference. **The two
+   must stay in step:** `.contact__grow` paints the same value, and a mismatch
+   draws a seam across the join.
+
+   **⚠ THE TOKEN RE-POINT IS GONE (2026-12-01, requested: better styling).**
+   This block used to restate eight tokens — `--color-bg: #e6e5e1`,
+   `--color-fg: #080808`, `--color-accent: #080808`, ink-alpha outlines — because
+   the footer was a *light island on a near-black page* and had to override the
+   dark theme locally. **The page has been light since the burgundy inversion**,
+   so every one of those was re-declaring a value the theme already provides, and
+   three were actively wrong on it: the accent pinned black, which is why the
+   Subscribe button rendered as a hard black slab where the rest of the site's
+   one filled control is burgundy, and why the ghost wordmark was a black
+   outline. Deleting them lets the footer inherit `--color-fg`, `--color-accent`
+   (burgundy), `--color-outline` (`#ddd6d3`) and `--color-on-accent` — so the
+   button, the link hovers and the hairlines all land on the palette with no
+   rule rewritten. `--color-bg` is no longer read anywhere in the footer, and
+   `.footer__subscribe-btn` already knocks out with `--color-on-accent`, which is
+   the trap the inversion exposed.
+
+   All that is left is the panel fill: `--brand-sand`, the site's neutral panel,
+   so the footer reads as a surface against the white page. */
 .footer {
-  --color-bg: #e6e5e1;
-  --color-fg: #080808;
-  --color-fg-dim: #4a4a46;
-  --color-fg-muted: #6f6f6a;
-  --color-accent: #080808;
-  --color-accent-soft: rgba(8, 8, 8, 0.08);
-  --color-outline: rgba(8, 8, 8, 0.2);
-  --color-outline-soft: rgba(8, 8, 8, 0.1);
-  background: #e6e5e1;
-  color: #080808;
-  padding-block: 4rem 2rem;
+  background: var(--brand-sand);
+  padding-block: clamp(3.5rem, 6vw, 5rem) 1.75rem;
   border-top: 1px solid var(--color-outline);
   /* The oversized .footer__big wordmark overflows its box and leaves a strip of
-     dark page background under the panel — clip it. */
+     page background under the panel — clip it. */
   overflow: hidden;
 }
 
-/* The dark-theme fills are invisible on the light panel */
+/* A field has to read as an inset on the sand panel: white is the page colour
+   and would float, and the old `rgba(8,8,8,.04)` was a dark-theme leftover that
+   muddied it. */
 .footer input,
 .footer textarea {
-  background: rgba(8, 8, 8, 0.04);
+  background: #ffffff;
+}
+
+/* **On the header's line** (2026-12-01, requested). The footer renders on every
+   route, so it is the one piece of chrome a reader sees under both the home
+   bands and the pages — and it was the last thing still on a centred 88rem
+   `.container`, sitting 34px inside the bar at 1440 and 168px at 1920. Same calc
+   as `.nav__row`, read from the same `:root` tokens, so the two cannot drift;
+   don't re-hard-code the clamp. Two classes, so it beats `.container` whatever
+   the cascade order of `index.css` and this file turns out to be. As on every
+   other band, there is deliberately no narrow-screen override — below 375 the
+   header takes its own tighter padding and matching it would put the type
+   against the edge. */
+.footer > .container {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
 }
 
 .footer__top {
@@ -3626,14 +3727,14 @@
 
 @media (max-width: 767px) {
   .footer__top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2rem;
   }
 }
 
 @media (max-width: 480px) {
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -3846,8 +3947,28 @@
   font-size: 0.875rem;
   line-height: 1.65;
   color: var(--color-fg-dim);
+  /* Measured, not full-bleed: on the header's line this block runs the whole
+     1788px at 1920, far past the point a line is readable.
+     **The measure is padding, not `max-width`, and that is the point** — this
+     element draws the rule above itself, so capping the box shortened the rule
+     with it and left a hairline stopping two thirds of the way across while the
+     divider above ran full width. Padding keeps the border on the line and
+     moves only the text. `max()` guards the narrow case, where the subtraction
+     goes negative. */
+  padding-right: max(0px, calc(100% - 92ch));
 }
 
+/* The watermark. **Three things changed on 2026-12-01** (requested):
+   - **The stroke is a soft burgundy, not black.** It read `var(--color-accent)`,
+     which the deleted re-point block pinned to `#080808` — so a 14rem black
+     outline was the loudest thing on the page, louder than the links above it.
+     It is decoration: the real wordmark is in the bar.
+   - **It no longer floats.** `margin-top` was `clamp(3.5rem, 8vw, 7rem)`, which
+     opened ~150px of empty sand between the disclaimer and the mark at 1440.
+   - **It is bled deliberately.** The mark is cropped by `.footer`'s own
+     `overflow: hidden`, so it has to sit flush to the bottom to read as a
+     watermark running off the page rather than as a clipped word — hence the
+     negative bottom margin against the panel's `padding-block` end. */
 .footer__big {
   font-family: var(--font-display);
   font-size: clamp(4rem, 16vw, 14rem);
@@ -3855,9 +3976,11 @@
   text-transform: uppercase;
   letter-spacing: -0.01em;
   text-align: center;
-  margin-top: clamp(3.5rem, 8vw, 7rem);
+  margin-top: clamp(2rem, 4.5vw, 3.5rem);
+  margin-bottom: -0.16em;
   color: transparent;
-  -webkit-text-stroke: 1px var(--color-accent);
+  -webkit-text-stroke: 1px rgba(139, 30, 45, 0.28);
+  user-select: none;
 }
 
 /* ===== Why Us — hover-expand accordion ===== */
@@ -4477,19 +4600,24 @@ textarea {
   height: 1.05rem;
 }
 
+/* Seated on the glyph's top-right corner, not the button's. The button is
+   2.625rem around a 1.375rem glyph, so the old -0.25rem offsets parked the
+   count ~14px above the trolley and it read as a separate dot. */
 .nav__cart-badge {
   position: absolute;
-  top: -0.25rem;
-  right: -0.25rem;
-  min-width: 1.15rem;
-  height: 1.15rem;
-  padding: 0 0.35rem;
+  top: 0.15rem;
+  right: 0.1rem;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  padding: 0 0.3rem;
   border-radius: 999px;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
   letter-spacing: 0;
   display: inline-flex;
   align-items: center;
@@ -4587,9 +4715,20 @@ textarea {
   color: var(--color-fg-dim);
 }
 
+/* Capped tracks (2026-12-01, reported as "feels too big"). Once the PDP joined
+   the page line it ran the full width, so at 1920 the square gallery grew to
+   ~800px and the headline to 4.5rem. The gallery now stops at 38rem and the
+   detail column at 46rem; past that the spare width stays on the right, with
+   the left edge still on the line. */
+/* The crumbs row is space-between, so it has to stop where the grid does
+   (38 + 46rem plus the widest gap) or the trail drifts to the far right. */
+.pdp__crumbs {
+  max-width: 89rem;
+}
+
 .pdp__grid {
   display: grid;
-  grid-template-columns: 1.05fr 1fr;
+  grid-template-columns: minmax(0, 38rem) minmax(0, 46rem);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
 }
@@ -4602,16 +4741,22 @@ textarea {
   gap: 1rem;
 }
 
+/* Square, because the gallery's detail and lifestyle frames are square 1254px
+   with their headline in the top quarter — the old 2048/1368 box cropped a
+   square to 67% of its height and cut the headline clean off.
+   The ground is the packshot's own #e4dace (same value as `--range-tile`, which
+   is local to `.range` so it cannot be referenced here), so the 4:3 packshot
+   letterboxing inside a square frame is invisible rather than banded. */
 .pdp__media {
   position: relative;
   margin: 0;
   border-radius: 1.5rem;
   overflow: hidden;
-  aspect-ratio: 2048 / 1368;
+  aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-bg-elev);
+  background: #e4dace;
 }
 
 .pdp__media-inner {
@@ -4622,10 +4767,12 @@ textarea {
   justify-content: center;
 }
 
+/* `contain`, not `cover`: these frames are composed artwork with a headline and
+   bullet list, so any crop loses copy rather than empty ground. */
 .pdp__media-inner img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
   transition: transform 0.6s var(--ease-out);
@@ -4709,7 +4856,7 @@ textarea {
 
 .pdp__title {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+  font-size: clamp(2.25rem, 3.6vw, 3.5rem);
   line-height: 0.95;
   text-transform: uppercase;
   letter-spacing: -0.01em;
@@ -4991,33 +5138,130 @@ textarea {
 }
 
 @media (max-width: 991px) {
+  /* minmax(0, 1fr), never a bare 1fr: a bare track is floored at its items'
+     min-content, and the lab table's columns floored this one at 375px inside a
+     320px grid box — the overflow was then silently cut by `overflow-x: clip`. */
   .pdp__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
   .pdp__gallery {
     position: relative;
     top: 0;
+    /* Stacked, a full-width square was ~650px tall on a tablet. */
+    width: 100%;
+    max-width: 34rem;
   }
   .related__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A landscape phone is wide enough for the desktop pair and far too short for
+   the stack: at 667x375 the square gallery stood 544px tall in a 375px
+   viewport, so the first screen was image and nothing else. Two columns
+   instead — the same query shape, and the same reasoning, as the hero's
+   short-landscape rule. Portrait phones are untouched. */
+@media (max-width: 991px) and (min-width: 600px) and (orientation: landscape) and (max-height: 600px) {
+  .pdp__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 2rem;
+  }
+  .pdp__gallery {
+    /* Height is the binding dimension here, not width: the media is square, so
+       capping the column by viewport height is what keeps it on one screen. */
+    max-width: min(34rem, 62svh);
+  }
+  .pdp__thumb {
+    width: 3.5rem;
+    height: 3.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .pdp__specs {
-    grid-template-columns: 1fr;
+  /* Phone buy block (2026-12-04, reported "make responsive"). The specs stay
+     two-up — every value is short ("≥98% HPLC", "2 × 35 mg pens"), and one per
+     row ran four tall boxes down the screen. The stepper and Add to cart
+     share a row, the usual storefront pattern, with Buy now full width
+     under them. Only below 340px do the specs drop to one column. */
+  .pdp__spec {
+    padding: 0.85rem 0.9rem;
+  }
+  .pdp__spec dt {
+    letter-spacing: 0.14em;
   }
   .pdp__buy {
-    flex-direction: column;
+    flex-wrap: wrap;
     align-items: stretch;
   }
   .pdp__qty {
-    align-self: flex-start;
+    flex: 0 0 auto;
   }
-  .pdp__add,
+  .pdp__add {
+    flex: 1 1 0;
+    min-width: 0;
+    height: auto;
+    min-height: 2.9rem;
+  }
   .pdp__buy-now {
+    flex: 1 1 100%;
     width: 100%;
+  }
+  /* Two pills of different widths stacked left read as ragged, and each was a
+     wrapped two-line label at 320. Full width is tidier and a larger target. */
+  .pdp__cert-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .pdp__cert-link {
+    width: 100%;
+    justify-content: center;
+    align-self: stretch;
+  }
+}
+
+/* Below 375 the stepper (~114px) leaves Add to cart too narrow for its
+   label, so the button takes its own full-width row. */
+@media (max-width: 374px) {
+  .pdp__add {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 340px) {
+  .pdp__specs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Touch sizing. Scoped to coarse pointers, so a desktop mouse keeps the
+   compact controls — the quantity steppers were 36x36, under the 44px comfort
+   target, and the tabs were ~30px of text. */
+@media (pointer: coarse) {
+  .pdp__qty-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .pdp__back,
+  .pdp__cert-link {
+    min-height: 2.75rem;
+  }
+  .pdp__tab {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+  }
+  .cert-modal__close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+}
+
+/* A tap leaves :hover latched on touch, so the gallery zoom stuck at 1.04 and
+   the image sat cropped until the next tap elsewhere. */
+@media (hover: none) {
+  .pdp__media:hover .pdp__media-inner img {
+    transform: none;
   }
 }
 
@@ -5256,7 +5500,67 @@ textarea {
 
 @media (max-width: 640px) {
   .lab__meta {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ⚠ The three columns do not fit a phone and never could: the table's
+   min-content is ~330px (each column floored at its longest word —
+   "Retatrutide", "Concentration") against a card column of 227px at 375 and
+   **170px at 320**, so `.lab__table-wrap` was a sideways-scrolling sliver
+   showing "COMPOUND | CONCENT…". It is also why that selector sits in the
+   repo's own overflow-audit skip list — the sweep was stepping over it rather
+   than it being fixed.
+   ≤480px each row becomes a stacked block instead: the compound name leads,
+   the other two cells print their column heading from `data-label`. 480 is the
+   last width where the table still fits (332px available), and it is the
+   breakpoint `.pdp__specs` already steps at.
+   The roles in the markup are load-bearing — `display: block` strips a table's
+   implicit ARIA semantics, so the table/rowgroup/row/cell roles are restated
+   there and the headings travel with the cells. */
+@media (max-width: 480px) {
+  .lab__table-wrap {
+    overflow-x: visible;
+  }
+  .lab__table,
+  .lab__table tbody,
+  .lab__table tr,
+  .lab__table td {
+    display: block;
+  }
+  .lab__table thead {
+    display: none;
+  }
+  .lab__table tbody tr {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--color-outline);
+  }
+  .lab__table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .lab__table td {
+    padding: 0;
+    border-bottom: 0;
+  }
+  .lab__table td:first-child {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .lab__table td + td {
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .lab__table td + td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
   }
 }
 
@@ -5321,212 +5625,394 @@ textarea {
   background: var(--color-accent);
 }
 
-/* ===== Auto-opening lab-analysis modal ===== */
-.analysis-modal {
+/* ===== Batch certificate sheet (2026-11-10) =================================
+   Opens ONLY from "Read the batch certificate" on the PDP — the old
+   auto-opening centred card is gone. Laid out as a printed lab document: a
+   portrait sheet of warm paper (--color-bg-elev), hairline border, square-ish
+   corners, letterhead row, ruled key/value grid and ruled compounds table.
+   No heavy shadow — the sheet separates from the page by tone and border. */
+.pdp__cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.pdp__cert-link--quiet {
+  border-color: var(--color-outline);
+  color: var(--color-fg);
+}
+
+.pdp__cert-link--quiet:hover {
+  background: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ===== Certificate summary sheet — restyled 2026-12-01 =====
+   A rounded card with a burgundy masthead (issuer, title, product, batch and
+   the close control), the three figures as tiles, the compound table in a
+   framed box, and a filled pill to the full report. Sized to its content —
+   the old fixed `min-height` left a ~150px blank band above the footer. */
+.lab-sheet {
   position: fixed;
   inset: 0;
   z-index: 130;
-  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  background: rgba(23, 23, 23, 0.5);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(0.75rem, 3vw, 1.5rem);
-  animation: certFade 0.25s var(--ease-out);
+  animation: labSheetFade 0.25s var(--ease-out);
 }
 
-.analysis-modal__panel {
+.lab-sheet__paper {
   position: relative;
-  width: min(560px, 100%);
-  max-height: 92vh;
+  width: min(36rem, 100%);
+  max-height: calc(100dvh - 1.5rem);
   overflow-y: auto;
-  background: var(--color-bg-elev);
-  border: 1px solid var(--color-outline);
-  border-radius: 1rem;
-  padding: 2rem 1.75rem 1.75rem;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
-  text-align: center;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.analysis-modal__close {
-  position: absolute;
-  top: 0.85rem;
-  right: 0.85rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  border: 1px solid var(--color-outline);
-  background: transparent;
+  background: #ffffff;
   color: var(--color-fg);
-  font-size: 1.3rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.3s var(--ease-out),
-    border-color 0.3s var(--ease-out),
-    color 0.3s var(--ease-out);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 80px -30px rgba(61, 12, 20, 0.45),
+    0 2px 6px rgba(23, 23, 23, 0.08);
+  text-align: left;
+  animation: labSheetRise 0.35s var(--ease-out);
 }
 
-.analysis-modal__close:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
+.lab-sheet__head {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.35rem 1rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1.25rem, 4vw, 2rem);
+  background: var(--brand-primary);
   color: var(--color-on-accent);
 }
 
-.analysis-modal__icon {
-  width: 3.25rem;
-  height: 3.25rem;
-  margin: 0 auto;
-  border-radius: 0.75rem;
-  background: var(--color-accent-soft);
-  color: var(--color-accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.lab-sheet__ref {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
 }
 
-.analysis-modal__title {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  color: var(--color-fg);
+.lab-sheet__issuer {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.lab-sheet__title {
   margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.7);
 }
 
-.analysis-modal__sub {
+.lab-sheet__close {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.35rem -0.5rem 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out), color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out);
+}
+
+.lab-sheet__close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.lab-sheet__close:hover,
+.lab-sheet__close:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--brand-primary);
+}
+
+.lab-sheet__product {
+  grid-column: 1;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.lab-sheet__batch {
+  grid-column: 1;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.lab-sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1.25rem, 4vw, 2rem)
+    clamp(1.25rem, 4vw, 1.5rem);
+}
+
+.lab-sheet__facts {
   margin: 0;
-  color: var(--color-fg-dim);
-  font-size: 0.9rem;
-  line-height: 1.5;
-}
-
-.analysis-modal__meta {
-  margin: 0.25rem 0 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
 }
 
-.analysis-modal__meta-item {
-  border: 1px solid var(--color-outline);
-  border-radius: 0.65rem;
-  padding: 0.65rem 0.5rem;
-  background: var(--color-bg);
+.lab-sheet__fact {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  align-items: center;
+  gap: 0.4rem;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+  background: var(--brand-sand);
 }
 
-.analysis-modal__meta-item dt {
+.lab-sheet__fact dt {
+  margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-fg-muted);
-  margin: 0;
 }
 
-.analysis-modal__meta-item dd {
+.lab-sheet__fact dd {
   margin: 0;
   font-size: 1rem;
   font-weight: 600;
-  color: var(--color-fg);
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 
-.analysis-modal__meta-item--accent dd {
-  color: var(--color-accent);
+.lab-sheet__fact--key {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary-soft);
 }
 
-.analysis-modal__table-wrap {
-  border: 1px solid var(--color-outline);
-  border-radius: 0.65rem;
+.lab-sheet__fact--key dd {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--brand-primary);
+}
+
+.lab-sheet__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.875rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
   overflow: hidden;
 }
 
-.analysis-modal__table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.9rem;
-}
-
-.analysis-modal__table th,
-.analysis-modal__table td {
-  padding: 0.75rem 0.85rem;
-  text-align: center;
-  border-bottom: 1px solid var(--color-outline);
-}
-
-.analysis-modal__table thead th {
+.lab-sheet__caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.55rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-fg-muted);
-  background: var(--color-bg);
-  font-weight: 500;
 }
 
-.analysis-modal__table tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.analysis-modal__table tbody td {
-  color: var(--color-fg);
-  font-weight: 500;
+.lab-sheet__table th,
+.lab-sheet__table td {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid var(--brand-border);
   font-variant-numeric: tabular-nums;
 }
 
-.analysis-modal__table tbody td:first-child {
+.lab-sheet__table thead th {
+  background: var(--brand-sand);
+  font-size: 0.72rem;
   font-weight: 600;
+  color: var(--color-fg-dim);
 }
 
-.analysis-modal__note {
+.lab-sheet__table tbody th {
+  font-weight: 600;
+  color: var(--color-fg);
+}
+
+.lab-sheet__table tbody td {
+  color: var(--color-fg-dim);
+}
+
+.lab-sheet__table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.lab-sheet__table th:last-child,
+.lab-sheet__table td:last-child {
+  text-align: right;
+}
+
+.lab-sheet__table tbody td:last-child {
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.lab-sheet__note {
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  line-height: 1.55;
   color: var(--color-fg-muted);
-  line-height: 1.5;
 }
 
-.analysis-modal__cta {
+.lab-sheet__foot {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--brand-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.lab-sheet__foot > span {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--color-fg-dim);
+}
+
+.lab-sheet__report {
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.95rem 1.5rem;
-  border-radius: 0.75rem;
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.35rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   font-weight: 600;
-  font-size: 0.95rem;
-  border: 1px solid var(--color-accent);
-  transition: transform 0.3s var(--ease-out), filter 0.3s var(--ease-out);
-  margin-top: 0.35rem;
+  color: var(--color-on-accent);
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out);
 }
 
-.analysis-modal__cta:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
+.lab-sheet__report:hover,
+.lab-sheet__report:focus-visible {
+  background: var(--brand-primary-deep);
+}
+
+@keyframes labSheetFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes labSheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
 }
 
 @media (max-width: 480px) {
-  .analysis-modal__panel {
-    padding: 1.75rem 1.1rem 1.25rem;
+  .lab-sheet__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .analysis-modal__meta {
-    grid-template-columns: 1fr;
+  .lab-sheet__fact--key {
+    grid-column: 1 / -1;
   }
-  .analysis-modal__table th,
-  .analysis-modal__table td {
-    padding: 0.6rem 0.5rem;
-    font-size: 0.82rem;
+  .lab-sheet__table {
+    font-size: 0.8rem;
+  }
+  /* Stacked rows, same contract as `.lab__table` — see the note there. This is
+     the surface that actually overflowed: the sheet's body is 321px at 375 and
+     286px at 320, against the table's ~330px min-content, so the paper itself
+     scrolled sideways by 14px at 320. */
+  .lab-sheet__table,
+  .lab-sheet__table tbody,
+  .lab-sheet__table tbody tr,
+  .lab-sheet__table tbody th,
+  .lab-sheet__table tbody td {
+    display: block;
+  }
+  .lab-sheet__table thead {
+    display: none;
+  }
+  .lab-sheet__table tbody tr {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid var(--brand-border);
+  }
+  .lab-sheet__table tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .lab-sheet__table tbody th,
+  .lab-sheet__table tbody td {
+    padding: 0;
+    border-bottom: 0;
+    text-align: left;
+  }
+  .lab-sheet__table tbody th {
+    font-size: 0.95rem;
+  }
+  .lab-sheet__table tbody td {
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .lab-sheet__table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-fg-muted);
+  }
+  .lab-sheet__report {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-sheet,
+  .lab-sheet__paper {
+    animation: none;
   }
 }
 
@@ -5801,30 +6287,37 @@ textarea {
 
 .cart__item {
   display: grid;
-  grid-template-columns: 72px 1fr auto;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
   gap: 0.9rem;
-  align-items: stretch;
+  align-items: center;
   padding: 0.75rem;
   border: 1px solid var(--color-outline);
   border-radius: 0.75rem;
   background: var(--color-bg);
 }
 
+/* The packshots are 4:3 frames on a flat #e4dace ground (2026-11-30 drop).
+   The thumb used to be a 72px square tinted with each lot's old `accent`
+   colour and padded for the transparent renders, so the new frame sat as a
+   small beige stamp on a yellow or blue tile. It now takes the frame's own
+   ratio and ground, so the pack fills it edge to edge. */
 .cart__thumb {
-  width: 72px;
-  height: 72px;
+  width: 88px;
+  aspect-ratio: 4 / 3;
   border-radius: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   overflow: hidden;
-  padding: 0.5rem;
+  background: #e4dace;
 }
 
 .cart__thumb img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The pack spans ~80% of its frame; at 88px that left it small. 1.18 takes
+     it to ~94% wide, still clear of the edge. */
+  transform: scale(1.18);
 }
 
 .cart__item-body {
@@ -6007,8 +6500,6 @@ textarea {
   border: 0;
   color: var(--color-fg-muted);
   font-size: 0.8rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   padding: 0.25rem 0;
   transition: color 0.3s var(--ease-out);
 }
@@ -6054,6 +6545,47 @@ textarea {
    a bare strip of page background above the image. */
 .view--flush {
   padding-top: 0;
+}
+
+/* ⚠ THE TWO FULL-BLEED PAGES SIT ON THE HEADER'S LINE (2026-12-01, requested:
+   About and Science padding equal to the header's).
+   Both pages were built entirely out of `.container`, which caps at
+   `--container-max` (88rem) and centres — so above ~1440px they drifted inboard
+   of the bar exactly as `.aboutband`, `.faq` and `.bench` did before they were
+   taken off it. Measured before this rule: at 1920 the bar started at 100px and
+   every section on both pages at 268px.
+
+   `.view--flush` is on **only** these two routes (Science and About in
+   `App.tsx`), and the `Footer` renders outside every `<main>`, so this cannot
+   reach another page. Scoping it on the wrapper is deliberate — it is one rule
+   instead of naming the 15 `.container` elements across the two components, and
+   a section added to either page lands on the line by itself. It also makes the
+   selector `(0,2,0)`, which beats `.container`'s `(0,1,0)` whatever the
+   cascade order of `index.css` and this file turns out to be.
+
+   The line is `--hero-inset + --gutter + --nav-pad-x`, the same calc
+   `.nav__row` uses, read from the same `:root` tokens — so the bar and these
+   pages cannot drift apart by accident. Don't re-hard-code the clamp here.
+   As on the home bands, there is deliberately **no narrow-screen override**:
+   below 375 the header takes its own tighter padding and matching it would put
+   the type against the edge. */
+/* ⚠ EXTENDED TO EVERY ROUTE 2026-12-01 (requested: all pages padded to match
+   home). Shop, PDP, cart, checkout, account, track, policies, finder and payment
+   capture were all `.container`-built under `.view--page` and centred at 88rem,
+   so above ~1440 they sat inboard of the bar like About/Science did. Same rule,
+   x instead of `.view--flush`. `.auth` is excluded: it is
+   a centred sign-in card, not a page column, and its `margin: auto` does the
+   vertical centring. `.policy-page` keeps a reading measure but starts on the
+   line instead of centring. */
+.view--page .container:not(.auth),
+.view--product .container {
+  max-width: none;
+  margin-inline: 0;
+  padding-inline: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+}
+
+.view--page .container.policy-page {
+  max-width: calc(58rem + 2 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
 }
 
 .view--auth {
@@ -6181,7 +6713,7 @@ textarea {
 
 @media (max-width: 640px) {
   .field-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -6223,7 +6755,7 @@ textarea {
 
 @media (max-width: 900px) {
   .cart-page__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -6275,7 +6807,9 @@ textarea {
 }
 
 .cart-line__thumb {
-  aspect-ratio: 2048 / 1368;
+  /* The packshots' own 4:3 (see .cart__thumb); 2048/1368 trimmed the pen. */
+  aspect-ratio: 4 / 3;
+  background: #e4dace;
   border-radius: 0.6rem;
   overflow: hidden;
   display: block;
@@ -6506,7 +7040,7 @@ textarea {
 
 @media (max-width: 900px) {
   .checkout__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -6584,11 +7118,17 @@ textarea {
 
 .checkout__promo-row {
   display: grid;
-  grid-template-columns: 1fr auto;
+  /* minmax(0, …), not a bare 1fr: the input carries a ~20-character
+     intrinsic width, which floored the track and pushed Apply past the
+     card edge on a phone (2026-12-04). */
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 0.5rem;
 }
 
 .checkout__promo-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
   padding: 0.7rem 0.9rem;
   border-radius: 0.6rem;
   border: 1px solid var(--color-outline);
@@ -6604,6 +7144,7 @@ textarea {
 }
 
 .checkout__promo-row button {
+  min-height: 2.75rem;
   padding: 0 1rem;
   border-radius: 0.6rem;
   border: 1px solid var(--color-outline);
@@ -6619,6 +7160,15 @@ textarea {
 .checkout__promo-row button:hover {
   border-color: var(--color-accent);
   color: var(--color-accent);
+}
+
+/* Phone summary: a little less padding so the card does not eat a third of
+   a 375px screen in gutters. */
+@media (max-width: 480px) {
+  .checkout__summary {
+    padding: 1.15rem;
+    position: static;
+  }
 }
 
 .checkout__promo-ok {
@@ -6799,9 +7349,16 @@ textarea {
   color: var(--color-accent);
   font-family: inherit;
   font-size: inherit;
+  font-weight: 600;
   cursor: pointer;
   padding: 0;
-  text-decoration: underline;
+  transition: color 0.3s var(--ease-out);
+}
+
+/* The weight above carries it now the underline is gone — this sits inside a
+   sentence, so it needs to read as the one clickable word in the line. */
+.auth__link:hover {
+  color: var(--brand-primary-deep);
 }
 
 .field__meta {
@@ -7236,6 +7793,65 @@ textarea {
   color: var(--color-fg);
 }
 
+/* Phone account header and stats (2026-12-01, reported "make responsive").
+   This block has to sit AFTER the base rules: the ≤767 block above the
+   avatar rule lost to the later `.account-hero__actions` base declaration
+   at equal specificity, so the two buttons stacked right-aligned under the
+   name. Also: the email was tracked at 0.14em and broke mid-word, and the
+   four stats ran one per row (auto-fit at 11rem leaves one track at 375). */
+@media (max-width: 767px) {
+  .account-hero {
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius-lg);
+  }
+  .account-hero__inner {
+    column-gap: 1rem;
+  }
+  .account-hero__avatar {
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.35rem;
+  }
+  .account-hero__title {
+    font-size: clamp(1.6rem, 8vw, 2.25rem);
+  }
+  .account-hero__sub {
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+  .account-hero__actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+  .account-hero__actions .account-btn {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    white-space: nowrap;
+  }
+  .account-stat__label {
+    letter-spacing: 0.12em;
+  }
+  .account-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .account-stat {
+    padding: 1rem 1.1rem;
+  }
+  .account-stat__value {
+    font-size: 1.6rem;
+  }
+}
+
+/* On a phone the column beside the avatar is ~150px, too narrow for an email
+   address, so the avatar sits above the name and the text takes the full
+   card width. */
+@media (max-width: 480px) {
+  .account-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .account-orders {
   display: flex;
   flex-direction: column;
@@ -7490,6 +8106,280 @@ textarea {
   color: var(--color-accent);
 }
 
+/* ---- Account: wallet, affiliate and server orders (2026-12-01) ----
+   These three blocks had no CSS at all — the server order row was six bare
+   inline spans run together, the ledger likewise — which is what read as
+   "not responsive" on a phone. They take the order-card surface so the page
+   is one family of cards. Also patched here: dark-theme leftovers on this
+   page (white-alpha hairlines and the cream glow), which were invisible on
+   the light ground. */
+.account-wallet,
+.account-affiliate,
+.account-remote-order {
+  padding: 1.5rem 1.75rem;
+  border-radius: 1.25rem;
+  border: 1px solid var(--color-outline);
+  background: var(--color-bg-elev);
+}
+
+.account-wallet,
+.account-affiliate {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.account-affiliate p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.account-wallet__balance {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+}
+
+.account-wallet__balance strong {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--color-accent);
+}
+
+.account-wallet__ledger,
+.account-remote-orders,
+.account-remote-order__items,
+.account-remote-order__payments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.account-wallet__ledger li,
+.account-remote-order__items li,
+.account-remote-order__payments li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--brand-border);
+  font-size: 0.9rem;
+}
+
+.account-wallet__ledger li > :nth-child(2),
+.account-remote-order__items li > :first-child {
+  overflow-wrap: anywhere;
+}
+
+.account-remote-order__items li {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+.account-affiliate__stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.account-affiliate__stats > div {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+}
+
+.account-affiliate__stats dt {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg-dim);
+}
+
+.account-affiliate__stats dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--color-accent);
+}
+
+.account-remote-orders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.account-remote-order {
+  padding: 1rem 1.25rem;
+}
+
+.account-remote-order__row {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)) minmax(0, 1fr)
+    auto;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.account-remote-order__row > :first-child {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account-remote-order__row > :nth-child(2),
+.account-remote-order__row > :nth-child(3) {
+  text-transform: capitalize;
+  color: var(--color-fg-dim);
+}
+
+.account-remote-order__detail {
+  margin-top: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.account--modern .order-card__head,
+.account--modern .order-card__progress {
+  border-color: var(--brand-border);
+}
+
+.account--modern .order-card__item {
+  border-bottom-color: var(--brand-border);
+}
+
+.account--modern .order-card__progress-track {
+  background: var(--brand-border);
+}
+
+.account--modern .order-card__progress-fill {
+  background: var(--color-accent);
+}
+
+.account--modern .account-hero {
+  background: var(--color-bg-elev);
+}
+
+.account--modern .account-hero::before {
+  display: none;
+}
+
+.account--modern .account-hero__avatar {
+  box-shadow: 0 12px 28px -12px rgba(139, 30, 45, 0.45);
+}
+
+@media (max-width: 767px) {
+  .account--modern {
+    padding-block: 1rem 4rem;
+    gap: 2rem;
+  }
+  .account-wallet,
+  .account-affiliate,
+  .order-card {
+    padding: 1.25rem;
+  }
+  /* The server order row collapses to a two-up card: the order number on its
+     own line (it is long and must not break mid-reference), then status
+     against total, payment against date, and the button last. Placed
+     explicitly because the DOM order is the desktop column order. */
+  .account-remote-order__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.45rem;
+  }
+  .account-remote-order__row > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+  .account-remote-order__row > :nth-child(2) {
+    grid-area: 2 / 1;
+  }
+  .account-remote-order__row > :nth-child(4) {
+    grid-area: 2 / 2;
+    text-align: right;
+    font-weight: 600;
+  }
+  .account-remote-order__row > :nth-child(3) {
+    grid-area: 3 / 1;
+  }
+  .account-remote-order__row > :nth-child(5) {
+    grid-area: 3 / 2;
+    text-align: right;
+    font-size: 0.75rem;
+    color: var(--color-fg-dim);
+  }
+  .account-remote-order__row > button {
+    grid-area: 4 / 1 / 5 / -1;
+    justify-self: stretch;
+    min-height: 2.5rem;
+    margin-top: 0.35rem;
+  }
+  .account-orders__head > .account-btn {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Three stacked tiles ran ~280px tall; a label-and-figure row each is
+     the same information in a third of the height. */
+  .account-affiliate__stats {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .account-affiliate__stats > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem 0.9rem;
+  }
+  .account-affiliate__stats dd {
+    margin: 0;
+  }
+  /* Date over the entry instead of a squeezed third column. */
+  .account-wallet__ledger li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .account-wallet__ledger li > :first-child {
+    grid-column: 1 / -1;
+    font-size: 0.7rem;
+    color: var(--color-fg-dim);
+  }
+  /* Order lines: the name takes its own row, quantity and price under it;
+     the payment row puts the amount under provider and status. At three
+     auto columns the middle one collapsed to nothing at 320 and the text
+     ran over its neighbours. */
+  .account-remote-order__items li,
+  .account-remote-order__payments li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.2rem;
+  }
+  .account-remote-order__items li > :first-child {
+    grid-column: 1 / -1;
+  }
+  .account-remote-order__items li > :nth-child(2) {
+    color: var(--color-fg-dim);
+  }
+  .account-remote-order__payments li > :nth-child(3) {
+    grid-column: 1 / -1;
+    text-align: right;
+  }
+  .order-card__total {
+    align-items: flex-start;
+    text-align: left;
+  }
+}
+
 .account-signin-card {
   border: 1px solid var(--color-outline);
   border-radius: 1.5rem;
@@ -7690,6 +8580,161 @@ textarea {
   }
   .order-modal__actions .account-btn {
     flex: 1;
+  }
+}
+
+/* ---- Checkout receipt (2026-12-04, requested: better styling) ----
+   Scoped to `--receipt` so the payment-capture page, which reuses the bare
+   card, is untouched. Burgundy masthead, white body, facts as tiles — the
+   same family as the PDP certificate sheet. */
+.order-modal__card--receipt {
+  max-width: 34rem;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: #ffffff;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 40px 80px -30px rgba(61, 12, 20, 0.5),
+    0 2px 6px rgba(23, 23, 23, 0.08);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+}
+
+.order-modal__head {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: clamp(2rem, 5vw, 2.5rem) 1.5rem clamp(1.5rem, 4vw, 2rem);
+  background: var(--brand-primary);
+  color: var(--color-on-accent);
+}
+
+.order-modal__card--receipt .order-modal__icon {
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  color: #ffffff;
+}
+
+.order-modal__eyebrow {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.order-modal__card--receipt .order-modal__title {
+  margin: 0;
+  font-size: clamp(1.6rem, 6vw, 2.35rem);
+  color: #ffffff;
+}
+
+.order-modal__card--receipt .order-modal__close {
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+}
+
+.order-modal__card--receipt .order-modal__close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.order-modal__card--receipt .order-modal__close:hover,
+.order-modal__card--receipt .order-modal__close:focus-visible {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--brand-primary);
+}
+
+.order-modal__body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 1.75rem) clamp(1.25rem, 4vw, 2rem)
+    clamp(1.25rem, 4vw, 1.75rem);
+}
+
+.order-modal__card--receipt .order-modal__lede {
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+.order-modal__card--receipt .order-modal__lede strong {
+  color: var(--color-fg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.order-modal__card--receipt .order-modal__meta {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+
+.order-modal__fact {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-md);
+  background: var(--brand-sand);
+}
+
+.order-modal__fact--ref {
+  grid-column: 1 / -1;
+}
+
+.order-modal__card--receipt .order-modal__meta dt {
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--color-fg-muted);
+}
+
+.order-modal__card--receipt .order-modal__meta dd {
+  font-weight: 600;
+}
+
+.order-modal__fact--ref dd {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.order-modal__card--receipt .order-modal__meta .order-modal__total {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--brand-primary);
+}
+
+.order-modal__card--receipt .order-modal__actions {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.order-modal__card--receipt .order-modal__actions .account-btn {
+  min-height: 2.9rem;
+}
+
+@media (max-width: 400px) {
+  .order-modal__card--receipt .order-modal__meta,
+  .order-modal__card--receipt .order-modal__actions {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -7951,9 +8996,17 @@ textarea {
 }
 
 @media (max-width: 640px) {
+  /* `nowrap` as well: a wrapping column flexbox sizes its line to the widest
+     item, so `stretch` resolved to the input's intrinsic width and the field
+     ran 15px past a 320px screen. */
   .track__form {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
+    padding: 1.1rem;
+  }
+  .track__field {
+    flex: 0 0 auto;
   }
 
   .track__submit {
@@ -8212,8 +9265,13 @@ textarea {
   align-items: center;
 }
 
-.shop-page__sort-select {
+/* Doubled class: the older `.shop-page__sort select` rule above (0,1,1) beat
+   this one (0,1,0) and drew the control as a square beige box. */
+.shop-page__sort .shop-page__sort-select {
   appearance: none;
+  height: auto;
+  background: #ffffff;
+  border-radius: 999px;
   padding: 0.6rem 2.1rem 0.6rem 0.95rem;
   border: 1px solid var(--brand-border);
   border-radius: 999px;
@@ -8280,17 +9338,34 @@ textarea {
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
-    margin-inline: calc(-1 * clamp(1.25rem, 4vw, 5rem));
-    padding-inline: clamp(1.25rem, 4vw, 5rem);
+    /* Bleeds to the screen edges. Matches the page line the container now
+       uses (it was still the old `.container` clamp, so the rail stopped
+       ~24px short of the edge on a phone). */
+    margin-inline: calc(-1 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
+    padding-inline: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
   }
   .shop-page__chips::-webkit-scrollbar {
     display: none;
   }
+  /* Phone: search takes the full row and the sort sits under it, also full
+     width, so neither is squeezed and the sort is not left floating off-centre
+     by the desktop `justify-content: flex-end`. */
   .shop-page__controls {
     width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
   }
   .shop-page__search {
-    flex: 1 1 auto;
+    min-height: 2.75rem;
+  }
+  .shop-page__sort {
+    margin-left: 0;
+  }
+  .shop-page__sort .shop-page__sort-select {
+    width: 100%;
+    min-height: 2.75rem;
   }
   .shop-page__search-input {
     width: 100%;
@@ -8311,14 +9386,11 @@ textarea {
   font-size: 0.75rem;
   letter-spacing: 0.16em;
   color: var(--color-fg-muted);
-  border-bottom: 1px solid var(--color-outline);
-  padding-bottom: 0.2rem;
-  transition: color 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+  transition: color 0.3s var(--ease-out);
 }
 
 .shop-page__clear:hover {
   color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
 }
 
 .shop-page__grid {
@@ -8339,7 +9411,7 @@ textarea {
 
 @media (max-width: 520px) {
   .shop-page__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -8585,7 +9657,7 @@ textarea {
 
 @media (max-width: 900px) {
   .paycap__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -9438,6 +10510,10 @@ textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Right-anchored (2026-12-01): the product group sits against the right
+     edge of the plate and the spare width is plain wall on the left, so the
+     crop must come off the wall, never the cartons. */
+  object-position: 100% center;
 }
 
 /* Scrim only where type sits — the banner itself stays legible rather than
@@ -9479,7 +10555,10 @@ textarea {
    display size at every width. */
 .science__hero-title {
   margin: 1.1rem 0 1.25rem;
-  max-width: 15ch;
+  /* Type scale matched to the About page (2026-12-04, requested): hero on
+     the `.h3` helper, section titles on `.h4`, section leads and card copy
+     at the About page body size. 20ch is the About hero measure. */
+  max-width: 20ch;
   color: #ffffff;
 }
 
@@ -9706,6 +10785,11 @@ textarea {
   margin: 0.9rem 0 1rem;
 }
 
+.science__block-lead.lead {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
 /* ---- 01 standards ---- */
 /* Rounded cards with a filled number badge, 2026-10-21 — the storefront
    language the About page's steps and promise strip use. It was a hairline
@@ -9758,7 +10842,7 @@ textarea {
 }
 
 .science__standard-body {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-fg-dim);
 }
@@ -9828,7 +10912,7 @@ textarea {
 }
 
 .science__method-body {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--color-fg-dim);
 }
@@ -10327,7 +11411,10 @@ textarea {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 0;
   align-items: stretch;
-  margin-top: clamp(2.5rem, 5vw, 4rem);
+  /* Full width on the report rows' edges (2026-12-05, requested). It was
+     capped at 68rem and centred for a day, which stepped it ~280px inboard of
+     the list above it at 1440+. Height still comes from the copy column. */
+  margin: clamp(2.5rem, 5vw, 4rem) 0 0;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -10336,26 +11423,33 @@ textarea {
   color: var(--color-on-accent);
 }
 
+/* The photograph no longer sets the card's height (2026-12-04, reported "a
+   lot of space"). In the flow, the 1400x930 still at half the card's width
+   stood ~570px tall and the copy filled barely half of it. `height: 0` +
+   `min-height: 100%` takes it out of the row-height calculation, so the
+   copy decides the height and the photo fills whatever that is. The copy
+   column keeps a floor so the photo never collapses to a strip. */
 .science__closing img {
   order: 1;
   width: 100%;
-  height: 100%;
-  min-height: 16rem;
+  height: 0;
+  min-height: 100%;
   object-fit: cover;
 }
 
 .science__closing-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: clamp(20rem, 30vw, 26rem);
   padding: clamp(1.75rem, 3.5vw, 3rem);
 }
 
+/* On the `.h4` helper now, like `.about-page__closing-title` (2026-12-04,
+   requested: Science sized like About). It was body-face sentence case at
+   ~24px, so the two pages closed on different-looking bands. */
 .science__closing-title {
-  font-family: var(--font-body);
-  font-size: clamp(1.15rem, 2vw, 1.5rem);
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0;
-  line-height: 1.3;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.9rem;
   color: var(--color-on-accent);
 }
 
@@ -10388,12 +11482,14 @@ textarea {
      makes, and `order` has to be unset or it would sit below the copy. */
   .science__closing img {
     order: -1;
+    height: auto;
     min-height: 0;
     max-height: none;
     aspect-ratio: 16 / 9;
   }
 
   .science__closing-body {
+    min-height: 0;
     padding: clamp(1.5rem, 4vw, 2rem);
   }
 
@@ -10422,11 +11518,12 @@ textarea {
   /* The banner's type runs the full column here, so the directional scrim no
      longer covers it — same vertical ramp as the About hero. */
   /* A phone-shaped band crops a landscape banner HORIZONTALLY, so x is the
-     only axis that does anything here. Biased left, the carton moves out from
-     under the lead's last line — which is white type on the pack's white
-     printed face — and still keeps two thirds of it in frame. */
+     only axis that does anything here. Since the 2026-12-01 still life the
+     pack fills the right third and, at phone height, sat under the whole
+     lead; 12% puts the type on the plain burgundy wall instead. The product
+     is shown by the two images further down the page. */
   .science__hero-media img {
-    object-position: 40% center;
+    object-position: 12% center;
   }
 
   /* Deeper than it was (2026-10-21): stacked, the type runs the full column,
@@ -11227,9 +12324,23 @@ textarea {
   padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
+/* **Narrower than the rest of the page, and centred** (2026-12-01, requested).
+   It is a closing card, not a band: its copy is a heading, two lines and two
+   pills, so on the full page line it ran 1225px at 1440 and 1648px at 1920 and
+   most of that was empty burgundy. `--about-closing-max` caps it and
+   `margin-inline: auto` centres it inside the wrap — the wrap keeps the page's
+   own padding, so this only ever pulls the card in, never past the line.
+
+   Deliberately out of step with the shared line, the same footnote
+   `.feature__inner` carries (and the opposite of `.bento__inner`, which insets
+   past it). **To put it back on the line left-aligned, drop the
+   `margin-inline`** — the cap alone then trims the right edge only. */
 .about-page__closing {
+  --about-closing-max: 68rem;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  max-width: var(--about-closing-max);
+  margin-inline: auto;
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--brand-primary);
@@ -11321,11 +12432,20 @@ textarea {
   /* A phone-shaped band crops a 16:9 banner HORIZONTALLY — only the x value
      does anything here, which is why there is no y to tune. Centred, the
      carton lands behind the middle of the lead and both lose: the pack is
-     half hidden and the paragraph sits on printed artwork. Biasing right
-     frames her and the room instead, and leaves the pack to the four images
-     below, all of which carry it unobstructed. */
+     half hidden and the paragraph sits on printed artwork.
+     **72% → 30% on 2026-12-01, with the burgundy re-shoot.** The old plate put
+     its pack at 20–50% of the frame, so biasing right moved it out from under
+     the type. The new plate is composed the other way round — measured on the
+     source, the pack sits at **55–86%** and the left half is clear wall — so
+     72% dragged the crop straight onto the artwork again.
+     The pack cannot be rescued here whichever way this goes: at 375 the band
+     shows only ~29% of the banner's width and the pack spans 31%, so it does
+     not fit at any offset. 30% frames the clear burgundy wall and the edge of
+     her shoulder, which is what the vertical scrim below is built for, and
+     leaves the pack to the four images further down the page — all of which
+     carry it unobstructed. **Re-measure the pack's span before changing this.** */
   .about-page__hero-media img {
-    object-position: 72% center;
+    object-position: 30% center;
   }
 
   .about-page__stats {
@@ -11628,7 +12748,7 @@ textarea {
 
 @media (max-width: 991px) {
   .finder__results {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -11642,7 +12762,7 @@ textarea {
     gap: 1rem;
   }
   .finder__results {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .finder__nav {
     flex-direction: column-reverse;
@@ -13296,6 +14416,29 @@ textarea {
   background: var(--color-fg);
 }
 
+/* The painted dot is 8x8 — far too small to hit with a thumb. The target grows
+   to 24px (WCAG 2.5.8) via a pseudo-element, so the dot's appearance is
+   unchanged, and the gap goes to 1rem so neighbouring targets meet without
+   overlapping: 8px dot + 16px gap = 24px centre-to-centre. Kept immediately
+   after the base rules so a later `.range__*` block can't outrank it. */
+@media (max-width: 991px) {
+  .range__dots {
+    gap: 1rem;
+  }
+  .range__dot {
+    position: relative;
+  }
+  .range__dot::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.5rem;
+    height: 1.5rem;
+    transform: translate(-50%, -50%);
+  }
+}
+
 /* ---- categories ---- */
 
 .range__cats {
@@ -13398,8 +14541,6 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-bottom: 0.25rem;
-  border-bottom: 1px solid currentColor;
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-fg);
@@ -15626,6 +16767,7 @@ textarea {
 .sciband__tags {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.85rem;
   margin: 0;
   font-size: 0.625rem;
@@ -15645,6 +16787,18 @@ textarea {
 .sciband__tags span + span::before {
   content: "·";
   margin-right: 0.85rem;
+}
+
+/* Three tracked-uppercase tags measure 362px — wider than a 320px viewport.
+   Kept immediately after the base rule so it can't be outranked by it. */
+@media (max-width: 560px) {
+  .sciband__tags {
+    row-gap: 0.5rem;
+    letter-spacing: 0.14em;
+  }
+  .sciband__tags::before {
+    display: none;
+  }
 }
 
 /* ---- the photograph ----
@@ -16162,7 +17316,7 @@ textarea {
   /* The tall photograph goes over the panel rather than beside it: at this
      width a 0.78fr column leaves the headline nowhere to sit. */
   .aboutband__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   /* The desktop ratio, not a 16/9 banner: 16/9 is wider than the drop's own
      ratio plus the bleed, so it would crop the photograph vertically instead
@@ -16177,7 +17331,7 @@ textarea {
 
 @media (max-width: 560px) {
   .aboutband__row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   /* The drop's ratio with the bleed, as above — a 16/10 band is wider than
      that and crops the base of the carton off instead. */
@@ -17386,7 +18540,7 @@ textarea {
     bottom: 30%;
   }
   .plinth__foot {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .plinth__card {
     grid-column: 1 / -1;
@@ -17423,7 +18577,7 @@ textarea {
     order: 4;
   }
   .plinth__foot {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .plinth__card {
     grid-template-columns: 1fr 0.5fr;
@@ -19911,8 +21065,6 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid currentColor;
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   letter-spacing: 0.12em;
@@ -20141,20 +21293,21 @@ textarea {
   stroke-width: 1.8;
 }
 
+/* Knockout type on the burgundy field, so the hover colour has to come out of
+   the white rather than out of the palette — burgundy or rose on this ground
+   reads as the link going dark, not as a hover. */
 .finalcta__ghost {
-  padding-bottom: 0.2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.45);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-on-accent);
-  transition: border-color 0.3s var(--ease-out);
+  color: rgba(255, 255, 255, 0.72);
+  transition: color 0.3s var(--ease-out);
 }
 
 .finalcta__ghost:hover {
-  border-color: #ffffff;
+  color: var(--color-on-accent);
 }
 
 .finalcta__note {
@@ -20435,10 +21588,19 @@ body.has-modal {
    control that takes money.
    =========================================================================== */
 
+/* On the shared page line, so the band starts exactly where the header's
+   wordmark does. `.bench__inner` used to carry `.container`, which caps at
+   88rem and centres — that drifts from the bar above ~1440 (at 1920 the bar
+   starts at 100px and a container-width band at 336px).
+   `padding-inline` deliberately takes the bar's LEFT value on both sides: the
+   header keeps a tighter `padding-right` so the cart hugs the corner, and that
+   asymmetry reads as a mistake in a content band — the same note `.whychoose`
+   carries. */
 .bench {
   background: var(--brand-primary);
   color: var(--color-on-accent);
   padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-inline: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
 }
 
 .bench__inner {
@@ -20809,6 +21971,40 @@ body.has-modal {
     padding: 0.25rem 0.5rem;
     letter-spacing: 0.08em;
   }
+
+  /* ⚠ PHONE CARD (2026-12-01, requested: "make responsive"). At 375 the card
+     was 228px, and on a 4:3 tile the three pills sat straight across the
+     carton and the pen. Three moves, all phone-only:
+     - the rail bleeds to the viewport's right edge, so the peek of the next
+       card comes out of the page margin rather than out of the card's width;
+     - the tile goes square with the packshot **contained** at full size, which
+       opens a band of the packshot's own beige above and below the pack for
+       the pills to sit in (the drops' ground is exactly `--range-tile`, so
+       the letterbox cannot be seen);
+     - the batch line wraps instead of ellipsising "Janoshik" away. */
+  .range__rail {
+    margin-right: calc(-1 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
+    padding-right: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+    scroll-padding-inline: 0;
+    grid-auto-columns: 90%;
+  }
+  .range__media {
+    aspect-ratio: 1 / 1;
+  }
+  .range__media-link img {
+    object-fit: contain;
+    transform: none;
+  }
+  .range__card:hover .range__media-link img {
+    transform: scale(1.03);
+  }
+  .range__foot-row {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .range__batch {
+    white-space: normal;
+  }
 }
 
 @media (max-width: 374px) {
@@ -20848,13 +22044,12 @@ body.has-modal {
 .footer__contacts a {
   color: inherit;
   opacity: 0.8;
-  text-underline-offset: 0.25em;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
+  transition: color 0.3s var(--ease-out), opacity 0.3s var(--ease-out);
 }
 
 .footer__contacts a:hover {
   opacity: 1;
+  color: var(--color-accent);
 }
 
 /* The reviews band gained the reference's line under its heading. */

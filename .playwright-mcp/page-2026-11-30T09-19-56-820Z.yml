@@ -1,0 +1,839 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e5]: Booting interface
+    - generic [ref=e6]: 013 / 100
+    - generic [ref=e7]: 13%
+  - complementary "Announcement" [ref=e10]:
+    - generic [ref=e12]:
+      - list [ref=e13]:
+        - listitem [ref=e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=e16]: Batch number and purity published on every lot
+        - listitem [ref=e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=e18]:
+        - listitem [ref=e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=e21]: Batch number and purity published on every lot
+        - listitem [ref=e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=e23] [cursor=pointer]
+  - banner [ref=e27]:
+    - generic [ref=e28]:
+      - link "Lyfe Health" [ref=e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=e38]: Lyfe
+      - generic [ref=e41]:
+        - button "Sign in" [ref=e43] [cursor=pointer]
+        - button "Open cart, 0 items" [ref=e47] [cursor=pointer]
+        - button "Open menu" [ref=e52] [cursor=pointer]
+  - main [ref=e54]:
+    - generic [ref=e55]:
+      - generic [ref=e56]:
+        - generic [ref=e57]:
+          - heading "Feel better. Live stronger. Every day." [level=1] [ref=e58]:
+            - generic [ref=e59]: Feel better.
+            - generic [ref=e62]:
+              - text: Live
+              - generic [ref=e63]: stronger.
+            - generic [ref=e65]: Every day.
+          - paragraph [ref=e67]: Pre-filled, sealed and cold-packed reference materials — every lot published with its own third-party purity report.
+          - link "Explore products" [ref=e68] [cursor=pointer]:
+            - /url: "#/shop"
+        - generic [ref=e71]:
+          - generic [ref=e74]:
+            - strong [ref=e75]: 1000+
+            - text: Researchers served
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link [ref=e78] [cursor=pointer]:
+                - /url: "#/product/p1"
+                - img "Retatrutide 20mg" [ref=e79]
+            - listitem [ref=e80]:
+              - link [ref=e81] [cursor=pointer]:
+                - /url: "#/product/p4"
+                - img "Tirzepatide 40mg" [ref=e82]
+            - listitem [ref=e83]:
+              - link [ref=e84] [cursor=pointer]:
+                - /url: "#/product/p5"
+                - img "NAD+ 1000mg" [ref=e85]
+      - generic [ref=e87]:
+        - generic [aria-hidden]: Lyfe
+    - region "How every lot is supplied" [ref=e88]:
+      - list [ref=e90]:
+        - listitem [ref=e91]:
+          - generic [ref=e95]:
+            - generic [ref=e96]: Verified sourcing
+            - generic [ref=e97]: Direct from certified manufacturers. No grey-market resellers in the chain.
+        - listitem [ref=e98]:
+          - generic [ref=e101]:
+            - generic [ref=e102]: Lab-tested purity
+            - generic [ref=e103]: Every batch independently assayed by Janoshik Analytical before it is listed.
+        - listitem [ref=e104]:
+          - generic [ref=e108]:
+            - generic [ref=e109]: Sealed cold packaging
+            - generic [ref=e110]: Cold-stored, tamper-sealed and labelled accurately before it leaves the shelf.
+        - listitem [ref=e111]:
+          - generic [ref=e116]:
+            - generic [ref=e117]: A human on WhatsApp
+            - generic [ref=e118]: Real replies from a real person, usually the same working day.
+    - region "Every Lyfe Health line on the bench." [ref=e119]:
+      - generic [ref=e120]:
+        - generic [ref=e121]:
+          - generic [ref=e122]:
+            - generic [ref=e123]: Lyfe Health lines
+            - heading "Every Lyfe Health line on the bench." [level=2] [ref=e124]
+            - paragraph [ref=e127]: Four ways into the Lyfe Health catalogue — every one a live filter on lots you can order today.
+          - link "View all" [ref=e128] [cursor=pointer]:
+            - /url: "#/shop"
+        - list [ref=e131]:
+          - listitem [ref=e132]:
+            - link "GLP-1 & metabolic 3 products" [ref=e133] [cursor=pointer]:
+              - /url: "#/shop?research=metabolic"
+              - generic [ref=e135]:
+                - generic [ref=e136]: GLP-1 &metabolic
+                - generic [ref=e137]: 3 products
+          - listitem [ref=e138]:
+            - link "Recovery peptides 2 products" [ref=e139] [cursor=pointer]:
+              - /url: "#/shop?research=recovery"
+              - generic [ref=e141]:
+                - generic [ref=e142]: Recoverypeptides
+                - generic [ref=e143]: 2 products
+          - listitem [ref=e144]:
+            - link "NAD+ & cellular 1 product" [ref=e145] [cursor=pointer]:
+              - /url: "#/shop?research=cellular"
+              - generic [ref=e147]:
+                - generic [ref=e148]: NAD+ &cellular
+                - generic [ref=e149]: 1 product
+          - listitem [ref=e150]:
+            - link "Skin & Hair 2 products" [ref=e151] [cursor=pointer]:
+              - /url: "#/shop?research=formulation"
+              - generic [ref=e153]:
+                - generic [ref=e154]: Skin& Hair
+                - generic [ref=e155]: 2 products
+    - region "Bestsellers" [ref=e156]:
+      - generic [ref=e157]:
+        - generic [ref=e158]:
+          - generic [ref=e159]:
+            - generic [ref=e160]: Lyfe Health bestsellers
+            - heading "Bestsellers" [level=2] [ref=e161]
+            - paragraph [ref=e164]: The Lyfe Health lots customers come back for — each one pre-filled, sealed, cold-packed and published with its own third-party report.
+          - list [ref=e165]:
+            - listitem [ref=e166]:
+              - generic [ref=e169]: Third-partytested
+            - listitem [ref=e170]:
+              - generic [ref=e173]: Batchdocumented
+            - listitem [ref=e174]:
+              - generic [ref=e177]: Cold-packedshipping
+        - generic [ref=e178]:
+          - button "Previous products" [disabled]
+          - generic [ref=e179]:
+            - article [ref=e180]:
+              - generic [ref=e181]:
+                - link [aria-hidden] [ref=e182] [cursor=pointer]:
+                  - /url: "#/product/p1"
+                - generic [ref=e183]: Bestseller
+                - generic [ref=e184]: 99.21% verified
+                - generic [ref=e187]: 20 mg total
+              - generic [ref=e189]:
+                - link "Retatrutide 20mg" [ref=e190] [cursor=pointer]:
+                  - /url: "#/product/p1"
+                - paragraph [ref=e191]: Triple agonist · 20 mg pen
+                - generic [ref=e192]:
+                  - generic [ref=e193]: Batch AR1721TRT · Janoshik Analytical
+                  - generic [ref=e194]: $350
+                - generic [ref=e195]: Save $52.50 with the Bench Programme
+                - button "Add to cart" [ref=e196] [cursor=pointer]
+            - article [ref=e200]:
+              - generic [ref=e201]:
+                - link [aria-hidden] [ref=e202] [cursor=pointer]:
+                  - /url: "#/product/p2"
+                - generic [ref=e203]: 98.6% verified
+                - generic [ref=e206]: 2 × 35 mg pens
+              - generic [ref=e208]:
+                - link "Glow 70mg" [ref=e209] [cursor=pointer]:
+                  - /url: "#/product/p2"
+                - paragraph [ref=e210]: GHK-Cu · BPC-157 · TB-500 blend
+                - generic [ref=e211]:
+                  - generic [ref=e212]: Batch GL0621XSA · Janoshik Analytical
+                  - generic [ref=e213]: $329
+                - generic [ref=e214]: Save $49.35 with the Bench Programme
+                - button "Add to cart" [ref=e215] [cursor=pointer]
+            - article [ref=e219]:
+              - generic [ref=e220]:
+                - link [aria-hidden] [ref=e221] [cursor=pointer]:
+                  - /url: "#/product/p6"
+                - generic [ref=e222]: 99.269% verified
+                - generic [ref=e225]: 40 mg total
+              - generic [ref=e227]:
+                - link "Retatrutide 40mg" [ref=e228] [cursor=pointer]:
+                  - /url: "#/product/p6"
+                - paragraph [ref=e229]: Triple agonist · 40 mg pen
+                - generic [ref=e230]:
+                  - generic [ref=e231]: Batch AR1739JAT · Janoshik Analytical
+                  - generic [ref=e232]: $629
+                - generic [ref=e233]: Save $94.35 with the Bench Programme
+                - button "Add to cart" [ref=e234] [cursor=pointer]
+            - article [ref=e238]:
+              - generic [ref=e239]:
+                - link [aria-hidden] [ref=e240] [cursor=pointer]:
+                  - /url: "#/product/p4"
+                - generic [ref=e241]: 99.85% verified
+                - generic [ref=e244]: 40 mg total
+              - generic [ref=e246]:
+                - link "Tirzepatide 40mg" [ref=e247] [cursor=pointer]:
+                  - /url: "#/product/p4"
+                - paragraph [ref=e248]: Dual agonist · 40 mg pen
+                - generic [ref=e249]:
+                  - generic [ref=e250]: Batch TR786PAOS · Janoshik Analytical
+                  - generic [ref=e251]: $399
+                - generic [ref=e252]: Save $59.85 with the Bench Programme
+                - button "Add to cart" [ref=e253] [cursor=pointer]
+            - article [ref=e257]:
+              - generic [ref=e258]:
+                - link [aria-hidden] [ref=e259] [cursor=pointer]:
+                  - /url: "#/product/p5"
+                - generic [ref=e260]: 2 × 500 mg pens
+              - generic [ref=e262]:
+                - link "NAD+ 1000mg" [ref=e263] [cursor=pointer]:
+                  - /url: "#/product/p5"
+                - paragraph [ref=e264]: Longevity · 2 × 500 mg pens
+                - generic [ref=e265]:
+                  - generic [ref=e266]: Research use only
+                  - generic [ref=e267]: $249
+                - generic [ref=e268]: Save $37.35 with the Bench Programme
+                - button "Add to cart" [ref=e269] [cursor=pointer]
+          - button "More products" [ref=e273] [cursor=pointer]
+        - group "Product pages" [ref=e276]:
+          - button "Page 1 of 3" [ref=e277] [cursor=pointer]
+          - button "Page 2 of 3" [ref=e278] [cursor=pointer]
+          - button "Page 3 of 3" [ref=e279] [cursor=pointer]
+        - generic [ref=e280]:
+          - link "Shop all" [ref=e281] [cursor=pointer]:
+            - /url: "#/shop"
+          - paragraph [ref=e284]: Supplied strictly for laboratory research. Not for human or veterinary use.
+    - region "Subscribe to the Lyfe Health Bench Programme." [ref=e285]:
+      - generic [ref=e286]:
+        - generic [ref=e287]:
+          - generic [ref=e288]: Recurring supply from Lyfe Health
+          - heading "Subscribe to the Lyfe Health Bench Programme." [level=2] [ref=e289]:
+            - generic [ref=e290]: Subscribe to the Lyfe Health
+            - generic [ref=e292]: Bench Programme.
+          - paragraph [ref=e294]: Your bench supply, delivered with each verified batch. Choose any lot, receive it monthly for 3 deliveries, and save 15% on every one — with cold-chain shipping included.
+          - generic [ref=e295]:
+            - generic [ref=e296]: Retatrutide 20mg
+            - generic [ref=e297]: $350.00
+            - generic [ref=e298]: $297.50
+            - generic [ref=e299]: / delivery
+            - generic [ref=e300]: Save $52.50
+          - paragraph [ref=e301]: Three monthly deliveries, 15% off each. Delivery one is charged at checkout; the remaining two are invoiced monthly and you can stop at any time.
+          - generic [ref=e302]:
+            - link "Choose a lot" [ref=e303] [cursor=pointer]:
+              - /url: "#/shop"
+            - link "How verification works" [ref=e304] [cursor=pointer]:
+              - /url: "#/science?s=purity"
+          - paragraph [ref=e305]: Supplied strictly for laboratory research. Not for human or veterinary use.
+        - list [ref=e306]:
+          - listitem [ref=e307]:
+            - text: "01"
+            - heading "15% off every delivery" [level=3] [ref=e308]
+            - paragraph [ref=e309]: Enrol any lot for three monthly deliveries and save on each one.
+          - listitem [ref=e310]:
+            - text: "02"
+            - heading "Cold-chain shipping included" [level=3] [ref=e311]
+            - paragraph [ref=e312]: Insulated, cold-packed dispatch on every order that carries a Bench delivery.
+          - listitem [ref=e313]:
+            - text: "03"
+            - heading "Reserved from the batch" [level=3] [ref=e314]
+            - paragraph [ref=e315]: Your deliveries are allocated from a batch we hold, so the lot does not change mid-programme.
+          - listitem [ref=e316]:
+            - text: "04"
+            - heading "The report, on dispatch" [level=3] [ref=e317]
+            - paragraph [ref=e318]: The batch-specific certificate of analysis is emailed the moment your order ships.
+    - generic [ref=e320]:
+      - figure [ref=e321]:
+        - img "A customer holding a sealed Glow 70mg carton" [ref=e322]
+      - generic [ref=e323]:
+        - generic [ref=e324]: Inside Lyfe Health
+        - heading "Purity, verified. Paperwork, included." [level=2] [ref=e325]:
+          - generic [ref=e326]: Purity, verified.
+          - generic [ref=e328]: Paperwork, included.
+        - generic [ref=e330]:
+          - figure [ref=e331]:
+            - img "A sealed Retatrutide 20mg carton on a table beside a customer" [ref=e332]
+          - generic [ref=e333]:
+            - paragraph [ref=e334]:
+              - generic [ref=e335]: We
+              - generic [ref=e336]: started
+              - generic [ref=e337]: Lyfe
+              - generic [ref=e338]: Health
+              - generic [ref=e339]: because
+              - generic [ref=e340]: the
+              - generic [ref=e341]: research
+              - generic [ref=e342]: peptide
+              - generic [ref=e343]: market
+              - generic [ref=e344]: needed
+              - generic [ref=e345]: a
+              - generic [ref=e346]: supplier
+              - generic [ref=e347]: willing
+              - generic [ref=e348]: to
+              - generic [ref=e349]: be
+              - generic [ref=e350]: boring
+              - generic [ref=e351]: about
+              - generic [ref=e352]: the
+              - generic [ref=e353]: basics
+              - generic [ref=e354]: —
+              - generic [ref=e355]: transparent
+              - generic [ref=e356]: sourcing,
+              - generic [ref=e357]: third-party
+              - generic [ref=e358]: lab
+              - generic [ref=e359]: testing,
+              - generic [ref=e360]: and
+              - generic [ref=e361]: people
+              - generic [ref=e362]: you
+              - generic [ref=e363]: can
+              - generic [ref=e364]: actually
+              - generic [ref=e365]: message.
+              - generic [ref=e366]: Every
+              - generic [ref=e367]: batch
+              - generic [ref=e368]: is
+              - generic [ref=e369]: checked
+              - generic [ref=e370]: before
+              - generic [ref=e371]: it
+              - generic [ref=e372]: reaches
+              - generic [ref=e373]: our
+              - generic [ref=e374]: shelves,
+              - generic [ref=e375]: and
+              - generic [ref=e376]: every
+              - generic [ref=e377]: product
+              - generic [ref=e378]: is
+              - generic [ref=e379]: supplied
+              - generic [ref=e380]: strictly
+              - generic [ref=e381]: for
+              - generic [ref=e382]: laboratory
+              - generic [ref=e383]: research
+              - text: use.
+            - link "Our story" [ref=e384] [cursor=pointer]:
+              - /url: "#/about"
+    - region "How each Lyfe Health lot is prepared." [ref=e388]:
+      - generic [ref=e389]:
+        - generic [ref=e390]:
+          - paragraph [ref=e391]: The Lyfe Health process
+          - heading "How each Lyfe Health lot is prepared." [level=2] [ref=e392]:
+            - generic [ref=e393]: How each Lyfe Health
+            - generic [ref=e394]: lot is prepared.
+          - paragraph [ref=e395]: Four deliberate steps Lyfe Health takes between the manufacturer and the sealed pen on your bench — so nothing about the lot is left to chance.
+          - paragraph [ref=e396]: From the shelf to your order
+          - list [ref=e397]:
+            - listitem [ref=e398]:
+              - generic [ref=e402]:
+                - generic [ref=e403]: Verified sourcing
+                - generic [ref=e404]: Materials come from manufacturers held to strict testing, handling and documentation requirements on every production run.
+            - listitem [ref=e405]:
+              - generic [ref=e409]:
+                - generic [ref=e410]: Controlled processes
+                - generic [ref=e411]: Repeatable, documented handling so each unit matches the one before it — the point of a reference material is that it does not drift.
+            - listitem [ref=e412]:
+              - generic [ref=e416]:
+                - generic [ref=e417]: Sealed packaging
+                - generic [ref=e418]: Tamper-evident research kits, with cold-chain packing where the compound requires refrigeration.
+            - listitem [ref=e419]:
+              - generic [ref=e423]:
+                - generic [ref=e424]: Retained samples
+                - generic [ref=e425]: A reference sample is kept from every lot, so a result can be cross-checked against the material it came from.
+          - generic [ref=e426]:
+            - link "Explore our standards" [ref=e427] [cursor=pointer]:
+              - /url: "#/science"
+            - paragraph [ref=e430]:
+              - generic [ref=e431]: Transparency
+              - generic [ref=e432]: ·Testing
+              - generic [ref=e433]: ·Traceability
+        - figure [ref=e434]:
+          - img "A customer holding a sealed Retatrutide 40mg carton" [ref=e435]
+    - region "Ready to order? Browse Lyfe Health." [ref=e436]:
+      - generic [ref=e437]:
+        - paragraph [ref=e438]: One Lyfe Health standard
+        - heading "Ready to order? Browse Lyfe Health." [level=2] [ref=e439]:
+          - generic [ref=e440]: Ready to order?
+          - generic [ref=e442]: Browse Lyfe Health.
+        - paragraph [ref=e444]: Browse the full Lyfe Health catalogue — every lot sealed, cold-packed and published with its batch data.
+        - generic [ref=e445]:
+          - link "Start your order" [ref=e446] [cursor=pointer]:
+            - /url: "#/shop"
+          - link "Read the lab reports" [ref=e449] [cursor=pointer]:
+            - /url: "#/science?s=reports"
+        - paragraph [ref=e450]: Supplied strictly for laboratory research. Not for human or veterinary use.
+    - generic [ref=e451]:
+      - generic [ref=e452]:
+        - generic [ref=e453]: Lyfe Health reviews
+        - heading "Real customers. Real Lyfe Health orders." [level=2] [ref=e454]
+        - paragraph [ref=e455]: Customers on what arrived, how it was packed, and how fast someone replied. Hover a card to play.
+      - generic [ref=e456]:
+        - article [ref=e458]:
+          - generic "Ethan Carter — verified Lyfe Health customer" [ref=e459]
+          - generic [ref=e460]: Ethan Carter
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Fast support, reliable products, and a smooth ordering experience. The team truly delivers dependable quality every time.
+            - generic:
+              - generic:
+                - generic: Ethan Carter
+                - generic: Lab Procurement Specialist
+        - article [ref=e462]:
+          - generic "Samuel Bennett — verified Lyfe Health customer" [ref=e463]
+          - generic [ref=e464]: Samuel Bennett
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Everything arrived securely, communication was excellent, and the overall service exceeded expectations for a premium brand.
+            - generic:
+              - generic:
+                - generic: Samuel Bennett
+                - generic: Research Operations Lead
+        - article [ref=e466]:
+          - generic "Michelle Reed — verified Lyfe Health customer" [ref=e467]
+          - generic [ref=e468]: Michelle Reed
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Product consistency, helpful guidance, and quick responses made the entire process simple, smooth, and extremely satisfying.
+            - generic:
+              - generic:
+                - generic: Michelle Reed
+                - generic: Research Assistant
+        - article [ref=e470]:
+          - generic "Marco Ruiz — verified Lyfe Health customer" [ref=e471]
+          - generic [ref=e472]: Marco Ruiz
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Support actually answered questions about handling and storage. Most suppliers send a generic FAQ link and disappear.
+            - generic:
+              - generic:
+                - generic: Marco Ruiz
+                - generic: Procurement Lead, Vela Biotech
+        - article [ref=e474]:
+          - generic "Sasha Petrov — verified Lyfe Health customer" [ref=e475]
+          - generic [ref=e476]: Sasha Petrov
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Pricing is fair, turnaround is quick, and the certificate of analysis is more detailed than what we used to get from larger suppliers.
+            - generic:
+              - generic:
+                - generic: Sasha Petrov
+                - generic: Postdoctoral Researcher
+        - article [ref=e478]:
+          - generic "Rohan Natarajan — verified Lyfe Health customer" [ref=e479]
+          - generic [ref=e480]: Rohan Natarajan
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: WhatsApp reply within the hour. That alone changed how we plan ordering for our team.
+            - generic:
+              - generic:
+                - generic: Rohan Natarajan
+                - generic: Co-founder, Ember Research
+        - article [ref=e482]:
+          - generic "Ethan Carter — verified Lyfe Health customer" [ref=e483]
+          - generic [ref=e484]: Ethan Carter
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Fast support, reliable products, and a smooth ordering experience. The team truly delivers dependable quality every time.
+            - generic:
+              - generic:
+                - generic: Ethan Carter
+                - generic: Lab Procurement Specialist
+        - article [ref=e486]:
+          - generic "Samuel Bennett — verified Lyfe Health customer" [ref=e487]
+          - generic [ref=e488]: Samuel Bennett
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Everything arrived securely, communication was excellent, and the overall service exceeded expectations for a premium brand.
+            - generic:
+              - generic:
+                - generic: Samuel Bennett
+                - generic: Research Operations Lead
+        - article [ref=e490]:
+          - generic "Michelle Reed — verified Lyfe Health customer" [ref=e491]
+          - generic [ref=e492]: Michelle Reed
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Product consistency, helpful guidance, and quick responses made the entire process simple, smooth, and extremely satisfying.
+            - generic:
+              - generic:
+                - generic: Michelle Reed
+                - generic: Research Assistant
+        - article [ref=e494]:
+          - generic "Marco Ruiz — verified Lyfe Health customer" [ref=e495]
+          - generic [ref=e496]: Marco Ruiz
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Support actually answered questions about handling and storage. Most suppliers send a generic FAQ link and disappear.
+            - generic:
+              - generic:
+                - generic: Marco Ruiz
+                - generic: Procurement Lead, Vela Biotech
+        - article [ref=e498]:
+          - generic "Sasha Petrov — verified Lyfe Health customer" [ref=e499]
+          - generic [ref=e500]: Sasha Petrov
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Pricing is fair, turnaround is quick, and the certificate of analysis is more detailed than what we used to get from larger suppliers.
+            - generic:
+              - generic:
+                - generic: Sasha Petrov
+                - generic: Postdoctoral Researcher
+        - article [ref=e502]:
+          - generic "Rohan Natarajan — verified Lyfe Health customer" [ref=e503]
+          - generic [ref=e504]: Rohan Natarajan
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: WhatsApp reply within the hour. That alone changed how we plan ordering for our team.
+            - generic:
+              - generic:
+                - generic: Rohan Natarajan
+                - generic: Co-founder, Ember Research
+        - article [ref=e506]:
+          - generic "Ethan Carter — verified Lyfe Health customer" [ref=e507]
+          - generic [ref=e508]: Ethan Carter
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Fast support, reliable products, and a smooth ordering experience. The team truly delivers dependable quality every time.
+            - generic:
+              - generic:
+                - generic: Ethan Carter
+                - generic: Lab Procurement Specialist
+        - article [ref=e510]:
+          - generic "Samuel Bennett — verified Lyfe Health customer" [ref=e511]
+          - generic [ref=e512]: Samuel Bennett
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Everything arrived securely, communication was excellent, and the overall service exceeded expectations for a premium brand.
+            - generic:
+              - generic:
+                - generic: Samuel Bennett
+                - generic: Research Operations Lead
+        - article [ref=e514]:
+          - generic "Michelle Reed — verified Lyfe Health customer" [ref=e515]
+          - generic [ref=e516]: Michelle Reed
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Product consistency, helpful guidance, and quick responses made the entire process simple, smooth, and extremely satisfying.
+            - generic:
+              - generic:
+                - generic: Michelle Reed
+                - generic: Research Assistant
+        - article [ref=e518]:
+          - generic "Marco Ruiz — verified Lyfe Health customer" [ref=e519]
+          - generic [ref=e520]: Marco Ruiz
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Support actually answered questions about handling and storage. Most suppliers send a generic FAQ link and disappear.
+            - generic:
+              - generic:
+                - generic: Marco Ruiz
+                - generic: Procurement Lead, Vela Biotech
+        - article [ref=e522]:
+          - generic "Sasha Petrov — verified Lyfe Health customer" [ref=e523]
+          - generic [ref=e524]: Sasha Petrov
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Pricing is fair, turnaround is quick, and the certificate of analysis is more detailed than what we used to get from larger suppliers.
+            - generic:
+              - generic:
+                - generic: Sasha Petrov
+                - generic: Postdoctoral Researcher
+        - article [ref=e526]:
+          - generic "Rohan Natarajan — verified Lyfe Health customer" [ref=e527]
+          - generic [ref=e528]: Rohan Natarajan
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: WhatsApp reply within the hour. That alone changed how we plan ordering for our team.
+            - generic:
+              - generic:
+                - generic: Rohan Natarajan
+                - generic: Co-founder, Ember Research
+        - article [ref=e530]:
+          - generic "Ethan Carter — verified Lyfe Health customer" [ref=e531]
+          - generic [ref=e532]: Ethan Carter
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Fast support, reliable products, and a smooth ordering experience. The team truly delivers dependable quality every time.
+            - generic:
+              - generic:
+                - generic: Ethan Carter
+                - generic: Lab Procurement Specialist
+        - article [ref=e534]:
+          - generic "Samuel Bennett — verified Lyfe Health customer" [ref=e535]
+          - generic [ref=e536]: Samuel Bennett
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Everything arrived securely, communication was excellent, and the overall service exceeded expectations for a premium brand.
+            - generic:
+              - generic:
+                - generic: Samuel Bennett
+                - generic: Research Operations Lead
+        - article [ref=e538]:
+          - generic "Michelle Reed — verified Lyfe Health customer" [ref=e539]
+          - generic [ref=e540]: Michelle Reed
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Product consistency, helpful guidance, and quick responses made the entire process simple, smooth, and extremely satisfying.
+            - generic:
+              - generic:
+                - generic: Michelle Reed
+                - generic: Research Assistant
+        - article [ref=e542]:
+          - generic "Marco Ruiz — verified Lyfe Health customer" [ref=e543]
+          - generic [ref=e544]: Marco Ruiz
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Support actually answered questions about handling and storage. Most suppliers send a generic FAQ link and disappear.
+            - generic:
+              - generic:
+                - generic: Marco Ruiz
+                - generic: Procurement Lead, Vela Biotech
+        - article [ref=e546]:
+          - generic "Sasha Petrov — verified Lyfe Health customer" [ref=e547]
+          - generic [ref=e548]: Sasha Petrov
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: Pricing is fair, turnaround is quick, and the certificate of analysis is more detailed than what we used to get from larger suppliers.
+            - generic:
+              - generic:
+                - generic: Sasha Petrov
+                - generic: Postdoctoral Researcher
+        - article [ref=e550]:
+          - generic "Rohan Natarajan — verified Lyfe Health customer" [ref=e551]
+          - generic [ref=e552]: Rohan Natarajan
+          - generic:
+            - generic "Five out of five": ★★★★★
+            - paragraph: WhatsApp reply within the hour. That alone changed how we plan ordering for our team.
+            - generic:
+              - generic:
+                - generic: Rohan Natarajan
+                - generic: Co-founder, Ember Research
+    - generic [ref=e553]:
+      - heading "Why customers choose Lyfe Health." [level=2] [ref=e554]:
+        - generic [ref=e555]: Why customers
+        - generic [ref=e557]: choose Lyfe Health.
+      - generic [ref=e559]:
+        - generic [aria-hidden]:
+          - generic: Why
+          - generic: choose us
+        - generic [ref=e560]:
+          - figure:
+            - img "A customer holding a sealed Glow 70mg pre-filled pen"
+          - img "Three sealed research cartons stacked" [ref=e561]
+          - list [ref=e565]:
+            - listitem [ref=e566]:
+              - generic [ref=e567]: "01"
+              - generic [ref=e568]:
+                - generic [ref=e569]: Reorder with confidence
+                - generic [ref=e570]: One spec, one fill volume, every time.
+            - listitem [ref=e571]:
+              - generic [ref=e572]: "02"
+              - generic [ref=e573]:
+                - generic [ref=e574]: Check the numbers first
+                - generic [ref=e575]: Purity and batch on every product page.
+            - listitem [ref=e576]:
+              - generic [ref=e577]: "03"
+              - generic [ref=e578]:
+                - generic [ref=e579]: Cold-packed and tracked
+                - generic [ref=e580]: Sealed, with the batch paperwork inside.
+            - listitem [ref=e581]:
+              - generic [ref=e582]: "04"
+              - generic [ref=e583]:
+                - generic [ref=e584]: A real person answers
+                - generic [ref=e585]: On WhatsApp, usually the same day.
+    - generic [ref=e587]:
+      - generic [ref=e588]:
+        - heading "Lyfe Health Frequently Asked Questions" [level=2] [ref=e589]:
+          - generic [ref=e590]: Lyfe Health
+          - generic [ref=e593]:
+            - text: Frequently
+            - emphasis [ref=e594]: Asked
+          - generic [ref=e595]: Questions
+        - figure [ref=e597]:
+          - img "A customer holding a sealed BPC-157 & TB-500 pre-filled pen" [ref=e598]
+        - button "View more" [ref=e599] [cursor=pointer]
+      - generic [ref=e600]:
+        - generic [ref=e601]:
+          - button "What documentation comes with each order?" [ref=e602] [cursor=pointer]
+          - paragraph [ref=e607]: Every Lyfe Health research kit is paired with a batch-specific certificate of analysis listing lot number, HPLC purity, and mass-spec confirmation. Storage and handling notes are included on the packing slip.
+        - generic [ref=e608]:
+          - button "How is purity verified?" [ref=e609] [cursor=pointer]
+          - paragraph [ref=e614]: Each batch is independently tested by reverse-phase HPLC and high-resolution mass spectrometry, then verified by Janoshik Analytical. We retain a reference sample from every lot for cross-verification on request.
+        - generic [ref=e615]:
+          - button "How is the product packaged?" [ref=e616] [cursor=pointer]
+          - paragraph [ref=e621]: Products are sealed inside tamper-evident research kits with pre-filled research devices. Cold-chain packaging is used where the compound requires refrigeration.
+        - generic [ref=e622]:
+          - button "What's the return policy?" [ref=e623] [cursor=pointer]
+          - paragraph [ref=e628]: We don't accept returns on opened or temperature-compromised kits. If a research kit arrives damaged or out of spec, contact us within 48 hours of receipt and we'll replace or refund.
+    - region "Lyfe Health batch drops, storage notes and sourcing updates." [ref=e629]:
+      - generic [ref=e630]:
+        - generic [ref=e631]:
+          - text: The Lyfe Health edit
+          - heading "Lyfe Health batch drops, storage notes and sourcing updates." [level=2] [ref=e632]
+          - paragraph [ref=e633]: Occasional email when a new lot is verified and listed. No spam.
+        - generic [ref=e634]:
+          - generic [ref=e635] [cursor=pointer]: Email address
+          - textbox "Email address" [ref=e636]:
+            - /placeholder: you@laboratory.com
+          - textbox [aria-hidden] [ref=e637]
+          - button "Join" [ref=e638] [cursor=pointer]
+          - status [ref=e639]: We use your address for the edit only. Unsubscribe in one click.
+    - generic [ref=e640]:
+      - generic [ref=e642]:
+        - generic [ref=e643]: Contact us
+        - heading "Orders, batches and paperwork — ask Lyfe Health anything." [level=2] [ref=e644]
+        - link "hello@lyfehealth.com" [ref=e645] [cursor=pointer]:
+          - /url: mailto:hello@lyfehealth.com
+          - generic [aria-hidden] [ref=e647]:
+            - generic [ref=e648]: h
+            - generic [ref=e649]: e
+            - generic [ref=e650]: l
+            - generic [ref=e651]: l
+            - generic [ref=e652]: o
+            - generic [ref=e653]: "@"
+            - generic [ref=e654]: l
+            - generic [ref=e655]: "y"
+            - generic [ref=e656]: f
+            - generic [ref=e657]: e
+            - generic [ref=e658]: h
+            - generic [ref=e659]: e
+            - generic [ref=e660]: a
+            - generic [ref=e661]: l
+            - generic [ref=e662]: t
+            - generic [ref=e663]: h
+            - generic [ref=e664]: .
+            - generic [ref=e665]: c
+            - generic [ref=e666]: o
+            - generic [ref=e667]: m
+        - link "Track an order" [ref=e669] [cursor=pointer]:
+          - /url: "#/track"
+      - generic [ref=e670]:
+        - generic [ref=e671]:
+          - generic [ref=e672]: Shop
+          - link "All products" [ref=e673] [cursor=pointer]:
+            - /url: "#/shop"
+          - link "Lab reports" [ref=e674] [cursor=pointer]:
+            - /url: "#/science?s=reports"
+        - generic [ref=e675]:
+          - generic [ref=e676]: Help
+          - link "Track order" [ref=e677] [cursor=pointer]:
+            - /url: "#/track"
+          - link "FAQ" [ref=e678] [cursor=pointer]:
+            - /url: "#faq"
+        - generic [ref=e679]:
+          - generic [ref=e680]: Follow
+          - link "Instagram" [ref=e681] [cursor=pointer]:
+            - /url: https://instagram.com/lyfehealth
+          - link "Email" [ref=e682] [cursor=pointer]:
+            - /url: mailto:hello@lyfehealth.com
+  - contentinfo [ref=e683]:
+    - generic [ref=e684]:
+      - generic [ref=e685]:
+        - generic [ref=e686]:
+          - generic [ref=e687]:
+            - generic [ref=e688]: Lyfe
+            - generic [ref=e689]: Health
+          - paragraph [ref=e690]: Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.
+          - list [ref=e691]:
+            - listitem [ref=e692]:
+              - link "hello@lyfehealth.com" [ref=e693] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=e694]:
+              - link "WhatsApp" [ref=e695] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=e696]:
+            - heading "Stay updated" [level=4] [ref=e697]
+            - generic [ref=e698]:
+              - textbox "Email address" [ref=e699]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=e700] [cursor=pointer]
+            - paragraph [ref=e701]: Research updates and restock alerts. No spam.
+        - generic [ref=e702]:
+          - heading "Shop" [level=4] [ref=e703]
+          - list [ref=e704]:
+            - listitem [ref=e705]:
+              - link "Metabolic" [ref=e706] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=e707]:
+              - link "Recovery" [ref=e708] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=e709]:
+              - link "Cellular" [ref=e710] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=e711]:
+              - link "Skin & Hair" [ref=e712] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=e713]:
+              - link "All products" [ref=e714] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=e715]:
+          - heading "Laboratory" [level=4] [ref=e716]
+          - list [ref=e717]:
+            - listitem [ref=e718]:
+              - link "Bench Programme" [ref=e719] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=e720]:
+              - link "Our story" [ref=e721] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=e722]:
+              - link "Lab reports" [ref=e723] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=e724]:
+              - link "Contact" [ref=e725] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=e726]:
+              - link "Account" [ref=e727] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=e728]:
+          - heading "Client care" [level=4] [ref=e729]
+          - list [ref=e730]:
+            - listitem [ref=e731]:
+              - link "Track order" [ref=e732] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=e733]:
+              - link "FAQ" [ref=e734] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=e735]:
+              - link "Press Release" [ref=e736] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=e737]:
+              - link "Refund Policy" [ref=e738] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=e739]:
+              - link "Shipping Policy" [ref=e740] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=e741]:
+              - link "Privacy Policy" [ref=e742] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=e743]:
+              - link "Terms Of Service" [ref=e744] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=e745]:
+          - heading "Follow" [level=4] [ref=e746]
+          - list [ref=e747]:
+            - listitem [ref=e748]:
+              - link "WhatsApp" [ref=e749] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=e750]:
+              - link "Instagram" [ref=e751] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=e752]:
+              - link "Email" [ref=e753] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=e755]:
+        - generic [ref=e756]: © 2026 Lyfe Health
+        - generic [ref=e757]: Global research supply
+      - paragraph [ref=e758]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=e759]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 0 items
+        - button: ×
+      - generic:
+        - generic [aria-hidden]: ◌
+        - paragraph: Your cart is empty.
+        - button: Browse catalogue

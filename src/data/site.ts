@@ -1,32 +1,47 @@
-import productRetatrutide from "../assets/products/retatrutide-20mg.webp";
-import productGlow from "../assets/products/glow-70mg.webp";
-import productBpcTb from "../assets/product-1-new.jpeg";
-import productTirzepatide from "../assets/products/tirzepatide-40mg.webp";
-import productNad from "../assets/products/nad-1000mg.webp";
-import productRetatrutide40 from "../assets/products/retatrutide-40mg.webp";
+/* Client drop `assets/new-products/` (2026-11-30), re-framed to 4:3 — the ratio
+   `.range__media` uses, so the card crops nothing. The drops are 1280x1600 with
+   the pack centred and a flat #e4dace ground, which is exactly `--range-tile`;
+   they were composed for these cards. The sides are padded in that same colour
+   so the join is invisible, and the pack is left at 80% width / ~69% height so
+   the 16/9 shop tile's `cover` crop (middle 75%) still cannot clip it.
+   Every one of the six carries its real strength — checked against the badge on
+   each carton, Glow's 10/10/50mg being the 70mg blend.
+   ⚠ `assets/products/*.webp` (the transparent-canvas renders these supersede)
+   stay on disk and are STILL IMPORTED by `WhyChoose` and `PartnerModal`, whose
+   crops isolate the carton out of that tall transparent canvas — a beige 4:3
+   frame there would render a mostly-empty tile. Don't repoint those too. */
+import productRetatrutide from "../assets/products/retatrutide-20mg-beige.webp";
+import productGlow from "../assets/products/glow-70mg-beige.webp";
+import productBpcTb from "../assets/products/bpc-tb-500-40mg-beige.webp";
+import productTirzepatide from "../assets/products/tirzepatide-40mg-beige.webp";
+import productNad from "../assets/products/nad-1000mg-beige.webp";
+import productRetatrutide40 from "../assets/products/retatrutide-40mg-beige.webp";
 import janoshikTirzepatide40 from "../assets/janoshik/tirzepatide-40mg.png";
 import janoshikRetatrutide20 from "../assets/janoshik/retatrutide-20mg.png";
 import janoshikRetatrutide40 from "../assets/janoshik/retatrutide-40mg.png";
 import janoshikGlow70 from "../assets/janoshik/glow-70mg.png";
 import janoshikBpcTb500 from "../assets/janoshik/bpc-tb500-40mg.png";
-import reta20Pen from "../assets/product-media/reta20-pen.jpg";
-import reta20Open from "../assets/product-media/reta20-open.jpg";
-import reta20Uv from "../assets/product-media/reta20-uv.jpg";
-import reta40Pen from "../assets/product-media/reta40-pen.jpg";
-import reta40Open from "../assets/product-media/reta40-open.jpg";
-import reta40Uv from "../assets/product-media/reta40-uv.jpg";
-import glowPen from "../assets/product-media/glow-pen.jpg";
-import glowOpen from "../assets/product-media/glow-open.jpg";
-import glowUv from "../assets/product-media/glow-uv.jpg";
-import bpcPen from "../assets/product-media/bpc-pen.jpg";
-import bpcOpen from "../assets/product-media/bpc-open.jpg";
-import bpcUv from "../assets/product-media/bpc-uv.jpg";
-import tirzPen from "../assets/product-media/tirz-pen.jpg";
-import tirzOpen from "../assets/product-media/tirz-open.jpg";
-import tirzUv from "../assets/product-media/tirz-uv.jpg";
-import nadPen from "../assets/product-media/nad-pen.jpg";
-import nadOpen from "../assets/product-media/nad-open.jpg";
-import nadUv from "../assets/product-media/nad-uv.jpg";
+/* PDP gallery, client drop 2026-11-30 (`assets/product-detail-page/`, untouched
+   as the source of truth; its `add/` subfolder is the lifestyle frame).
+   These REPLACE the `assets/product-media/*.jpg` press shots, which are tiled
+   edge to edge with `www.ALLUVI.org` watermarks and a "unauthorized copying ...
+   strictly prohibited" line — manufacturer authentication images that should
+   never have been a storefront gallery. Those files stay on disk, unimported.
+   Both sets are square (1254px) with the headline in the top quarter, which is
+   why `.pdp__media` is square and `contain`: the old 1.497 frame would have cut
+   the headline clean off. */
+import reta20Detail from "../assets/product-detail/retatrutide-20mg-detail.webp";
+import reta20Life from "../assets/product-detail/retatrutide-20mg-lifestyle.webp";
+import reta40Detail from "../assets/product-detail/retatrutide-40mg-detail.webp";
+import reta40Life from "../assets/product-detail/retatrutide-40mg-lifestyle.webp";
+import glowDetail from "../assets/product-detail/glow-70mg-detail.webp";
+import glowLife from "../assets/product-detail/glow-70mg-lifestyle.webp";
+import bpcDetail from "../assets/product-detail/bpc-tb-500-40mg-detail.webp";
+import bpcLife from "../assets/product-detail/bpc-tb-500-40mg-lifestyle.webp";
+import tirzDetail from "../assets/product-detail/tirzepatide-40mg-detail.webp";
+import tirzLife from "../assets/product-detail/tirzepatide-40mg-lifestyle.webp";
+import nadDetail from "../assets/product-detail/nad-1000mg-detail.webp";
+import nadLife from "../assets/product-detail/nad-1000mg-lifestyle.webp";
 import standardPurity from "../assets/standards/purity.webp";
 import standardConsistency from "../assets/standards/consistency.webp";
 import standardPackaging from "../assets/standards/packaging.webp";
@@ -54,7 +69,7 @@ export const site = {
      clause is evidenced elsewhere on the site. `role` is still read by the
      meta/SEO copy, so both stay. */
   tagline:
-    "Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.",
+    "Research peptides from ALLUVI Healthcare, tested by an independent lab and shipped sealed and cold. If you have a question, a real person answers on WhatsApp.",
   location: "Global research supply",
   email: "hello@lyfehealth.com",
   phone: "+1 000 000 0000",
@@ -96,7 +111,7 @@ export const heroCopy = {
      product disc between them, which is how the reference sets its second
      line. */
   lines: [["Feel better."], ["Live", "stronger."], ["Every day."]],
-  lede: "Pre-filled, sealed and cold-packed reference materials — every lot published with its own third-party purity report.",
+  lede: "Pre-filled research pens, sealed and shipped cold. The lab report sits on each product page, so you can check the numbers before you order.",
   cta: { label: "Explore products", href: "#/shop" },
   /* Already published on the About page (`aboutCopy.stats`); not a new claim. */
   proof: { value: "1000+", label: "Researchers served" },
@@ -139,7 +154,7 @@ export const rangeCopy = {
      this project. Raise it if the lot list grows without a new instruction. */
   eyebrow: `${site.name} bestsellers`,
   title: "Bestsellers",
-  lead: `The ${site.name} lots customers come back for — each one pre-filled, sealed, cold-packed and published with its own third-party report.`,
+  lead: `The ${site.name} lots people reorder most. Pre-filled, sealed and cold-packed, with the lab report on each product page.`,
   shopAll: { label: "Shop all", href: "#/shop" },
   note: "Supplied strictly for laboratory research. Not for human or veterinary use.",
   /* The three marks top right (2026-10-20 rebuild). The reference's read
@@ -675,11 +690,11 @@ export const reelCopy = {
    every stocked lot links to its own third-party report. Replace this the day
    a real offer is configured, not before. */
 export const announcementCopy = {
-  message: "Every lot ships with its own third-party lab report.",
+  message: "Independent lab reports, published batch by batch.",
   /* The full sentence ellipsises below ~430px in uppercase mono, and the word
      it loses is "third-party" — the only part that carries any weight. This
      keeps that and drops the rest; CSS picks one. */
-  messageShort: "Third-party tested, every lot.",
+  messageShort: "Independently lab-tested.",
   link: { label: "See the reports", href: "#/science?s=reports" },
   dismissLabel: "Dismiss announcement",
   /* ⚠ MARQUEE, 2026-10-21 — the bar was remounted and rebuilt to the client
@@ -696,7 +711,7 @@ export const announcementCopy = {
   marquee: [
     "Third-party tested by Janoshik Analytical",
     "Sealed and cold-packed before dispatch",
-    "Batch number and purity published on every lot",
+    "Batch number and purity on the product page",
     "For research use only — not for human or veterinary use",
   ],
 };
@@ -721,7 +736,7 @@ export const partnerModal = {
   brand: "ALLUVI",
   brandSub: "Healthcare",
   title: "Authorised reseller of ALLUVI research kits.",
-  lead: "Every pen on this site is a genuine ALLUVI Healthcare kit, supplied through our authorised partnership, batch-verified by Janoshik Analytical and shipped sealed and cold.",
+  lead: "Every pen we sell is a genuine ALLUVI Healthcare kit, supplied through our authorised partnership. Batches are tested by Janoshik Analytical, and every order ships sealed and cold.",
   marks: ["Genuine ALLUVI batches", "Janoshik verified"],
   ctas: [
     { label: "Shop the range", href: "#/shop", primary: true },
@@ -775,22 +790,22 @@ export const benchCopy = {
     {
       number: "01",
       title: "15% off every delivery",
-      text: "Enrol any lot for three monthly deliveries and save on each one.",
+      text: "Pick a lot, take it as three monthly deliveries, and save 15% on each one.",
     },
     {
       number: "02",
-      title: "Cold-chain shipping included",
-      text: "Insulated, cold-packed dispatch on every order that carries a Bench delivery.",
+      title: "Packed cold, every time",
+      text: "Each delivery ships sealed in an insulated mailer with a cold pack, the same as any order.",
     },
     {
       number: "03",
-      title: "Reserved from the batch",
-      text: "Your deliveries are allocated from a batch we hold, so the lot does not change mid-programme.",
+      title: "Stop whenever you like",
+      text: "Three deliveries is the plan, but you can cancel the ones still to come at any time.",
     },
     {
       number: "04",
-      title: "The report, on dispatch",
-      text: "The batch-specific certificate of analysis is emailed the moment your order ships.",
+      title: "Check the lot first",
+      text: "Batch number and lab results are on the product page, so you know exactly what you are signing up for.",
     },
   ],
   ctas: [
@@ -816,12 +831,12 @@ export const benchCopy = {
  */
 export const newsletterCopy = {
   eyebrow: `The ${site.name} edit`,
-  title: `${site.name} batch drops, storage notes and sourcing updates.`,
-  lead: "Occasional email when a new lot is verified and listed. No spam.",
+  title: `New batches and updates from ${site.name}.`,
+  lead: "An occasional email when a new lot is tested and listed, plus the odd storage or sourcing note. Nothing else.",
   placeholder: "you@laboratory.com",
   submitLabel: "Join",
   offer: null as { percent: number; code: string } | null,
-  note: "We use your address for the edit only. Unsubscribe in one click.",
+  note: "We only use your address for these emails. Unsubscribe in one click.",
 };
 
 /**
@@ -846,8 +861,8 @@ export const bestsellerIds = ["p1"];
    rendered from the array and need no edit. */
 export const categoryCopy = {
   eyebrow: `${site.name} lines`,
-  title: `Every ${site.name} line on the bench.`,
-  lead: `Four ways into the ${site.name} catalogue — every one a live filter on lots you can order today.`,
+  title: `Shop ${site.name} by line.`,
+  lead: `Four product lines. Pick one to see every lot in it, all in stock and ready to order.`,
   allLabel: "View all",
   allHref: "#/shop",
 };
@@ -891,7 +906,7 @@ export const finalCtaCopy = {
   /* No lot count here on purpose: the reference heads its band "six verified
      lines", and five of our six carry a published report — NAD+ does not. */
   eyebrow: `One ${site.name} standard`,
-  lead: `Browse the full ${site.name} catalogue — every lot sealed, cold-packed and published with its batch data.`,
+  lead: `Browse the full ${site.name} range. Every order ships sealed and cold-packed, and the lab results are on each product page.`,
   primary: { label: "Start your order", href: "#/shop" },
   secondary: { label: "Read the lab reports", href: "#/science?s=reports" },
   note: "Supplied strictly for laboratory research. Not for human or veterinary use.",
@@ -1157,23 +1172,23 @@ export const collageCopy = {
 export const trustBar = [
   {
     icon: "seal",
-    label: "Verified sourcing",
-    note: "Direct from certified manufacturers. No grey-market resellers in the chain.",
+    label: "Genuine ALLUVI kits",
+    note: "Supplied through our authorised ALLUVI Healthcare partnership, never via grey-market resellers.",
   },
   {
     icon: "lab",
     label: "Lab-tested purity",
-    note: "Every batch independently assayed by Janoshik Analytical before it is listed.",
+    note: "Batches are tested by Janoshik Analytical, an independent lab, and the results go on the product page.",
   },
   {
     icon: "doc",
     label: "Sealed cold packaging",
-    note: "Cold-stored, tamper-sealed and labelled accurately before it leaves the shelf.",
+    note: "Kept refrigerated, tamper-sealed, and shipped in an insulated mailer with a cold pack.",
   },
   {
     icon: "truck",
     label: "A human on WhatsApp",
-    note: "Real replies from a real person, usually the same working day.",
+    note: "Message us and a person replies, usually the same working day. No bots.",
   },
 ];
 
@@ -1228,7 +1243,7 @@ export const showcaseCopy = {
 export const aboutCopy = {
   heading: "Purity, verified. Paperwork, included.",
   paragraph:
-    "We started Lyfe Health because the research peptide market needed a supplier willing to be boring about the basics — transparent sourcing, third-party lab testing, and people you can actually message. Every batch is checked before it reaches our shelves, and every product is supplied strictly for laboratory research use.",
+    "We started Lyfe Health because buying research peptides shouldn't involve guesswork. So we keep the basics simple: genuine ALLUVI kits, independent lab testing, and people you can actually message. Batches are checked before they go on sale, and everything we sell is for laboratory research use only.",
   /* **Safe to relabel for the shop — these do not reach the home band.**
      `AboutBand` reads `paragraph` only; `stats` and `signals` surface on the
      `#/about` page and in the unmounted `About` / `ProductPlinth`. The figures
@@ -1269,9 +1284,9 @@ export const whyUs = [
   {
     number: "02",
     title: "Check the numbers first",
-    note: "Purity and batch on every product page.",
+    note: "Purity and batch on the product page.",
     description:
-      "Purity, batch number and the full compound breakdown sit on the product page. Read them before you add to cart, not after it arrives.",
+      "For every tested lot, the purity, batch number and compound breakdown are on the product page. Read them before you add to cart, not after it arrives.",
     image: whyPurity,
   },
   {
@@ -1280,9 +1295,9 @@ export const whyUs = [
        each in a 318px column or the hairline rules stop reading as a set.
        "Sealed" moves into the note rather than being dropped. */
     title: "Cold-packed and tracked",
-    note: "Sealed, with the batch paperwork inside.",
+    note: "Sealed, insulated, with tracking.",
     description:
-      "Every order ships sealed in an insulated mailer with a cold pack and a tracking number, and the batch paperwork travels with it.",
+      "Every order ships sealed in an insulated mailer with a cold pack and a tracking number, with a research information sheet in the box.",
     image: whyService,
   },
   {
@@ -1290,7 +1305,7 @@ export const whyUs = [
     title: "A real person answers",
     note: "On WhatsApp, usually the same day.",
     description:
-      "Message us about an order, a batch or a document and a person replies — usually the same day. No ticket queue, no bot.",
+      "Ask about an order, a batch or a document and a person replies, usually the same day. No ticket queue, no bot.",
     image: whySupport,
   },
 ];
@@ -1302,7 +1317,7 @@ export const services = [
     number: "01",
     title: "Tested before it ships",
     description:
-      "Every batch goes out with its own third-party purity report — open it on the product page before you buy.",
+      "Tested batches are listed with their independent lab report. Open it on the product page before you buy.",
     image: standardPurity,
     link: { label: "See a report", href: "#/science?s=reports" },
   },
@@ -1310,7 +1325,7 @@ export const services = [
     number: "02",
     title: "The same every order",
     description:
-      "Fixed-volume, pre-filled devices made to one spec, so a reorder matches what you had last time.",
+      "Pre-filled pens made to one spec, so a reorder matches what you had last time.",
     image: standardConsistency,
     link: { label: "Browse the range", href: "#/shop" },
   },
@@ -1326,7 +1341,7 @@ export const services = [
     number: "04",
     title: "A real person on WhatsApp",
     description:
-      "Questions about an order, a batch or a document? Message us and you'll get an answer, usually same day.",
+      "Questions about an order, a batch or a document? Message us and you'll get an answer, usually the same day.",
     image: standardSupport,
     link: { label: "Message us", href: "#contact" },
   },
@@ -1342,12 +1357,12 @@ export const projects = [
     summary:
       "Triple-agonist of GLP-1, GIP and glucagon receptors. One pre-filled pen, 20 mg total, sealed and cold-packed.",
     description:
-      "A 20mg Retatrutide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.",
+      "Retatrutide, 20 mg in a single pre-filled pen. It arrives sealed and cold-packed with a research information sheet, and is supplied for controlled laboratory research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#ffeec8",
     image: productRetatrutide,
-    subImages: [productRetatrutide, reta20Pen, reta20Open, reta20Uv],
+    subImages: [productRetatrutide, reta20Detail, reta20Life],
     specs: [
       { label: "Purity", value: "≥99% HPLC" },
       { label: "Form", value: "Pre-filled pen" },
@@ -1366,7 +1381,7 @@ export const projects = [
       reportImages: [janoshikRetatrutide20],
     },
     packageContents: [
-      "Pre-filled Research pen (20mg Retatrutide)",
+      "Pre-filled research pen (20 mg Retatrutide)",
       "Research information sheet",
     ],
     storageLogic: [
@@ -1383,12 +1398,12 @@ export const projects = [
     summary:
       "GHK-Cu paired with BPC-157 and TB-500 in one blend. Two pre-filled pens, 35 mg each.",
     description:
-      "A 70mg Glow formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.",
+      "A 70 mg blend of GHK-Cu (50 mg), BPC-157 (10 mg) and TB-500 (10 mg), split across two pre-filled pens. It arrives sealed and cold-packed with a research information sheet, and is supplied for controlled laboratory research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#c9d8ff",
     image: productGlow,
-    subImages: [productGlow, glowPen, glowOpen, glowUv],
+    subImages: [productGlow, glowDetail, glowLife],
     specs: [
       { label: "Purity", value: "≥98% HPLC" },
       { label: "Form", value: "Pre-filled pens" },
@@ -1409,7 +1424,7 @@ export const projects = [
       reportImages: [janoshikGlow70],
     },
     packageContents: [
-      "2 × Pre-filled Research pens (each contains 5mg BPC-157, 5mg TB-500, 25mg GHK-Cu)",
+      "2 × pre-filled research pens (each 5 mg BPC-157, 5 mg TB-500, 25 mg GHK-Cu)",
       "Total contents: 10mg BPC-157, 10mg TB-500, 50mg GHK-Cu",
       "Research information sheet",
     ],
@@ -1427,12 +1442,12 @@ export const projects = [
     summary:
       "Higher-content triple-agonist of GLP-1, GIP and glucagon receptors. One pre-filled pen, 40 mg total.",
     description:
-      "A 40mg Retatrutide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.",
+      "Retatrutide, 40 mg in a single pre-filled pen. Twice the content of the 20 mg lot, in the same sealed, cold-packed format, and supplied for controlled laboratory research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#ffe0b8",
     image: productRetatrutide40,
-    subImages: [productRetatrutide40, reta40Pen, reta40Open, reta40Uv],
+    subImages: [productRetatrutide40, reta40Detail, reta40Life],
     specs: [
       { label: "Purity", value: "≥99% HPLC" },
       { label: "Form", value: "Pre-filled pen" },
@@ -1451,7 +1466,7 @@ export const projects = [
       reportImages: [janoshikRetatrutide40],
     },
     packageContents: [
-      "Pre-filled Research pen (40mg Retatrutide)",
+      "Pre-filled research pen (40 mg Retatrutide)",
       "Research information sheet",
     ],
     storageLogic: [
@@ -1468,12 +1483,12 @@ export const projects = [
     summary:
       "Dual agonist of GLP-1 and GIP receptors. One pre-filled pen, 40 mg total, sealed and cold-packed.",
     description:
-      "A 40mg Tirzepatide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.",
+      "Tirzepatide, 40 mg in a single pre-filled pen. It arrives sealed and cold-packed with a research information sheet, and is supplied for controlled laboratory research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#ffd4c2",
     image: productTirzepatide,
-    subImages: [productTirzepatide, tirzPen, tirzOpen, tirzUv],
+    subImages: [productTirzepatide, tirzDetail, tirzLife],
     specs: [
       { label: "Purity", value: "≥99% HPLC" },
       { label: "Form", value: "Pre-filled pen" },
@@ -1492,7 +1507,7 @@ export const projects = [
       reportImages: [janoshikTirzepatide40],
     },
     packageContents: [
-      "Pre-filled Research pen (40mg Tirzepatide)",
+      "Pre-filled research pen (40 mg Tirzepatide)",
       "Research information sheet",
     ],
     storageLogic: [
@@ -1509,12 +1524,12 @@ export const projects = [
     summary:
       "BPC-157 and TB-500 paired in one pre-filled pen — 20 mg of each, 40 mg total.",
     description:
-      "A 40mg BPC-157 & TB-500 formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.",
+      "BPC-157 and TB-500, 20 mg of each in one pre-filled pen. It arrives sealed and cold-packed with a research information sheet, and is supplied for controlled laboratory research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#d6ffd0",
     image: productBpcTb,
-    subImages: [productBpcTb, bpcPen, bpcOpen, bpcUv],
+    subImages: [productBpcTb, bpcDetail, bpcLife],
     specs: [
       { label: "Purity", value: "≥99% HPLC" },
       { label: "Form", value: "Pre-filled pen" },
@@ -1534,7 +1549,7 @@ export const projects = [
       reportImages: [janoshikBpcTb500],
     },
     packageContents: [
-      "Pre-filled Research pen (20mg BPC-157, 20mg TB-500)",
+      "Pre-filled research pen (20 mg BPC-157, 20 mg TB-500)",
       "Research information sheet",
     ],
     storageLogic: [
@@ -1551,12 +1566,12 @@ export const projects = [
     summary:
       "NAD+ (nicotinamide adenine dinucleotide). Two pre-filled pens, 500 mg each, 1,000 mg total.",
     description:
-      "NAD+ (Nicotinamide Adenine Dinucleotide) research formulation for laboratory analysis and in vitro studies only. Provided exclusively for controlled laboratory R&D applications.",
+      "NAD+ (nicotinamide adenine dinucleotide), 1,000 mg across two sealed 500 mg pre-filled pens. Supplied cold-packed with a research information sheet, for laboratory and in vitro research only.",
     safetyProtocol:
       "Produced for laboratory research only. Not for human or veterinary consumption.",
     accent: "#ffeec8",
     image: productNad,
-    subImages: [productNad, nadPen, nadOpen, nadUv],
+    subImages: [productNad, nadDetail, nadLife],
     specs: [
       { label: "Purity", value: "≥99% HPLC" },
       { label: "Form", value: "Pre-filled pens" },
@@ -1637,7 +1652,7 @@ export const testimonials = [
 export const faqCopy = {
   promo: {
     lines: ["Ready to order", "a documented lot?"],
-    lead: "Every kit ships sealed and cold-packed with the batch certificate of analysis for its own lot. Browse the catalogue, or ask before you order — we answer either way.",
+    lead: "Orders ship sealed and cold-packed, and the lab report for each tested lot is on its product page. Can't find your answer here? Message us before you order.",
     button: { label: "Shop the range", href: "#/shop" },
     /* **Names nothing the picture implies.** The client's photograph carries
        a chain of health-outcome graphics; the crop favours the figure and
@@ -1665,27 +1680,27 @@ export const faqItems = [
   {
     question: "What documentation comes with each order?",
     answer:
-      `Every ${site.name} research kit is paired with a batch-specific certificate of analysis listing lot number, HPLC purity, and mass-spec confirmation. Storage and handling notes are included on the packing slip.`,
+      `Each product page shows that lot's Janoshik lab report: batch number, purity and the measured content of each compound, with the original scan. Every kit also includes a research information sheet with storage and handling notes.`,
   },
   {
     question: "How is purity verified?",
     answer:
-      "Each batch is independently tested by reverse-phase HPLC and high-resolution mass spectrometry, then verified by Janoshik Analytical. We retain a reference sample from every lot for cross-verification on request.",
+      "Batches are sent to Janoshik Analytical, an independent lab, which confirms identity and measures content and, where the test covers it, purity. We publish the report exactly as it came back, original scan included.",
   },
   {
     question: "How is the product packaged?",
     answer:
-      "Products are sealed inside tamper-evident research kits with pre-filled research devices. Cold-chain packaging is used where the compound requires refrigeration.",
+      "Each pre-filled pen comes in a sealed, tamper-evident kit, and every order ships in an insulated mailer with a cold pack.",
   },
   {
     question: "What's the return policy?",
     answer:
-      "We don't accept returns on opened or temperature-compromised kits. If a research kit arrives damaged or out of spec, contact us within 48 hours of receipt and we'll replace or refund.",
+      "If a kit arrives damaged, wrong or out of spec, email us within 48 hours of delivery with your order number and a photo, and we'll replace it or refund you. Other returns need to be requested within 7 days of delivery, and we can't take back opened or temperature-compromised kits. The refund policy has the full details.",
   },
   {
     question: "How can I pay?",
     answer:
-      "Bank transfer, card payments via our checkout, and crypto on request. Institutional purchase orders are accepted with prior credit approval.",
+      "Card or bank transfer at checkout. Crypto is available on request, so message us before you order if you'd like to pay that way.",
   },
   {
     question: "Who are these materials for?",
@@ -1695,7 +1710,7 @@ export const faqItems = [
   {
     question: "How should a kit be stored once it arrives?",
     answer:
-      "Refrigerate between 2–8°C and do not freeze. Kits ship sealed in a fixed-volume format, so keep them sealed until the material is needed. The storage and handling notes for the specific lot are printed on the packing slip and on each product page.",
+      "Refrigerate between 2–8°C and do not freeze. Kits ship sealed in a fixed-volume format, so keep them sealed until the material is needed. The storage and handling notes for each lot are on the information sheet in the box and on its product page.",
   },
 ];
 

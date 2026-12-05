@@ -195,7 +195,7 @@ export function AboutPage() {
               loading="lazy"
               decoding="async"
               width={1400}
-              height={1056}
+              height={930}
             />
           </figure>
 
@@ -276,8 +276,8 @@ export function AboutPage() {
               alt={ordering.imageAlt}
               loading="lazy"
               decoding="async"
-              width={1500}
-              height={1000}
+              width={1400}
+              height={930}
             />
           </figure>
         </div>
@@ -318,7 +318,7 @@ export function AboutPage() {
               loading="lazy"
               decoding="async"
               width={1400}
-              height={1056}
+              height={930}
             />
           </figure>
 
@@ -367,8 +367,8 @@ export function AboutPage() {
             alt={closing.imageAlt}
             loading="lazy"
             decoding="async"
-            width={1600}
-            height={900}
+            width={1400}
+            height={930}
           />
           <div className="about-page__closing-body">
             <h2 className="h4 about-page__closing-title">{closing.title}</h2>

@@ -1,0 +1,390 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]: Booting interface
+    - generic [ref=f2e6]: 001 / 100
+    - generic [ref=f2e7]: 1%
+  - complementary "Announcement" [ref=f2e10]:
+    - generic [ref=f2e12]:
+      - list [ref=f2e13]:
+        - listitem [ref=f2e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e16]: Batch number and purity published on every lot
+        - listitem [ref=f2e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=f2e18]:
+        - listitem [ref=f2e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e21]: Batch number and purity published on every lot
+        - listitem [ref=f2e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=f2e23] [cursor=pointer]
+  - banner [ref=f2e27]:
+    - generic [ref=f2e28]:
+      - link "Lyfe Health" [ref=f2e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=f2e38]: Lyfe
+      - generic [ref=f2e41]:
+        - button "Sign in" [ref=f2e43] [cursor=pointer]
+        - button "Open cart, 1 item" [ref=f2e47] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f2e52]: "1"
+        - button "Open menu" [ref=f2e53] [cursor=pointer]
+  - main [ref=f2e349]:
+    - generic [ref=f2e350]:
+      - generic [ref=f2e354]:
+        - generic [ref=f2e355]: Science
+        - heading "Read the report before you buy." [level=1] [ref=f2e356]:
+          - generic [aria-hidden] [ref=f2e358]:
+            - generic [ref=f2e359]:
+              - generic [ref=f2e360]: R
+              - generic [ref=f2e361]: e
+              - generic [ref=f2e362]: a
+              - generic [ref=f2e363]: d
+            - generic [ref=f2e364]:
+              - generic [ref=f2e365]: t
+              - generic [ref=f2e366]: h
+              - generic [ref=f2e367]: e
+            - generic [ref=f2e368]:
+              - generic [ref=f2e369]: r
+              - generic [ref=f2e370]: e
+              - generic [ref=f2e371]: p
+              - generic [ref=f2e372]: o
+              - generic [ref=f2e373]: r
+              - generic [ref=f2e374]: t
+            - generic [ref=f2e375]:
+              - generic [ref=f2e376]: b
+              - generic [ref=f2e377]: e
+              - generic [ref=f2e378]: f
+              - generic [ref=f2e379]: o
+              - generic [ref=f2e380]: r
+              - generic [ref=f2e381]: e
+            - generic [ref=f2e382]:
+              - generic [ref=f2e383]: "y"
+              - generic [ref=f2e384]: o
+              - generic [ref=f2e385]: u
+            - generic [ref=f2e386]:
+              - generic [ref=f2e387]: b
+              - generic [ref=f2e388]: u
+              - generic [ref=f2e389]: "y"
+              - generic [ref=f2e390]: .
+        - paragraph [ref=f2e391]: Every lot in the shop is tested by an independent lab and listed with its own certificate — purity, batch number and the full compound breakdown, published exactly as it came back.
+        - generic [ref=f2e392]:
+          - link "Read a lab report" [ref=f2e393] [cursor=pointer]:
+            - /url: "#/science?s=reports"
+          - link "Shop all products" [ref=f2e394] [cursor=pointer]:
+            - /url: "#/shop"
+        - list [ref=f2e395]:
+          - listitem [ref=f2e396]: Independent analysis on every lot
+          - listitem [ref=f2e399]: Batch-specific certificate
+          - listitem [ref=f2e402]: Published as received
+        - generic [ref=f2e405]:
+          - generic [ref=f2e406]:
+            - term [ref=f2e407]: "5"
+            - definition [ref=f2e408]: Published reports
+          - generic [ref=f2e409]:
+            - term [ref=f2e410]: Janoshik
+            - definition [ref=f2e411]: Independent analyst
+          - generic [ref=f2e412]:
+            - term [ref=f2e413]: Per lot
+            - definition [ref=f2e414]: Batch-specific COA
+      - region "What you get with every order" [ref=f2e415]:
+        - list [ref=f2e416]:
+          - listitem [ref=f2e417]:
+            - generic [ref=f2e421]:
+              - generic [ref=f2e422]: Reorder with confidence
+              - generic [ref=f2e423]: One spec, one fill volume, every time.
+          - listitem [ref=f2e424]:
+            - generic [ref=f2e428]:
+              - generic [ref=f2e429]: Check the numbers first
+              - generic [ref=f2e430]: Purity and batch on every product page.
+          - listitem [ref=f2e431]:
+            - generic [ref=f2e435]:
+              - generic [ref=f2e436]: Cold-packed and tracked
+              - generic [ref=f2e437]: Sealed, with the batch paperwork inside.
+          - listitem [ref=f2e438]:
+            - generic [ref=f2e442]:
+              - generic [ref=f2e443]: A real person answers
+              - generic [ref=f2e444]: On WhatsApp, usually the same day.
+      - navigation "On this page" [ref=f2e445]:
+        - generic [ref=f2e446]:
+          - button "Our standards" [ref=f2e447] [cursor=pointer]
+          - button "Verified purity" [ref=f2e448] [cursor=pointer]
+          - button "Lab reports" [ref=f2e449] [cursor=pointer]
+      - generic [ref=f2e450]:
+        - generic [ref=f2e451]:
+          - text: "01"
+          - heading "Our standards" [level=2] [ref=f2e452]
+          - paragraph [ref=f2e453]: Four controls sit behind every order that leaves us. This is what "verified" means when you see it on a product page.
+        - list [ref=f2e454]:
+          - listitem [ref=f2e455]:
+            - generic [ref=f2e456]: "01"
+            - heading "Verified sourcing" [level=3] [ref=f2e457]
+            - paragraph [ref=f2e458]: Materials come from manufacturers held to strict testing, handling and documentation requirements on every production run.
+          - listitem [ref=f2e459]:
+            - generic [ref=f2e460]: "02"
+            - heading "Controlled processes" [level=3] [ref=f2e461]
+            - paragraph [ref=f2e462]: Repeatable, documented handling so each unit matches the one before it — the point of a reference material is that it does not drift.
+          - listitem [ref=f2e463]:
+            - generic [ref=f2e464]: "03"
+            - heading "Sealed packaging" [level=3] [ref=f2e465]
+            - paragraph [ref=f2e466]: Tamper-evident research kits, with cold-chain packing where the compound requires refrigeration.
+          - listitem [ref=f2e467]:
+            - generic [ref=f2e468]: "04"
+            - heading "Retained samples" [level=3] [ref=f2e469]
+            - paragraph [ref=f2e470]: A reference sample is kept from every lot, so a result can be cross-checked against the material it came from.
+      - generic [ref=f2e471]:
+        - generic [ref=f2e472]:
+          - text: "02"
+          - heading "Verified purity" [level=2] [ref=f2e473]
+          - paragraph [ref=f2e474]: Purity is measured, not asserted. Each batch goes through the same two-instrument check before it is released.
+        - generic [ref=f2e475]:
+          - figure [ref=f2e476]:
+            - img "A Tirzepatide 40mg carton and pen on stone, with a brass loupe over the chromatogram on its analysis report." [ref=f2e477]
+          - list [ref=f2e478]:
+            - listitem [ref=f2e479]:
+              - generic [ref=f2e480]: "01"
+              - generic [ref=f2e481]:
+                - heading "Reverse-phase HPLC" [level=3] [ref=f2e482]
+                - paragraph [ref=f2e483]: Separates the target compound from related substances and quantifies purity as a percentage of total peak area.
+            - listitem [ref=f2e484]:
+              - generic [ref=f2e485]: "02"
+              - generic [ref=f2e486]:
+                - heading "High-resolution mass spectrometry" [level=3] [ref=f2e487]
+                - paragraph [ref=f2e488]: Confirms molecular identity against the expected mass — purity alone does not prove you have the right molecule.
+            - listitem [ref=f2e489]:
+              - generic [ref=f2e490]: "03"
+              - generic [ref=f2e491]:
+                - heading "Independent verification" [level=3] [ref=f2e492]
+                - paragraph [ref=f2e493]: Analysis is carried out by Janoshik Analytical rather than in-house, and the report is published as received.
+        - generic [ref=f2e494]:
+          - paragraph [ref=f2e495]: Every certificate carries
+          - list [ref=f2e496]:
+            - listitem [ref=f2e497]: Lot number
+            - listitem [ref=f2e498]: HPLC purity
+            - listitem [ref=f2e499]: Mass-spec confirmation
+            - listitem [ref=f2e500]: Fill volume
+            - listitem [ref=f2e501]: Storage and handling notes
+      - generic [ref=f2e502]:
+        - generic [ref=f2e503]:
+          - text: "03"
+          - heading "Lab reports" [level=2] [ref=f2e504]
+          - paragraph [ref=f2e505]: Every lot in the shop, with its published analysis and its price. Open a row to read the certificate exactly as the lab issued it, or add the lot straight to your cart.
+        - list [ref=f2e506]:
+          - listitem [ref=f2e507]:
+            - article [ref=f2e508]:
+              - generic [ref=f2e509]:
+                - heading [level=3] [ref=f2e510]:
+                  - button "Retatrutide 20mg Pre-filled pen · 20 mg total Lot AR1721TRT · 2.4 mL HPLC purity 99.21%" [ref=f2e511] [cursor=pointer]:
+                    - generic [ref=f2e513]:
+                      - generic [ref=f2e514]: Retatrutide 20mg
+                      - generic [ref=f2e515]: Pre-filled pen · 20 mg total
+                      - generic [ref=f2e516]: Lot AR1721TRT · 2.4 mL
+                    - generic [ref=f2e518]:
+                      - generic [ref=f2e519]: HPLC purity
+                      - generic [ref=f2e520]: 99.21%
+                    - generic [ref=f2e523]: Report
+                - generic [ref=f2e525]:
+                  - generic [ref=f2e526]: $350.00
+                  - button "Add to cart" [ref=f2e527] [cursor=pointer]
+          - listitem [ref=f2e528]:
+            - article [ref=f2e529]:
+              - generic [ref=f2e530]:
+                - heading [level=3] [ref=f2e531]:
+                  - button "Glow 70mg Pre-filled pens · 2 × 35 mg pens Lot GL0621XSA · 3.4 mL HPLC purity 98.6%" [ref=f2e532] [cursor=pointer]:
+                    - generic [ref=f2e534]:
+                      - generic [ref=f2e535]: Glow 70mg
+                      - generic [ref=f2e536]: Pre-filled pens · 2 × 35 mg pens
+                      - generic [ref=f2e537]: Lot GL0621XSA · 3.4 mL
+                    - generic [ref=f2e539]:
+                      - generic [ref=f2e540]: HPLC purity
+                      - generic [ref=f2e541]: 98.6%
+                    - generic [ref=f2e544]: Report
+                - generic [ref=f2e546]:
+                  - generic [ref=f2e547]: $329.00
+                  - button "Add to cart" [ref=f2e548] [cursor=pointer]
+          - listitem [ref=f2e549]:
+            - article [ref=f2e550]:
+              - generic [ref=f2e551]:
+                - heading [level=3] [ref=f2e552]:
+                  - button "Retatrutide 40mg Pre-filled pen · 40 mg total Lot AR1739JAT · 2.4 mL HPLC purity 99.269%" [ref=f2e553] [cursor=pointer]:
+                    - generic [ref=f2e555]:
+                      - generic [ref=f2e556]: Retatrutide 40mg
+                      - generic [ref=f2e557]: Pre-filled pen · 40 mg total
+                      - generic [ref=f2e558]: Lot AR1739JAT · 2.4 mL
+                    - generic [ref=f2e560]:
+                      - generic [ref=f2e561]: HPLC purity
+                      - generic [ref=f2e562]: 99.269%
+                    - generic [ref=f2e565]: Report
+                - generic [ref=f2e567]:
+                  - generic [ref=f2e568]: $629.00
+                  - button "Add to cart" [ref=f2e569] [cursor=pointer]
+          - listitem [ref=f2e570]:
+            - article [ref=f2e571]:
+              - generic [ref=f2e572]:
+                - heading [level=3] [ref=f2e573]:
+                  - button "Tirzepatide 40mg Pre-filled pen · 40 mg total Lot TR786PAOS · 3 mL HPLC purity 99.85%" [ref=f2e574] [cursor=pointer]:
+                    - generic [ref=f2e576]:
+                      - generic [ref=f2e577]: Tirzepatide 40mg
+                      - generic [ref=f2e578]: Pre-filled pen · 40 mg total
+                      - generic [ref=f2e579]: Lot TR786PAOS · 3 mL
+                    - generic [ref=f2e581]:
+                      - generic [ref=f2e582]: HPLC purity
+                      - generic [ref=f2e583]: 99.85%
+                    - generic [ref=f2e586]: Report
+                - generic [ref=f2e588]:
+                  - generic [ref=f2e589]: $399.00
+                  - button "Add to cart" [ref=f2e590] [cursor=pointer]
+          - listitem [ref=f2e591]:
+            - article [ref=f2e592]:
+              - generic [ref=f2e593]:
+                - heading [level=3] [ref=f2e594]:
+                  - button "BPC-157 & TB-500 40mg Pre-filled pen · 20 mg BPC-157 + 20 mg TB-500 Lot BP1701FSR · 3 mL HPLC purity 99.32%" [ref=f2e595] [cursor=pointer]:
+                    - generic [ref=f2e597]:
+                      - generic [ref=f2e598]: BPC-157 & TB-500 40mg
+                      - generic [ref=f2e599]: Pre-filled pen · 20 mg BPC-157 + 20 mg TB-500
+                      - generic [ref=f2e600]: Lot BP1701FSR · 3 mL
+                    - generic [ref=f2e602]:
+                      - generic [ref=f2e603]: HPLC purity
+                      - generic [ref=f2e604]: 99.32%
+                    - generic [ref=f2e607]: Report
+                - generic [ref=f2e609]:
+                  - generic [ref=f2e610]: $269.00
+                  - button "Add to cart" [ref=f2e611] [cursor=pointer]
+        - paragraph [ref=f2e612]: Produced for laboratory research only. Not for human or veterinary consumption.
+        - complementary [ref=f2e613]:
+          - img "A Glow 70mg carton and pen packed in a burgundy box, with the certificate of analysis tied beside it." [ref=f2e614]
+          - generic [ref=f2e615]:
+            - heading "Need the paperwork for a specific lot?" [level=3] [ref=f2e616]
+            - paragraph [ref=f2e617]: Batch data is printed on every product page. If you need something we have not published, ask and we will pull it from the retained sample record.
+            - generic [ref=f2e618]:
+              - button "Shop all products" [ref=f2e619] [cursor=pointer]
+              - link "Contact us" [ref=f2e620] [cursor=pointer]:
+                - /url: "#contact"
+  - contentinfo [ref=f2e148]:
+    - generic [ref=f2e149]:
+      - generic [ref=f2e150]:
+        - generic [ref=f2e151]:
+          - generic [ref=f2e152]:
+            - generic [ref=f2e153]: Lyfe
+            - generic [ref=f2e154]: Health
+          - paragraph [ref=f2e155]: Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.
+          - list [ref=f2e156]:
+            - listitem [ref=f2e157]:
+              - link "hello@lyfehealth.com" [ref=f2e158] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=f2e159]:
+              - link "WhatsApp" [ref=f2e160] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=f2e161]:
+            - heading "Stay updated" [level=4] [ref=f2e162]
+            - generic [ref=f2e163]:
+              - textbox "Email address" [ref=f2e164]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=f2e165] [cursor=pointer]
+            - paragraph [ref=f2e166]: Research updates and restock alerts. No spam.
+        - generic [ref=f2e167]:
+          - heading "Shop" [level=4] [ref=f2e168]
+          - list [ref=f2e169]:
+            - listitem [ref=f2e170]:
+              - link "Metabolic" [ref=f2e171] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=f2e172]:
+              - link "Recovery" [ref=f2e173] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=f2e174]:
+              - link "Cellular" [ref=f2e175] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=f2e176]:
+              - link "Skin & Hair" [ref=f2e177] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=f2e178]:
+              - link "All products" [ref=f2e179] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=f2e180]:
+          - heading "Laboratory" [level=4] [ref=f2e181]
+          - list [ref=f2e182]:
+            - listitem [ref=f2e183]:
+              - link "Bench Programme" [ref=f2e184] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=f2e185]:
+              - link "Our story" [ref=f2e186] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=f2e187]:
+              - link "Lab reports" [ref=f2e188] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=f2e189]:
+              - link "Contact" [ref=f2e190] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f2e191]:
+              - link "Account" [ref=f2e192] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=f2e193]:
+          - heading "Client care" [level=4] [ref=f2e194]
+          - list [ref=f2e195]:
+            - listitem [ref=f2e196]:
+              - link "Track order" [ref=f2e197] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=f2e198]:
+              - link "FAQ" [ref=f2e199] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f2e200]:
+              - link "Press Release" [ref=f2e201] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=f2e202]:
+              - link "Refund Policy" [ref=f2e203] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=f2e204]:
+              - link "Shipping Policy" [ref=f2e205] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=f2e206]:
+              - link "Privacy Policy" [ref=f2e207] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=f2e208]:
+              - link "Terms Of Service" [ref=f2e209] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=f2e210]:
+          - heading "Follow" [level=4] [ref=f2e211]
+          - list [ref=f2e212]:
+            - listitem [ref=f2e213]:
+              - link "WhatsApp" [ref=f2e214] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f2e215]:
+              - link "Instagram" [ref=f2e216] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f2e217]:
+              - link "Email" [ref=f2e218] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f2e220]:
+        - generic [ref=f2e221]: © 2026 Lyfe Health
+        - generic [ref=f2e222]: Global research supply
+      - paragraph [ref=f2e223]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=f2e224]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 1 item
+        - button: ×
+      - list:
+        - listitem:
+          - link:
+            - /url: "#/product/p3"
+          - generic:
+            - link:
+              - /url: "#/product/p3"
+              - text: BPC-157 & TB-500 40mg
+            - generic: Recovery
+            - generic:
+              - group:
+                - button: −
+                - generic: "1"
+                - button: +
+              - generic: $269
+          - button: ×
+      - contentinfo:
+        - generic:
+          - generic: Subtotal
+          - generic: $269
+        - paragraph: Taxes and any handling fees are calculated at checkout
+        - button: Proceed to checkout
+        - button: View cart

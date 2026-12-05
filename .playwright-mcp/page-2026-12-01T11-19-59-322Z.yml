@@ -1,0 +1,165 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]: Booting interface
+    - generic [ref=f2e6]: 000 / 100
+    - generic [ref=f2e7]: 0%
+  - complementary "Announcement" [ref=f2e10]:
+    - generic [ref=f2e12]:
+      - list [ref=f2e13]:
+        - listitem [ref=f2e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e16]: Batch number and purity published on every lot
+        - listitem [ref=f2e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=f2e18]:
+        - listitem [ref=f2e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e21]: Batch number and purity published on every lot
+        - listitem [ref=f2e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=f2e23] [cursor=pointer]
+  - banner [ref=f2e27]:
+    - generic [ref=f2e28]:
+      - link "Lyfe Health" [ref=f2e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=f2e38]: Lyfe
+      - generic [ref=f2e41]:
+        - button "Sign in" [ref=f2e43] [cursor=pointer]
+        - button "Open cart, 1 item" [ref=f2e47] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f2e52]: "1"
+        - button "Open menu" [ref=f2e53] [cursor=pointer]
+  - main [ref=f2e621]:
+    - generic [ref=f2e622]:
+      - generic [ref=f2e623]: Checkout
+      - heading "Sign in to complete your order" [level=1] [ref=f2e624]
+      - paragraph [ref=f2e625]: You need a Lyfe Health account to place an order. It only takes a minute.
+      - button "Sign in or create account" [ref=f2e626] [cursor=pointer]
+  - contentinfo [ref=f2e148]:
+    - generic [ref=f2e149]:
+      - generic [ref=f2e150]:
+        - generic [ref=f2e151]:
+          - generic [ref=f2e152]:
+            - generic [ref=f2e153]: Lyfe
+            - generic [ref=f2e154]: Health
+          - paragraph [ref=f2e155]: Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.
+          - list [ref=f2e156]:
+            - listitem [ref=f2e157]:
+              - link "hello@lyfehealth.com" [ref=f2e158] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=f2e159]:
+              - link "WhatsApp" [ref=f2e160] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=f2e161]:
+            - heading "Stay updated" [level=4] [ref=f2e162]
+            - generic [ref=f2e163]:
+              - textbox "Email address" [ref=f2e164]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=f2e165] [cursor=pointer]
+            - paragraph [ref=f2e166]: Research updates and restock alerts. No spam.
+        - generic [ref=f2e167]:
+          - heading "Shop" [level=4] [ref=f2e168]
+          - list [ref=f2e169]:
+            - listitem [ref=f2e170]:
+              - link "Metabolic" [ref=f2e171] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=f2e172]:
+              - link "Recovery" [ref=f2e173] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=f2e174]:
+              - link "Cellular" [ref=f2e175] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=f2e176]:
+              - link "Skin & Hair" [ref=f2e177] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=f2e178]:
+              - link "All products" [ref=f2e179] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=f2e180]:
+          - heading "Laboratory" [level=4] [ref=f2e181]
+          - list [ref=f2e182]:
+            - listitem [ref=f2e183]:
+              - link "Bench Programme" [ref=f2e184] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=f2e185]:
+              - link "Our story" [ref=f2e186] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=f2e187]:
+              - link "Lab reports" [ref=f2e188] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=f2e189]:
+              - link "Contact" [ref=f2e190] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f2e191]:
+              - link "Account" [ref=f2e192] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=f2e193]:
+          - heading "Client care" [level=4] [ref=f2e194]
+          - list [ref=f2e195]:
+            - listitem [ref=f2e196]:
+              - link "Track order" [ref=f2e197] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=f2e198]:
+              - link "FAQ" [ref=f2e199] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f2e200]:
+              - link "Press Release" [ref=f2e201] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=f2e202]:
+              - link "Refund Policy" [ref=f2e203] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=f2e204]:
+              - link "Shipping Policy" [ref=f2e205] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=f2e206]:
+              - link "Privacy Policy" [ref=f2e207] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=f2e208]:
+              - link "Terms Of Service" [ref=f2e209] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=f2e210]:
+          - heading "Follow" [level=4] [ref=f2e211]
+          - list [ref=f2e212]:
+            - listitem [ref=f2e213]:
+              - link "WhatsApp" [ref=f2e214] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f2e215]:
+              - link "Instagram" [ref=f2e216] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f2e217]:
+              - link "Email" [ref=f2e218] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f2e220]:
+        - generic [ref=f2e221]: © 2026 Lyfe Health
+        - generic [ref=f2e222]: Global research supply
+      - paragraph [ref=f2e223]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=f2e224]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 1 item
+        - button: ×
+      - list:
+        - listitem:
+          - link:
+            - /url: "#/product/p3"
+          - generic:
+            - link:
+              - /url: "#/product/p3"
+              - text: BPC-157 & TB-500 40mg
+            - generic: Recovery
+            - generic:
+              - group:
+                - button: −
+                - generic: "1"
+                - button: +
+              - generic: $269
+          - button: ×
+      - contentinfo:
+        - generic:
+          - generic: Subtotal
+          - generic: $269
+        - paragraph: Taxes and any handling fees are calculated at checkout
+        - button: Proceed to checkout
+        - button: View cart

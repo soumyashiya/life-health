@@ -69,10 +69,25 @@ import formulationImg from "../assets/research/formulation.webp";
    setting appears, and no description claims anything. To close it, re-shoot
    `recovery` without the injury gesture and `skin and hair` from behind or
    over the shoulder. */
-import metabolicShop from "../assets/categories/metabolic.webp";
-import cellularShop from "../assets/shop-categories/nad-cellular.webp";
-import recoveryShop from "../assets/shop-categories/recovery-new.webp";
-import formulationShop from "../assets/shop-categories/skin-hair.webp";
+/* ⚠ ALL FOUR TILES REPLACED FROM A CLIENT DROP, 2026-11-30 (supersedes the two
+   notes above). The client cleared `assets/shop-categories/` and saved four
+   1254² studio portraits there; the `*-2.webp` files are straight conversions
+   (scale 1000, quality 82) and the PNGs stay beside them as the source. The
+   deleted webps are still in git. Each figure holds a real ALLUVI pack:
+   - metabolic — Tirzepatide 40mg + Retatrutide 40mg / 20mg (stocked)
+   - cellular — NAD+ 1,000mg (stocked)
+   - formulation (Skin & Hair) — Glow GHK-Cu (stocked, `p2`)
+   - recovery — **CJC-1295, which this catalogue does NOT stock.** Open,
+     client-directed: nothing in the tile may name or describe that pack, and
+     the tile keeps `alt=""`. Swap it for a stocked recovery lot (BPC-157 &
+     TB-500, `p3`) to close it.
+   The earlier compliance notes on the injury and face-centred frames are
+   closed with this drop: these are posed studio portraits with the product
+   held, no injury gesture and no treatment setting. */
+import metabolicShop from "../assets/shop-categories/metabolic-2.webp";
+import cellularShop from "../assets/shop-categories/nad-cellular-2.webp";
+import recoveryShop from "../assets/shop-categories/recovery-2.webp";
+import formulationShop from "../assets/shop-categories/skin-hair-2.webp";
 
 /**
  * ⚠ `"peptide"` was removed from this union on 2026-10-26 (requested: remove

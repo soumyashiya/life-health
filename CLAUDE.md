@@ -136,6 +136,46 @@ the **lab-proof white cards**. If you add a rule in either place, use `--color-f
 WhyUs tile (`.why__card.is-active …`) needed exactly that fix; the collapsed tiles sit on light
 panels and keep the ink colour.
 
+### ⚠ NO UNDERLINES ON LINKS — hover is a colour change (2026-12-04, requested)
+
+`a { text-decoration: none }` in `index.css` has always killed the default, but ~10 rules
+re-added a line by hand — three as `text-decoration: underline`, the rest as a
+`border-bottom: 1px solid currentColor` with the link's own `padding-bottom` holding it off the
+baseline, and one (`.nav__link::after`) as a hairline that swept out on hover. **All of them are
+gone; the affordance is the colour.** The links themselves were not touched — this was a
+decoration change only.
+
+- **Affected:** `.nav__link` (and its `::after`, deleted), `.faq__more`, `.range__all`,
+  `.cats__all`, `.shop-page__clear`, `.contact__action`, `.contact__links a`,
+  `.finalcta__ghost`, `.footer__contacts a`, `.cart__clear`, `.auth__link`,
+  `.announce__link`. **Remove the `padding-bottom` with the border** — it only existed as the
+  underline's offset and otherwise leaves a gap under the word.
+- **One colour cannot serve both grounds.** Burgundy (`--color-accent`) is the hover on the
+  light bands, but three surfaces carry knockout type and needed their own:
+  - **the bar over the hero** — white on the burgundy panel, so
+    `.nav.is-transparent .nav__link:hover` softens the white instead; burgundy there reads as
+    the link going dark. The scrolled bar keeps the existing burgundy hover.
+  - **`.finalcta__ghost`** — rest is now `rgba(255,255,255,.72)` and hover is full white, i.e.
+    the pair is inverted from the usual direction.
+  - **`.contact__action` / `.contact__links a`** — that band's type runs on
+    `mix-blend-mode: difference`, so a hover *colour* is inverted against whatever the growing
+    disc is under it. They keep `opacity: 0.6`, which is correct per pixel on both halves.
+- `.auth__link` gained **`font-weight: 600`**: it sits mid-sentence on the login page, where the
+  underline was the only thing marking it as the clickable word.
+- `.announce__link`'s `text-underline-offset` / `text-decoration-thickness` pair was **dead**
+  — nothing declared `underline`, so the global rule had already won. Replaced with weight + an
+  opacity hover.
+- **Left alone, deliberately:** `.pdp__tab`'s 2px bottom border (a tab-strip selection
+  indicator, not a link), `.science__rail-link::after` (the rail's current-section marker — its
+  hover is already a colour), and list dividers (`.faq__item`, `.mobnav__item`,
+  `.whychoose__row`). Also untouched are the same-shaped rules in **unmounted** bands, which
+  render nowhere: `.spotlight__report`, `.reel__explore`, `.plinth__card-copy a`,
+  `.lotoffer__product-name a:hover`, `.service__link::after`, `.research-card__cta::after`.
+  **Convert those if their band is ever remounted.**
+- Verified per element across home / shop / science / about / PDP / cart / login / track /
+  policies / finder: **0 underlined or hairline-bottom links** anywhere but the PDP tabs,
+  `npm run build` passes, console still 0 errors.
+
 ### Colors (historical — the dark theme, superseded above)
 ```
 --color-bg #080808   --color-bg-elev #141414
@@ -464,13 +504,49 @@ everything back** — nothing hard-codes the old value.
 
 So the shared line is now `--hero-inset + --gutter + --nav-pad-x`, and these all sit on it:
 `.nav__row` (left), `.trustbar`, `.aboutband`, `.range`, `.spotlight`, `.sciband__copy`,
-`.whychoose`, `.faq`, `.collage`, `.bento__inner`, `.feature` (its section padding).
+`.whychoose`, `.faq`, `.collage`, `.bento__inner`, `.feature` (its section padding), and
+**`.bench`** (joined 2026-11-30 on request — it was added after this pass and had kept
+`.container` on its inner, which capped it at 88rem and centred it, so it sat 236px inside
+the bar at 1920. Taken off `.container`, same move `.aboutband` and `.faq` made).
 **Verified delta 0 against the bar at 375 / 480 / 767 / 991 / 1024 / 1280 / 1440 / 1920.**
+
+**⚠ THE `#/about` AND `#/science` PAGES JOINED THE LINE 2026-12-01 (requested).** Both were
+built entirely out of `.container`, so above ~1440 they sat inboard of the bar — measured at
+1920, the bar started at 100px and every section on both pages at 268px. They are **not**
+listed individually above because it is **one rule, not a sweep**:
+`.view--flush .container` in `portfolio.css` (just under the `.view--flush` block). That
+wrapper class is on exactly these two routes in `App.tsx` and the `Footer` renders outside
+every `<main>`, so it cannot reach another page; a section added to either page lands on the
+line by itself. The two-class selector also beats `.container` whatever the cascade order of
+`index.css` and `portfolio.css` turns out to be. **Verified delta 0 on all 15 containers at
+1920 / 1440 / 767 / 375**, and the documented 30px inset at 320. The Science rail
+(`.science__rail-inner`) is `overflow-x: auto` and was already scrolling at 320 before this —
+its links reading as "overflow" in a sweep is the rail doing its job, like `.stories__rail`.
+
+**⚠ EVERY OTHER ROUTE JOINED IT THE SAME DAY (requested: all pages padded to match home).**
+The rule is now `.view--page .container:not(.auth), .view--product .container` — shop, PDP,
+cart, checkout, account, track, policies, finder and payment capture all start on the bar's
+line. `.auth` (the centred sign-in card) is excluded on purpose; `.policy-page` keeps its
+58rem reading measure but starts on the line instead of centring. Verified delta 0 on every
+route at 1920 / 1440 / 375; the only element past the edge is the PDP lab table, inside its
+own `overflow: auto` wrapper. **The PDP then read oversized at 1920** (gallery ~800px square), so `.pdp__grid` tracks are capped `minmax(0, 38rem) minmax(0, 46rem)`, `.pdp__crumbs` stops at `89rem`, the title tops out at `3.5rem`, and the stacked gallery (<=991) caps at `34rem`.
+
+**The footer joined it on 2026-12-01 too** — `.footer > .container`, same calc. It renders on
+every route, so it was the last piece of chrome still on a centred 88rem container. See the
+Contact entry for the rest of that pass.
+
+**One band is deliberately capped against it:** `.about-page__closing` ("Ready to order?")
+takes `--about-closing-max: 68rem` and `margin-inline: auto` (2026-12-01, requested). Its copy
+is a heading, two lines and two pills, so on the full line it ran 1225px at 1440 and 1648px at
+1920 and most of that was empty burgundy. Same footnote as `.feature__inner`. **Dropping the
+`margin-inline` puts it back on the line left-aligned**, trimming the right edge only.
 
 Three things are deliberately *not* on it:
 - **The hero.** Its two cards sit at `--hero-inset` from the viewport; widening that was
-  built and **reverted on request**. The bar therefore no longer starts exactly where the
-  hero headline does — that 2026-10-15 alignment is the one casualty of this change.
+  built and **reverted on request**. **The headline is back on the line as of 2026-12-04**
+  (requested): the cards stay put and `.hero__panel`'s *inner* left padding takes
+  `--gutter + --nav-pad-x` (all three panel padding rules: desktop, ≤991, short-landscape).
+  Verified delta 0 against the bar at 1920 / 1440 / 1024 / 768 / 375 / 852x393.
 - **`.feature__inner`**, capped at `--feature-max` and centred — an explicit earlier request.
   Its *section* padding is on the line; the inner cap is what offsets it above ~1230px.
 - **At 320px** the bar has its own narrower padding (14px), so the bands sit 30px inside it.
@@ -730,6 +806,36 @@ Order: hero (CTAs + tick marks + stat cards) · **promise strip** · rail · 01 
   were white-alpha, i.e. no rule at all. All now `--brand-border`.
 - **The closing card takes the About closing band's pills.** The card is a burgundy field
   since the restyle, and the shared `.btn` fills burgundy — it was invisible on it.
+- **⚠ THE PURITY AND CLOSING IMAGES ARE CLIENT DROPS AS OF 2026-12-04 (requested).** The
+  client saved `science/verified.jpeg` and `science/paper work.jpeg` into the assets folder
+  under those names — section **02 Verified purity** and the **closing card**. Converted at
+  1400w / q82 to `verified-latest.webp` (1400x930) and `paperwork-latest.webp`
+  (**1400x1044** — the closing `<img>`'s intrinsic `height` moved 930 → 1044 with it, or the
+  reserved box is the wrong shape). The jpegs stay beside them untouched, the usual
+  convention. `purity-still.webp` / `delivery-still.webp` stay on disk and
+  **`delivery-still.webp` is still the Learn dropdown's thumbnail**, so neither is orphaned.
+  - Both are on palette and both picture **stocked** lots, so the alts name the pack:
+    NAD+ 1000mg on a desk with a magnifier over a chromatogram (purity), and hands lifting a
+    BPC-157 & TB-500 40mg carton out of a foil-lined box with two cold packs (closing).
+  - **Crops verified at 1440 / 375:** purity slot is `4/3` against a 1.51 image, so ~11% comes
+    off the sides and the pack (x 36–89%) stays clear — **no `object-position` needed**. The
+    closing slot is 1.37 at 1440 against a 1.34 image (~2%) and 16/9 at 375; the carton and
+    the hands survive both. 0 overflow, 0 console errors.
+  - **⚠ COMPLIANCE, OPEN: the BPC/TB carton in the closing plate was re-rendered and its copy
+    is wrong.** Checked at 1:1 against `products/bpc-tb-500-40mg-beige.webp`: the pen label
+    reads *"Solution for injection in pro-filled oco"* (real: *"in pre-filled pen"*), the
+    spine reads *ALLTIVI* (real: *ALLUVI*), and the blue seal reads **GOOD MANUFACTURING
+    PRACTICE · ALLUVI CERTIFIED** where that lot's real seal reads *PHARMACEUTICAL EXCELLENCE
+    · QUALITY RESULTS*. The GMP seal is genuine **on the NAD+ pack**, so it is not invented
+    from nothing — but it is a certification mark this carton does not carry. Client-directed;
+    close it by compositing the real face on (the Billboard/DocBand homography) or re-shooting
+    around the real carton. **The NAD+ plate passed the same check cleanly.**
+  - **Also open, and the reason to re-check this slot:** the purity plate pictures **NAD+
+    1000mg (`p5`) — the one lot with no `labAnalysis`** — in the testing section, beside a
+    sealed certificate. The copy is already honest ("each tested lot", fixed 2026-12-04), but
+    any of `p1 p2 p3 p4 p6` would illustrate it truthfully. **Always check `labAnalysis`
+    before choosing a lot for this section.**
+- **⚠ IMAGERY RE-SHOT 2026-12-01 (Higgsfield `gpt_image_2_6`, requested).** Three editorial still lifes, **no people**, burgundy wall / sand stone / cream paperwork, each generated with that lot's `products/*-beige.webp` as the image reference: `science/hero-range.webp` (**replaced the same day on request** — the three-lot range, Retatrutide 20mg / Tirzepatide 40mg / Glow 70mg, on travertine blocks, a 21:9 plate 2400x1028 with the group prompted into the right third; `.science__hero-media img` is **`object-position: 100% center`** because the band is ~2:1 and height binds, so the crop must come off the empty wall, never the cartons. An ffmpeg wall-stretch and a Higgsfield outpaint were both tried first — the outpaint re-rendered and garbled every carton. `hero-still.webp` is kept, unused), `purity-still.webp` (Tirzepatide 40mg + loupe over a chromatogram, 1400x930), `delivery-still.webp` (Glow 70mg in a burgundy box with the tied certificate, 1400x930). All stocked, alts name them; printed copy checked at 1:1 and faithful (GMP seal ring garbled, as on the client's own art). **≤767px the hero is `object-position: 12% center`** so the type sits on the plain wall, not the pack. The 10-21 plates below stay on disk, unused.
 - **Imagery: three new plates in `src/assets/science/`**, warm golden-hour lifestyle frames in
   the home view's language, each with the **real Retatrutide carton composited in** (the
   Billboard / DocBand / About method — see the working notes in `data/science.ts`'s import
@@ -833,6 +939,66 @@ contact · **closing CTA**. Three sections and five new `about.ts` exports are n
 - **The hero and closing band hard-code white type**, same rule as the 10-20 fix: type over
   photography and over the burgundy fill has no theme. The closing band's knockout uses
   `--color-on-accent`, never `--color-bg`.
+- **⚠ FOUR OF THE FIVE ARE CLIENT DROPS AS OF 2026-12-04 (requested).** The client saved
+  them into `assets/about/` **named after the section each belongs to** — that naming *is*
+  the mapping, so read the section titles in `data/about.ts` rather than guessing:
+
+  | drop → `about/*.webp` | section | export | pack |
+  |---|---|---|---|
+  | `short-catalogue` | "A short catalogue we can stand behind." | `operating` | Retatrutide 20mg under a UV torch |
+  | `research` | beside "Research use only" | `deliveryPanel` | a Retatrutide pre-filled pen on linen |
+  | `how-ordering` | "Four steps…" | `ordering` | Tirzepatide 40mg + foil mailer, an order being packed |
+  | `ready-to-order` | "Ready to order?" | `closing` | an opened Tirzepatide kit |
+
+  - All four are **1400x930** (converted from 1600x1062 jpegs at q82; the jpegs stay beside
+    them untouched), so **every intrinsic `height` in `AboutPage.tsx` moved to 930** — they
+    were 1056 / 1000 / 1056 / 900 and each would have reserved the wrong box.
+  - **The hero was NOT replaced — no drop was named for it**, and neither of the two unnamed
+    `WhatsApp Image …` files suits it: the hero needs the left half clear for type and both
+    have the pack centre-frame. It is still `holding-box-burgundy.webp`.
+  - **Crops verified at 1440 / 375**, no `object-position` needed anywhere: ordering is 3/2
+    against a 1.51 image and closing is 1.51 — both effectively uncropped — while story and
+    compliance are 4/3, taking ~11% off the sides where no pack reaches. 0 overflow.
+  - **Printed copy checked at 1:1 against `products/*-beige.webp`: the three stills are
+    faithful** — seal, strapline, strength, dose and storage lines all match. Useful finding:
+    the garbled left spine (*ALLTIVI*) **is in the client's own carton artwork**, so it is not
+    a re-render tell on its own; compare the *seal text* and the *pen label*, which is what
+    caught the Science page's BPC/TB plate the same day.
+  - **⚠ COMPLIANCE, OPEN — the closing plate prints a human body diagram.** The kit lid in
+    `ready-to-order.webp` carries a step-by-step injection sequence and a **torso marked
+    FRONT / BACK with injection sites in blue**. The page's own compliance block, two
+    sections above, reads "Not for human or veterinary consumption", and `deliveryPanel`'s
+    note says imagery here must not read as treatment. The kit's leaflet does say *For
+    Research Use Only · Not for Human Use!*, so the artwork argues with itself. It is small
+    at render size (~25px at 1440) and the 16/9 mobile crop drops it. Client-directed.
+    **To close it:** crop the lid out (the tray fills the lower ~60%) or use one of the two
+    unnamed UV drops. Minor and not worth a pass alone: the needle caps read *ALUVI* /
+    *ALITYI*.
+- **⚠ ALL FIVE RE-SHOT AGAIN 2026-12-01 TO THE BURGUNDY TOKENS** (Higgsfield
+  `gpt_image_2_6`, requested: the images should match the website colour theme) —
+  `about/{holding-box,sealing,preparing,stack,delivered}-burgundy.webp`, wired in
+  `data/about.ts`. **The method did not change, only the palette.** The 10-21 set below was
+  golden-hour on honey wood and amber stone, which was right when the home view was the
+  reference and off-palette against `--brand-primary` on `--brand-sand`. The new set is
+  burgundy walls, `--brand-rose` linen and sand stone under **neutral** daylight; the
+  prompt must keep `no warm amber, golden-hour, orange, honey or brown grade and no orange
+  wood tones` or the model drifts straight back. **All five still carry the real carton,
+  composited in** (Retatrutide 20mg, stocked) — verified at 1:1, so there is still no open
+  compliance item. Full working notes are in `data/about.ts`'s import block; the two that
+  cost a pass: the face is a **general quad now, so the paste is a homography**, and a
+  threshold detector cannot find it (box 226,223,225 vs table 229,223,220 — brightness and
+  chroma separate nothing), so **measure by eye, then draw the quad back and look at it**.
+  `plates/*-blank.webp` are the pre-composite frames, kept because the Higgsfield URLs
+  expire. The ten earlier images stay on disk.
+  - **The hero was shot twice.** The first plate stood her centred with the pack at 33–65%
+    of the frame, and `.about-page__hero-lead` ran straight across its printed artwork —
+    the exact failure the 46ch note warns about. Re-shot with **the left half clear
+    burgundy wall and the pack at 55–86%**, which is what the directional scrim is built
+    for. **`object-position` at ≤767 went `72%` → `30%` with it**: the old plate's pack was
+    at 20–50% so biasing *right* cleared the type, and on the new one that dragged the crop
+    back onto the artwork. At 375 the band shows ~29% of the banner's width against a 31%
+    pack, so the pack does not fit at any offset — 30% frames the clear wall and leaves the
+    pack to the four images below. **Re-measure the pack's span before touching either.**
 - **⚠ ALL FIVE IMAGES RE-SHOT 2026-10-21** (Magnific, requested: *"create images like home
   page"*), replacing the object stills the band had been built on — `counter.webp` and
   `doorstep.webp` from earlier the same day included. Both sets are on disk; nothing was
@@ -1016,6 +1182,7 @@ Things worth knowing before touching any of it:
 - **The "All peptides" catch-all line is gone** — the reference has none, and
   "Shop all products" covers it from two bands. `ProductRange` used to exclude
   that id from its four tiles and now takes the first four.
+- **⚠ ALL FOUR TILES REPLACED, 2026-11-30 (client drop).** The client cleared `assets/shop-categories/` (the old webps are deleted from disk, still in git) and saved four 1254² studio portraits there; `{metabolic,recovery,nad-cellular,skin-hair}-2.webp` are straight conversions (scale 1000, q82) with the PNGs kept beside them. Packs: Tirzepatide/Retatrutide (metabolic), NAD+ (cellular), Glow GHK-Cu (Skin & Hair) — all stocked; **recovery holds CJC-1295, which is NOT stocked** — open, client-directed, tile stays `alt=""`. Square sources in the 7/6 tile crop ~14% of height, centred; verified at 1440. The image notes below are history.
 - **⚠ DOWN TO FOUR LINES, RELABELLED AND RE-SHOT, 2026-10-26** (requested, over
   several passes in one sitting). The band now reads **GLP-1 & metabolic ·
   Recovery peptides · NAD+ & cellular · Skin & Hair**:
@@ -3453,12 +3620,38 @@ template’s contact/footer block**, replacing the 2026-10-12 enquiry-form versi
   wrong by construction: it recolours whole elements while the disc edge cuts through them.
   (The reference gets the same result with `backdrop-filter: invert(1)` on a circle *above*
   the content; that was built and reverted on request.)
-- **The footer is light too** (`#e6e5e1`, same tone as the disc), so the wipe carries to the
-  bottom of the page as it does on the reference. It re-points `--color-fg` / `--color-bg` /
-  `--color-accent` / `--color-outline` inside `.footer` rather than rewriting each rule — the
-  `--color-bg` flip is what keeps "dark text on an accent fill" (the Subscribe button) legible.
+- **The footer carries the same fill as the disc**, so the wipe runs to the bottom of the page
+  as it does on the reference. **⚠ THE TWO MUST BE CHANGED TOGETHER** — a mismatch draws a seam
+  across the join. Both are **`--brand-sand`** as of 2026-12-01; both were `#e6e5e1` before it.
+  The blend above is unaffected: `difference` is correct per pixel against whatever the disc is.
   `.footer` also needs `overflow: hidden`: the oversized `.footer__big` wordmark overflows its
-  box and leaves a strip of dark page background below the panel.
+  box and would leave a strip of page background below the panel.
+  - **⚠ THE `.footer` TOKEN RE-POINT IS GONE (2026-12-01, requested: better styling).** It used
+    to restate eight tokens — `--color-bg: #e6e5e1`, `--color-fg`/`--color-accent: #080808`,
+    ink-alpha outlines — because the footer was a *light island on a near-black page*. **The
+    page has been light since the burgundy inversion**, so each one re-declared what the theme
+    already gives, and three were actively wrong on it: the accent pinned black is why the
+    Subscribe button rendered as a hard black slab where the site's one filled control is
+    burgundy, and why `.footer__big` was a heavy black outline. Deleting the block lets the
+    footer inherit `--color-fg`, `--color-accent`, `--color-outline` and `--color-on-accent`, so
+    the button, link hovers and hairlines land on the palette with no rule rewritten. Nothing in
+    the footer reads `--color-bg` any more, and `.footer__subscribe-btn` already knocks out with
+    `--color-on-accent`. **If the footer is ever restyled, don't reintroduce a local palette —
+    change the fill.**
+  - **It is on the header's line** (2026-12-01): `.footer > .container` drops the 88rem cap and
+    takes the shared calc. It renders on every route, so it was the last thing still centred —
+    34px inside the bar at 1440, 168px at 1920. **Verified delta 0 at 1920 / 1440 / 375**, and
+    the documented 30px inset at 320.
+  - **`.footer__disclaimer` takes its measure as `padding-right`, not `max-width`.** That
+    element draws the rule above itself, so capping the box shortened the hairline with it and
+    left it stopping two thirds of the way across while the divider above ran full width.
+  - **`.footer__big` is a watermark, not a headline**: soft burgundy stroke, and bled flush to
+    the panel's bottom edge with a negative bottom margin so `overflow: hidden` crops it as a
+    mark running off the page rather than as a clipped word. It previously floated ~150px below
+    the disclaimer in dead space.
+  - **The honeypot `.footer__subscribe-hp` sits at `left: -9999px`** and will dominate any
+    element-level overflow sweep. Exclude it, the same way `.stories__rail` and
+    `.announce__track` are excluded.
 - The email is the only CTA: `site.email` set huge as a `mailto:`, each character lifted on a
   **sine arc** computed in the component (ends low, middle high) — deterministic, no randomness.
   Its font-size is capped so it clears the photo columns; widen it and it runs under them.
@@ -3623,6 +3816,7 @@ selector. None of `.proof__feature`, `.proof__lot`, `.proof__gauge`, `.proof__at
 over an infinite **masonry marquee of portrait cards**, where hovering a card floats that
 person's review over it.
 
+- **⚠ CLIPS REPLACED 2026-11-30 (client drop, `assets/reviews-video/`, untouched source).** Eleven 20s 716x1284 clips, all holding a **Retatrutide** carton (stocked). Encoded as `reviews/v2-<setting>.{mp4,webp}` with the same recipe below (6s from 1s, 420w, CRF 30, `-an`), 2.5 MB total; the old four files stay on disk unused. **The clip index is the card position mod 12** (half the track = two copies), so the marquee wrap is seamless and all eleven appear; slot 12 takes a middle clip so no clip sits beside itself at the seam. The mens-names/womens-faces mismatch below still stands — all eleven are women.
 - **The card media is video, not a portrait** (2026-10-16, requested). The client supplied four
   customer clips in `latest-images/videos/` — people talking to camera holding an ALLUVI
   **RETATRUTIDE** carton, which this catalogue *does* stock (`p1` / `p4`), so unlike the hero
@@ -3843,15 +4037,89 @@ leave a blank strip. Remounting needs both changes reversed.
 
 **Data** — `data/site.ts` holds products (`projects`), testimonials, FAQ, and all home copy.
 
-**Product packshots** — five of the six products use the transparent-background box renders in
-`src/assets/products/*.webp` (converted 2026-10-13 from the originals the client dropped in
-`src/assets/new/`, which stay untouched as the source of truth). The carton sits on a tall
-transparent canvas, so anywhere the image is `object-fit: contain` it needs scaling up —
-`.catalog__media img` runs `transform: scale(1.6)` for exactly this reason. `cover` surfaces
-(shop grid, PDP) need nothing.
-**`p3` BPC-157 & TB-500 still uses the old `product-1-new.jpeg`** — there is no BPC/TB carton in
-the supplied set, and the other boxes are different compounds, so it was left rather than
-mislabelled. It is visibly the odd one out in the shop grid until a real render exists.
+**⚠ PRODUCT PACKSHOTS REPLACED 2026-11-30 (client drop, requested).** All six lots in
+`projects` now read `src/assets/products/*-beige.webp` — **carton + pen on a flat beige
+ground**, converted from `src/assets/new-products/` (the drop, untouched as the source of
+truth, same convention as `new/` and `latest-images/`).
+
+- **The drop's ground is exactly `#e4dace`, which *is* `--range-tile`** — it was composed for
+  the product card. So the image edge is invisible inside `.range__media`, and
+  `.range__media-link img`'s `transform: scale(0.88)` just insets the pack rather than
+  revealing a seam.
+- **The drops are 1280x1600 portrait but the pack group is landscape (~1.54:1) floating in the
+  middle**, while every card tile is landscape (`.range__media` 4/3, `.shop-card__media` 16/9,
+  PDP 1.497, hero shelf 3/2). A straight swap would have cropped the pen off. Each file is
+  re-framed to **1440x1080 (4:3)** — crop centred on that file's own measured content box, then
+  padded sideways in `#E4DACE` (the ground is flat to ±1, so the join cannot be seen). The pack
+  lands at **80% width / 65–69% height**, which is what keeps it clear of the 16/9 tile's
+  `cover` crop (that keeps only the middle 75% of the height). **Re-derive those two numbers if
+  a tile's ratio changes** — 16/9 is the binding constraint, not 4/3.
+- **`p3` BPC-157 & TB-500 finally has a real carton** and no longer uses `product-1-new.jpeg`;
+  it is no longer the odd one out in the shop grid. **It is still hidden from the home rail by
+  `HIDDEN_IDS` in `ProductRange.tsx`** — that was only ever hidden *because* it had no render,
+  so the reason is now gone. Unhiding it is a one-line change and a merchandising call.
+- **Every strength was checked against the badge printed on its own carton** before wiring, not
+  taken from the filename (three files carry no strength in the name): BPC/TB 40mg, Reta 20mg,
+  Reta 40mg, Tirzepatide 40mg, NAD+ 1,000mg, and Glow **10/10/50mg — the 70mg blend**.
+- **Only `data/site.ts` was repointed.** `WhyChoose` and `PartnerModal` import
+  `assets/products/*.webp` **directly** and their crops isolate the carton out of the old tall
+  *transparent* canvas (`.whychoose__pack` is `aspect-ratio: 900/430`) — a beige 4:3 frame there
+  renders a mostly-empty tile. **Don't repoint those.** The old renders therefore stay in use
+  and must not be deleted.
+- Three lots in the drop are **not in the catalogue** and were not converted: Tesamorelin,
+  CJC-1295, MOTS-C. Tesamorelin is the blocked pending product — its beige frame is sitting in
+  `new-products/` for when the price and Janoshik report land.
+- **Minor, in the client's own artwork** (so not fixable here, and illegible at card size): the
+  GMP seal ring renders as garbled near-text on several cartons, and the BPC/TB carton reads
+  *"For subcataneous injection only"*. Flagged rather than retouched — it is their packaging.
+
+**⚠ PDP GALLERY REBUILT ON THE SAME DAY (client drop, requested).** Every lot's `subImages`
+is now **`[beige packshot, detail, lifestyle]`** — three slides, from
+`src/assets/product-detail/` (converted from the drop `assets/product-detail-page/`, whose
+`add/` subfolder is the lifestyle frame; the drop stays untouched as the source of truth).
+
+- **What they replace was never fit to ship.** `assets/product-media/*.jpg` are manufacturer
+  authentication shots tiled edge to edge with `www.ALLUVI.org` watermarks and a line reading
+  *"All rights reserved. Unauthorized copying, reproduction or distribution is strictly
+  prohibited"* — and one per lot was a UV/authenticity frame. 18 files, all now unimported and
+  left on disk.
+- **⚠ `.pdp__media` IS SQUARE AND `contain` NOW, and both halves of that are load-bearing.**
+  The drops are **square 1254px composed artwork** — a headline in the top quarter, a
+  three-bullet list, then the pack — not plain packshots. The old `2048 / 1368` frame with
+  `cover` crops a square to **67% of its height**, which cut the headline off completely. The
+  frame's ground is the packshot's own **`#e4dace`**, so the 4:3 packshot letterboxing inside
+  a square reads as one continuous beige panel rather than as banding. (That value cannot be
+  `var(--range-tile)` — that property is local to `.range`.) **Any new gallery image should be
+  square, or it will letterbox.**
+- **The two corner tags render on the first slide only** (`activeImageIdx === 0` in
+  `ProductDetail.tsx`). The composed frames carry their own headline and bullets, so
+  *Sealed & tested* sat across the carton artwork and *Verified supply* crowded the headline.
+- **⚠ COMPLIANCE, open and client-directed — the lifestyle frame is the sharpest instance of
+  this on the site.** It is a **smiling man, face centred, presenting the pen to camera**,
+  beside the lot's price and Add to Cart. Every other person on this site is mitigated the same
+  two ways — the hero's model "holds the carton, she does not take anything", and the category
+  tiles keep **faces out of frame** so nobody is "posed as a result" — and this frame does
+  neither, on a GLP-1 lot. Nothing is being injected or ingested and no outcome is claimed in
+  the printed copy (the three bullets are *ALLUVI Healthcare / Pre-filled pen / 20 mg per
+  carton*, all facts from `specs`), but the framing itself reads as a testimonial. Raised when
+  the drop landed; the client supplied it. **To close it: use the `product-detail-page/`
+  top-level frame alone and drop the `add/` set** — that is one entry per `subImages` array.
+- Strengths were not re-checked here; these are the same nine compounds as the card drop and
+  the bullets restate `specs`. Three are **not in the catalogue** and were not converted:
+  Tesamorelin, CJC-1295, MOTS-C.
+- Verified across all six lots: 3 slides each, correct lot-to-image match, every file loads,
+  nothing cropped (both square frames render 563x563 inside a 563x563 box), tags on slide 1
+  only, and the gallery fits at 375.
+
+The paragraph below describes the superseded set, which is still live in the two components
+above:
+
+**Product packshots (superseded for cards)** — five of the six products use the
+transparent-background box renders in `src/assets/products/*.webp` (converted 2026-10-13 from
+the originals the client dropped in `src/assets/new/`, which stay untouched as the source of
+truth). The carton sits on a tall transparent canvas, so anywhere the image is
+`object-fit: contain` it needs scaling up — `.catalog__media img` runs `transform: scale(1.6)`
+for exactly this reason. `cover` surfaces (shop grid, PDP) need nothing.
 
 ---
 
@@ -3906,7 +4174,7 @@ meta are renamed. Deliberately **not** renamed, each for a reason:
 | Still says `liora` | Why |
 |---|---|
 | `liora.*` localStorage keys, `liora-fp` canvas seed | Renaming signs out live sessions, empties saved carts, and detaches new fingerprints from collected ones |
-| `src/assets/liora-healthcare-lab-facility-dubai.jpeg` | Existing media is never renamed; the import identifier is `labFacility` |
+| `src/assets/liora-healthcare-lab-facility.jpeg` | Existing media is never renamed; the import identifier is `labFacility`. **The `-dubai` suffix was dropped on 2026-12-04 (requested: no Dubai / UAE anywhere).** That is the one exception to the never-rename rule, and it was the *only* occurrence of either word in the project — no copy, alt, policy or meta tag has ever mentioned a location. It mattered because Vite emits the source filename into the shipped asset URL (`dist/assets/liora-healthcare-lab-facility-<hash>.jpeg`), which is visible in the page source. Renamed with `git mv`, so history follows it; the `liora` half stays for the reason above |
 | `/var/www/liorahealthcare/` paths in `server/index.js` comments | Real VPS directory, accurate as written |
 | `https://liorahealthcare.com` in the `ALLOWED_ORIGINS` default | Kept alongside the new domain so production keeps working until DNS moves |
 
@@ -3918,6 +4186,54 @@ The repo directory itself is still `liorahealthcare/`. Product packaging photogr
 ## CURRENT PROJECT STATUS
 
 ### Completed
+
+- **Site-wide copy pass, 2026-12-04 (requested: accurate, humanized).** Live copy in `data/site.ts`, `data/about.ts`, `data/science.ts`, plus `ShopPage`/`SciencePage`/`Testimonials` strings. **Accuracy fixes, not just tone:** `p5` NAD+ has **no `labAnalysis`**, so every "every lot is tested / published with its report" line was false — now "each tested lot" / "on the product page". Removed claims with nothing behind them: retained reference samples (FAQ + `standards[3]`, now "Published as received"), "certified manufacturers" (now the client-confirmed ALLUVI partnership), purchase orders on credit, CoA "emailed on dispatch" and "reserved from the batch" (Bench), "batch paperwork"/"packing slip" in the box (`packageContents` says *research information sheet*). FAQ returns now match `policies.ts` (48 h damage, 7-day returns). Janoshik wording is "identity, content and, where tested, purity" — the BPC/TB scan says *peptide purity not included*. The six product `description`s were one machine paragraph; each now states its own contents. **Deliberately untouched:** `safetyProtocol`, the About compliance block, `policies.ts`, `testimonials` quotes (rewriting a named person's quote invents attribution), and the hero's client-directed "Feel better. Live stronger. Every day."
+
+- **Account page made responsive, 2026-12-04 (requested).** `.account-wallet*`, `.account-affiliate*` and `.account-remote-order*` had **no CSS at all** (bare inline spans) and now take the order-card surface, with explicit two-up grid placement on phones (order number on its own line, status/total, payment/date, button). The hero's ≤767 rule lost to the later base `.account-hero__actions` at equal specificity, so a phone block now sits **after** the base rules; ≤480 the avatar stacks above the name so the email holds one line, and stats are 2-up. Dark-theme leftovers on this page (white-alpha hairlines, cream glow) moved to `--brand-border` / `--color-accent`. Verified with injected markup (no test account) at 1440 / 768 / 375 / 320: 0 overflow, 0 overlapping children.
+
+- **Device-list responsive audit, 2026-12-01 (requested).** 14 routes x 14 viewports (320x568, Fold 344x882, SE 375x667, iPhone 16 393x852, Pixel 412x915, Pro Max 440x956, phone landscape 667x375 / 852x393, iPad mini 744x1133, Fold open 882x1104, iPad Pro 1024/1032, Nest Hub 1280x800, Surface 1440x960) measured per element with `.playwright-mcp/audit.js`. Only intentional hits remain (`.newsband__hp` honeypot, `.sr-only`). Fixed: `.track__form` (a wrapping column flexbox sized the field to the input, +15px at 320); the contact email now holds one line on phones (`7.6vw`); short-landscape phones/folded foldables (`max-height: 600px`, 600-991 wide) get the two-column hero instead of an 800px stack; hero photo card shorter on phones; range cards square-tiled with the rail bleeding right; the products-band dots no longer crash on a 0-width rail. All in max-width/landscape queries, desktop untouched. Checkout past sign-in was not reachable without an account.
+
+- **Responsive pass across every route, 2026-11-30 (requested: all devices, mobile first,
+  without breaking desktop).** Every fix is inside a `max-width` query bar one no-op
+  (`flex-wrap` on `.sciband__tags`), so **desktop CSS is untouched** — re-verified at
+  1280/1440/1920.
+  - **⚠ `html, body { overflow-x: clip }` (`index.css`) MAKES THE PAGE-LEVEL OVERFLOW TEST
+    USELESS**, and much of this file recommends exactly that test ("0 horizontal overflow at
+    every width"). It reported **0 on every route at every width while the PDP was visibly
+    cut off**. Overflow is not prevented by that rule, only *hidden* — content past the edge
+    is silently clipped and unreachable. **Measure per element** (`getBoundingClientRect()`
+    against `clientWidth`), not `documentElement.scrollWidth`.
+  - **The bare-`1fr` min-content floor was the real bug, and it was systemic.** A
+    block-level grid takes its containing block's width but its *tracks* are still floored
+    at the items' min-content, so the tracks overflow the grid box. `.pdp__grid`'s collapsed
+    column was floored at **375px inside a 320px viewport** by the lab table, clipping the
+    whole PDP. **17 mobile tracks** converted to `minmax(0, …)`; all were in `max-width`
+    queries, so desktop was unaffected.
+  - **Form fields were 14.4–15.2px, so iOS Safari zoomed the page in on focus** and the
+    reader had to pinch back out. `index.css` now floors text-entry controls at 16px below
+    992px (checkbox/radio/range/color excluded). Desktop sizes unchanged.
+  - `.faq__line`'s `white-space` release **had been lost in one of that band's rebuilds** —
+    the comment still points at a rule that no longer exists, so the line stayed `nowrap`
+    everywhere and the italic "Asked" ran 15px past a 320px viewport. Released at
+    **≤374px only**: at 375 it sits ~4px over its box, which `.anim__line`'s
+    `padding-inline` slack already absorbs, so the one-line heading it is designed around
+    is kept.
+  - `.sciband__tags` (three tracked-uppercase tags, 362px) could not wrap; `.range__dot`
+    carried an **8x8px** tap target, now 24px (WCAG 2.5.8) via a pseudo-element, so the
+    painted dot is unchanged, with the gap at 1rem so neighbouring targets cannot overlap.
+  - `.lab-sheet__head` ran under the absolutely-placed close button (53x14px at 375): the
+    paper's top padding clamps to 40px on a phone but the button stands ~54px tall.
+  - **Two marquees are legitimately wider than the viewport and must stay that way** —
+    `.stories__rail` and `.announce__track` (rendered twice, travels -50%), both clipped by
+    their own container. So is `.hero__model`, oversized by `--hero-figure` and clipped by
+    `.hero__visual`. **Exclude all three** from any overflow sweep or they bury the real
+    findings.
+  - Verified: `tsc -b` clean, `npm run build` passes, ESLint still exactly **9**, and 120
+    route x width checks (12 routes x 320/360/375/414/430/540/768/912/1024/1440) clean.
+  - **Pre-existing, NOT from this pass and still open:** `.range__dot` clicks do not scroll
+    the rail — `goTo()` leaves `scrollLeft` at 0 **at 1440 as well as at 375**, while the
+    arrows work, so it is a handler bug rather than a responsive one. The enlarged tap
+    target now reliably hits a button that does nothing.
 
 - **Shop listing became a real collection page** (2026-10-20): category chips, search, sort,
   live count and an empty state, on top of the grid that was already there.
@@ -4047,6 +4363,44 @@ The repo directory itself is still `liorahealthcare/`. Product packaging photogr
   `try/catch`, because a stale scroll measurement is cosmetic and a blank storefront is
   not. The `document.fonts.ready` refresh in `useSmoothScroll` takes the same guard — it
   can land mid-mount too. Verified: all 8 routes hard-load with 0 page errors.
+
+  **⚠ IT REGRESSED, AND IS NOW FIXED PROPERLY (2026-12-01).** The guard above only ever
+  wrapped the *refresh* calls, so it could not help once the throw came from a trigger
+  being **created**: `Contact.tsx:137` built one while the home view was hidden and
+  ScrollTrigger threw the same `reading 'end'` out of `ScrollTrigger.init`. `#root` was
+  left with 0 children again and **every direct link into the site was a blank page**.
+
+  **The actual mechanism, from the GSAP source** — worth knowing, because it explains why
+  patching one call site would not have held. `ScrollTrigger.init` ends in a loop over the
+  existing triggers:
+
+  ```js
+  triggerIndex = trigger && Math.max(0, _triggers.indexOf(self)) || 0, i = triggerIndex,
+  while (i-- > 0) { curTrigger = _triggers[i];
+                    curTrigger.end || curTrigger.refresh(0, 1) || (_refreshing = self); }
+  ```
+
+  `i` is captured **once**, and every trigger whose `end` is falsy gets force-refreshed —
+  which, on a hidden view whose elements have no layout box, is *all of them*. One of
+  those nested refreshes mutates `_triggers`, the captured index falls out of range, and
+  `_triggers[i].end` throws. So **any** band creating **any** trigger while the home view
+  is hidden could set it off, and the next band added would have reintroduced it.
+
+  **The fix is in `App.tsx`: the home view's bands do not mount until home has been shown
+  once** (`homeSeen`, a latch — see the comment there). No zero-size triggers are ever
+  built, so the loop has nothing to choke on. It is deliberately a latch, not a toggle:
+  once home has been seen the bands stay mounted and hidden exactly as before, so the
+  "home stays mounted to protect its pins" behaviour is untouched for anyone who lands on
+  home first. Verified on **both dev and the production build**: every route hard-loads
+  (`#/about #/shop #/science #/product/p1 #/checkout #/cart #/track #/login #/account
+  #/find #/policies/*`), home → away → home keeps all 13 bands mounted and all 6 anchors
+  resolving, and a hard-loaded non-home route's footer anchor link mounts the bands well
+  inside `Footer`'s 120ms scroll delay. **A hard load of a non-home route is now 0 console
+  errors and 4 warnings, down from 1 error and ~188 warnings** — the warning collapse is
+  the same cause, those triggers are no longer built.
+
+  **Still test routes with a hard reload, not by clicking through** — soft navigation
+  never hit any of this.
 
 - **Dropdowns opened on their own when the pointer crossed the middle of the page**
   (fixed 2026-10-17). `.mega` is set to `display: block` inside the `@media (min-width: 992px)`
@@ -4208,6 +4562,14 @@ Pending items, none of them started:
 
 ### Known issues (pre-existing, out of scope unless asked)
 
+- **Footer anchor links do not scroll.** Clicking the footer's `Bench Programme` (`#bench`)
+  leaves `scrollY` at 0 and the band 2842px down the page. **It is `Footer.goToSection`,
+  not the router and not the view-mounting latch**: measured identically *from the home
+  view*, where that function takes its `scrollToTarget()` branch directly and no
+  navigation happens at all. A plain `scrollIntoView({behavior:"smooth"})` on the same
+  element in the same session scrolls correctly (2842), and so does an instant one, so the
+  page and the element are both fine. Same family as the `.range__dot` handler bug below.
+  Found 2026-12-01 while verifying the blank-page fix; pre-existing, not fixed.
 - **9 ESLint errors**, all pre-existing and unrelated to the header:
   `react-refresh/only-export-components` in `useAuth/useCart/useRouter`, and
   `react-hooks/set-state-in-effect` in `useAuth`, `LoginPage`, `PaymentCapturePage`, `ProductDetail`.

@@ -144,6 +144,11 @@ export function MegaMenuPanel({ id, isActive, onNavigate }: Props) {
                   decoding="async"
                   width={160}
                   height={160}
+                  style={
+                    "imagePosition" in row && row.imagePosition
+                      ? { objectPosition: row.imagePosition }
+                      : undefined
+                  }
                 />
               </span>
               <span className="mega__row-text">

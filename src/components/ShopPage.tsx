@@ -102,7 +102,7 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
           <p className="lead">
             {area
               ? area.description
-              : "Every lot is third-party tested, sealed and cold-packed — with its full purity report on the product page before you buy."}
+              : "Every lot ships sealed and cold-packed. Open a product to see its lab report before you buy."}
           </p>
         </header>
 

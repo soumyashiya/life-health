@@ -1,31 +1,53 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { site, testimonials } from "../data/site";
-import stretchClip from "../assets/reviews/stretch.mp4";
-import stretchPoster from "../assets/reviews/stretch.webp";
-import calisthenicsClip from "../assets/reviews/calisthenics.mp4";
-import calisthenicsPoster from "../assets/reviews/calisthenics.webp";
-import foamrollClip from "../assets/reviews/foamroll.mp4";
-import foamrollPoster from "../assets/reviews/foamroll.webp";
-import terraceClip from "../assets/reviews/terrace.mp4";
-import terracePoster from "../assets/reviews/terrace.webp";
+import gymClip from "../assets/reviews/v2-gym.mp4";
+import gymPoster from "../assets/reviews/v2-gym.webp";
+import kitchenV3Clip from "../assets/reviews/v2-kitchen-v3.mp4";
+import kitchenV3Poster from "../assets/reviews/v2-kitchen-v3.webp";
+import parkClip from "../assets/reviews/v2-park.mp4";
+import parkPoster from "../assets/reviews/v2-park.webp";
+import restaurantV3Clip from "../assets/reviews/v2-restaurant-v3.mp4";
+import restaurantV3Poster from "../assets/reviews/v2-restaurant-v3.webp";
+import studioClip from "../assets/reviews/v2-studio.mp4";
+import studioPoster from "../assets/reviews/v2-studio.webp";
+import apartmentClip from "../assets/reviews/v2-apartment.mp4";
+import apartmentPoster from "../assets/reviews/v2-apartment.webp";
+import officeClip from "../assets/reviews/v2-office.mp4";
+import officePoster from "../assets/reviews/v2-office.webp";
+import kitchenClip from "../assets/reviews/v2-kitchen.mp4";
+import kitchenPoster from "../assets/reviews/v2-kitchen.webp";
+import parkV3Clip from "../assets/reviews/v2-park-v3.mp4";
+import parkV3Poster from "../assets/reviews/v2-park-v3.webp";
+import restaurantV2Clip from "../assets/reviews/v2-restaurant-v2.mp4";
+import restaurantV2Poster from "../assets/reviews/v2-restaurant-v2.webp";
+import hotelClip from "../assets/reviews/v2-hotel.mp4";
+import hotelPoster from "../assets/reviews/v2-hotel.webp";
 
 type Review = (typeof testimonials)[number];
 
-/* The client's four customer clips (2026-10-16), replacing the portraits as
-   the card media. Each is a 6s silent loop cut from the drop in
-   `latest-images/videos/`, which stays untouched as the source of truth —
-   see `CLAUDE.md` for the encode and why they had to be cut down this far.
+/* The client's eleven customer clips (2026-11-30), replacing the four from
+   2026-10-16. Each is a 6s silent loop cut from 1s into the drop in
+   `assets/reviews-video/`, which stays untouched as the source of truth.
+   Ordered so neighbouring cards never share a setting.
 
-   **Four clips, six reviews**, so they cycle. The rail already repeats, so a
-   clip appearing twice per copy is not a new kind of repetition. Add a fifth
-   file here and it is picked up without touching anything else. */
+   **Eleven clips, six reviews.** The clip follows the card's position modulo
+   12 — half the track, i.e. two copies — so the marquee's `x % -half` wrap
+   lands on identical frames and every clip still gets a card. */
 const REVIEW_CLIPS = [
-  { src: stretchClip, poster: stretchPoster },
-  { src: calisthenicsClip, poster: calisthenicsPoster },
-  { src: foamrollClip, poster: foamrollPoster },
-  { src: terraceClip, poster: terracePoster },
+  { src: gymClip, poster: gymPoster },
+  { src: kitchenV3Clip, poster: kitchenV3Poster },
+  { src: parkClip, poster: parkPoster },
+  { src: restaurantV3Clip, poster: restaurantV3Poster },
+  { src: studioClip, poster: studioPoster },
+  { src: apartmentClip, poster: apartmentPoster },
+  { src: officeClip, poster: officePoster },
+  { src: kitchenClip, poster: kitchenPoster },
+  { src: parkV3Clip, poster: parkV3Poster },
+  { src: restaurantV2Clip, poster: restaurantV2Poster },
+  { src: hotelClip, poster: hotelPoster },
 ];
+const CLIP_PERIOD = testimonials.length * 2;
 
 /* **One card per column** (2026-10-16, requested). The rail used to alternate
    a tall portrait with a column of two stacked short ones — the reference's
@@ -77,8 +99,8 @@ export function Testimonials() {
      a plain `autoplay` would have every one of them decoding regardless. The
      observer watches each video's own box, so playback tracks the marquee.
 
-     Network cost is unaffected either way — there are only four distinct
-     sources, so the browser fetches four files however many elements point at
+     Network cost is unaffected either way — there are only eleven distinct
+     sources, so the browser fetches eleven files however many elements point at
      them. This is purely about decode.
 
      Reduced motion gets no playback at all, only the posters: an autoplaying
@@ -98,6 +120,19 @@ export function Testimonials() {
             /* Autoplay can still be refused (data saver, battery). The poster
                is the clip's own first frame, so a rejection degrades to a
                still rather than to an empty box. */
+            /* **Each card starts at its own point in its loop** (requested
+               2026-11-30), so the visible row never moves in step. The offset
+               is a fraction of the clip set once, on the first play; after
+               that the clip simply resumes where it paused. */
+            if (!video.dataset.started) {
+              video.dataset.started = "1";
+              const seek = () => {
+                const at = Number(video.dataset.offset) * video.duration;
+                if (Number.isFinite(at)) video.currentTime = at;
+              };
+              if (video.readyState >= 1) seek();
+              else video.addEventListener("loadedmetadata", seek, { once: true });
+            }
             void video.play().catch(() => {});
           } else {
             video.pause();
@@ -118,8 +153,18 @@ export function Testimonials() {
      viewport, and it is a third fewer video elements to manage. */
   const loop = Array.from({ length: 4 }, () => testimonials).flat();
 
-  const card = (review: Review, key: string, clipIndex: number) => {
-    const clip = REVIEW_CLIPS[clipIndex % REVIEW_CLIPS.length];
+  const card = (
+    review: Review,
+    key: string,
+    clipIndex: number,
+    position: number,
+  ) => {
+    /* The period (12) is one longer than the clip list, so one slot needs a
+       stand-in; a middle clip keeps it off its neighbours on either side of
+       the wrap (a plain modulo put the first clip twice in a row there). */
+    const clip =
+      REVIEW_CLIPS[clipIndex] ??
+      REVIEW_CLIPS[Math.floor(REVIEW_CLIPS.length / 2)];
     return (
       <article className="stories__card" key={key}>
         {/* Replaced the portrait on 2026-10-16. Muted and silent by encode —
@@ -133,6 +178,9 @@ export function Testimonials() {
           loop
           playsInline
           preload="metadata"
+          /* Golden-ratio steps spread the start points evenly with no two
+             neighbours close together, and stay deterministic per card. */
+          data-offset={((position * 0.618034) % 1).toFixed(3)}
           aria-label={`${review.name} — verified Lyfe Health customer`}
         />
         <span className="stories__name">{review.name}</span>
@@ -169,7 +217,7 @@ export function Testimonials() {
             otherwise undiscoverable. */}
         <p className="stories__lead">
           Customers on what arrived, how it was packed, and how fast someone
-          replied. Hover a card to play.
+          replied. Hover over a card to read the review.
         </p>
       </div>
 
@@ -184,9 +232,8 @@ export function Testimonials() {
               } as React.CSSProperties
             }
           >
-            {/* The clip follows the review's position in the source list, not
-                its position in the loop, so every copy of the rail matches. */}
-            {card(review, `${c}-${review.name}`, c % testimonials.length)}
+            {/* Period = half the track, so the wrap is seamless. */}
+            {card(review, `${c}-${review.name}`, c % CLIP_PERIOD, c)}
           </div>
         ))}
       </div>

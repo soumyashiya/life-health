@@ -142,10 +142,15 @@ export function AccountPage() {
       })
       .catch((err) => {
         if (!cancelled) {
+          /* A 401 here means the stored session token is missing or no longer
+             accepted by the order service — say that in words a customer can
+             act on, rather than echoing the service's "Invalid token". */
           setRemoteOrdersError(
-            err instanceof ApiError
-              ? err.message
-              : "Could not load remote orders.",
+            err instanceof ApiError && err.status === 401
+              ? "Your session has expired. Please sign out and sign in again to see your order history."
+              : err instanceof ApiError
+                ? err.message
+                : "Could not load remote orders.",
           );
         }
       });

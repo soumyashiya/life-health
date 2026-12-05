@@ -105,7 +105,6 @@ export function CartDrawer() {
                   <a
                     href={`#/product/${product.id}`}
                     className="cart__thumb"
-                    style={{ background: product.accent }}
                     onClick={close}
                   >
                     <img src={product.image} alt={product.title} />

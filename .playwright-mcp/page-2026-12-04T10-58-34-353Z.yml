@@ -1,0 +1,249 @@
+- generic [ref=f1e2]:
+  - generic [ref=f1e4]:
+    - generic [ref=f1e5]: Booting interface
+    - generic [ref=f1e6]: 000 / 100
+    - generic [ref=f1e7]: 0%
+  - complementary "Announcement" [ref=f1e10]:
+    - generic [ref=f1e12]:
+      - list [ref=f1e13]:
+        - listitem [ref=f1e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f1e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=f1e16]: Batch number and purity on the product page
+        - listitem [ref=f1e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=f1e18]:
+        - listitem [ref=f1e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f1e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=f1e21]: Batch number and purity on the product page
+        - listitem [ref=f1e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=f1e23] [cursor=pointer]
+  - banner [ref=f1e27]:
+    - generic [ref=f1e28]:
+      - link "Lyfe Health" [ref=f1e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=f1e38]: Lyfe
+      - generic [ref=f1e41]:
+        - button "Sign in" [ref=f1e43] [cursor=pointer]
+        - button "Open cart, 0 items" [ref=f1e47] [cursor=pointer]
+        - button "Open menu" [ref=f1e52] [cursor=pointer]
+  - main [ref=f1e54]:
+    - generic [ref=f1e56]:
+      - generic [ref=f1e57]:
+        - generic [ref=f1e58]: Shop
+        - heading "Shop all products." [level=1] [ref=f1e59]
+        - paragraph [ref=f1e60]: Every lot ships sealed and cold-packed. Open a product to see its lab report before you buy.
+      - generic [ref=f1e61]:
+        - navigation "Filter by category" [ref=f1e62]:
+          - link "All products" [ref=f1e63] [cursor=pointer]:
+            - /url: "#/shop"
+          - link "Metabolic" [ref=f1e64] [cursor=pointer]:
+            - /url: "#/shop?research=metabolic"
+          - link "Recovery" [ref=f1e65] [cursor=pointer]:
+            - /url: "#/shop?research=recovery"
+          - link "Cellular" [ref=f1e66] [cursor=pointer]:
+            - /url: "#/shop?research=cellular"
+          - link "Skin & Hair" [ref=f1e67] [cursor=pointer]:
+            - /url: "#/shop?research=formulation"
+        - generic [ref=f1e68]:
+          - generic [ref=f1e69]:
+            - generic [ref=f1e73] [cursor=pointer]: Search products
+            - searchbox "Search products" [ref=f1e74]
+          - generic [ref=f1e75]:
+            - generic [ref=f1e76] [cursor=pointer]: Sort products
+            - combobox "Sort products" [ref=f1e77] [cursor=pointer]:
+              - option "Featured" [selected]
+              - 'option "Price: low to high"'
+              - 'option "Price: high to low"'
+              - option "Highest verified purity"
+              - 'option "Name: A–Z"'
+      - paragraph [ref=f1e79]: 6 products
+      - generic [ref=f1e80]:
+        - article [ref=f1e81]:
+          - link "Retatrutide 20mg Lab verified" [ref=f1e82] [cursor=pointer]:
+            - /url: "#/product/p1"
+            - img "Retatrutide 20mg" [ref=f1e83]
+            - generic [ref=f1e84]: Lab verified
+          - generic [ref=f1e85]:
+            - generic [ref=f1e86]: Metabolic
+            - link "Retatrutide 20mg" [ref=f1e87] [cursor=pointer]:
+              - /url: "#/product/p1"
+            - paragraph [ref=f1e88]: Triple-agonist of GLP-1, GIP and glucagon receptors. One pre-filled pen, 20 mg total, sealed and cold-packed.
+            - generic [ref=f1e89]:
+              - generic [ref=f1e90]: $350
+              - button "Add Retatrutide 20mg to cart" [ref=f1e91] [cursor=pointer]: Add to cart
+        - article [ref=f1e92]:
+          - link "Glow 70mg Lab verified" [ref=f1e93] [cursor=pointer]:
+            - /url: "#/product/p2"
+            - img "Glow 70mg" [ref=f1e94]
+            - generic [ref=f1e95]: Lab verified
+          - generic [ref=f1e96]:
+            - generic [ref=f1e97]: Cellular
+            - link "Glow 70mg" [ref=f1e98] [cursor=pointer]:
+              - /url: "#/product/p2"
+            - paragraph [ref=f1e99]: GHK-Cu paired with BPC-157 and TB-500 in one blend. Two pre-filled pens, 35 mg each.
+            - generic [ref=f1e100]:
+              - generic [ref=f1e101]: $329
+              - button "Add Glow 70mg to cart" [ref=f1e102] [cursor=pointer]: Add to cart
+        - article [ref=f1e103]:
+          - link "Retatrutide 40mg Lab verified" [ref=f1e104] [cursor=pointer]:
+            - /url: "#/product/p6"
+            - img "Retatrutide 40mg" [ref=f1e105]
+            - generic [ref=f1e106]: Lab verified
+          - generic [ref=f1e107]:
+            - generic [ref=f1e108]: Metabolic
+            - link "Retatrutide 40mg" [ref=f1e109] [cursor=pointer]:
+              - /url: "#/product/p6"
+            - paragraph [ref=f1e110]: Higher-content triple-agonist of GLP-1, GIP and glucagon receptors. One pre-filled pen, 40 mg total.
+            - generic [ref=f1e111]:
+              - generic [ref=f1e112]: $629
+              - button "Add Retatrutide 40mg to cart" [ref=f1e113] [cursor=pointer]: Add to cart
+        - article [ref=f1e114]:
+          - link "Tirzepatide 40mg Lab verified" [ref=f1e115] [cursor=pointer]:
+            - /url: "#/product/p4"
+            - img "Tirzepatide 40mg" [ref=f1e116]
+            - generic [ref=f1e117]: Lab verified
+          - generic [ref=f1e118]:
+            - generic [ref=f1e119]: Metabolic
+            - link "Tirzepatide 40mg" [ref=f1e120] [cursor=pointer]:
+              - /url: "#/product/p4"
+            - paragraph [ref=f1e121]: Dual agonist of GLP-1 and GIP receptors. One pre-filled pen, 40 mg total, sealed and cold-packed.
+            - generic [ref=f1e122]:
+              - generic [ref=f1e123]: $399
+              - button "Add Tirzepatide 40mg to cart" [ref=f1e124] [cursor=pointer]: Add to cart
+        - article [ref=f1e125]:
+          - link "BPC-157 & TB-500 40mg Lab verified" [ref=f1e126] [cursor=pointer]:
+            - /url: "#/product/p3"
+            - img "BPC-157 & TB-500 40mg" [ref=f1e127]
+            - generic [ref=f1e128]: Lab verified
+          - generic [ref=f1e129]:
+            - generic [ref=f1e130]: Recovery
+            - link "BPC-157 & TB-500 40mg" [ref=f1e131] [cursor=pointer]:
+              - /url: "#/product/p3"
+            - paragraph [ref=f1e132]: BPC-157 and TB-500 paired in one pre-filled pen — 20 mg of each, 40 mg total.
+            - generic [ref=f1e133]:
+              - generic [ref=f1e134]: $269
+              - button "Add BPC-157 & TB-500 40mg to cart" [ref=f1e135] [cursor=pointer]: Add to cart
+        - article [ref=f1e136]:
+          - link [ref=f1e137] [cursor=pointer]:
+            - /url: "#/product/p5"
+            - img "NAD+ 1000mg" [ref=f1e138]
+          - generic [ref=f1e139]:
+            - generic [ref=f1e140]: Cellular
+            - link "NAD+ 1000mg" [ref=f1e141] [cursor=pointer]:
+              - /url: "#/product/p5"
+            - paragraph [ref=f1e142]: NAD+ (nicotinamide adenine dinucleotide). Two pre-filled pens, 500 mg each, 1,000 mg total.
+            - generic [ref=f1e143]:
+              - generic [ref=f1e144]: $249
+              - button "Add NAD+ 1000mg to cart" [ref=f1e145] [cursor=pointer]: Add to cart
+      - paragraph [ref=f1e146]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+  - contentinfo [ref=f1e147]:
+    - generic [ref=f1e148]:
+      - generic [ref=f1e149]:
+        - generic [ref=f1e150]:
+          - generic [ref=f1e151]:
+            - generic [ref=f1e152]: Lyfe
+            - generic [ref=f1e153]: Health
+          - paragraph [ref=f1e154]: Research peptides from ALLUVI Healthcare, tested by an independent lab and shipped sealed and cold. If you have a question, a real person answers on WhatsApp.
+          - list [ref=f1e155]:
+            - listitem [ref=f1e156]:
+              - link "hello@lyfehealth.com" [ref=f1e157] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=f1e158]:
+              - link "WhatsApp" [ref=f1e159] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=f1e160]:
+            - heading "Stay updated" [level=4] [ref=f1e161]
+            - generic [ref=f1e162]:
+              - textbox "Email address" [ref=f1e163]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=f1e164] [cursor=pointer]
+            - paragraph [ref=f1e165]: Research updates and restock alerts. No spam.
+        - generic [ref=f1e166]:
+          - heading "Shop" [level=4] [ref=f1e167]
+          - list [ref=f1e168]:
+            - listitem [ref=f1e169]:
+              - link "Metabolic" [ref=f1e170] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=f1e171]:
+              - link "Recovery" [ref=f1e172] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=f1e173]:
+              - link "Cellular" [ref=f1e174] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=f1e175]:
+              - link "Skin & Hair" [ref=f1e176] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=f1e177]:
+              - link "All products" [ref=f1e178] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=f1e179]:
+          - heading "Laboratory" [level=4] [ref=f1e180]
+          - list [ref=f1e181]:
+            - listitem [ref=f1e182]:
+              - link "Bench Programme" [ref=f1e183] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=f1e184]:
+              - link "Our story" [ref=f1e185] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=f1e186]:
+              - link "Lab reports" [ref=f1e187] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=f1e188]:
+              - link "Contact" [ref=f1e189] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f1e190]:
+              - link "Account" [ref=f1e191] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=f1e192]:
+          - heading "Client care" [level=4] [ref=f1e193]
+          - list [ref=f1e194]:
+            - listitem [ref=f1e195]:
+              - link "Track order" [ref=f1e196] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=f1e197]:
+              - link "FAQ" [ref=f1e198] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f1e199]:
+              - link "Press Release" [ref=f1e200] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=f1e201]:
+              - link "Refund Policy" [ref=f1e202] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=f1e203]:
+              - link "Shipping Policy" [ref=f1e204] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=f1e205]:
+              - link "Privacy Policy" [ref=f1e206] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=f1e207]:
+              - link "Terms Of Service" [ref=f1e208] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=f1e209]:
+          - heading "Follow" [level=4] [ref=f1e210]
+          - list [ref=f1e211]:
+            - listitem [ref=f1e212]:
+              - link "WhatsApp" [ref=f1e213] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f1e214]:
+              - link "Instagram" [ref=f1e215] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f1e216]:
+              - link "Email" [ref=f1e217] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f1e219]:
+        - generic [ref=f1e220]: © 2026 Lyfe Health
+        - generic [ref=f1e221]: Global research supply
+      - paragraph [ref=f1e222]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=f1e223]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 0 items
+        - button: ×
+      - generic:
+        - generic [aria-hidden]: ◌
+        - paragraph: Your cart is empty.
+        - button: Browse catalogue

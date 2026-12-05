@@ -255,8 +255,8 @@ export function SciencePage({ section }: Props) {
             alt=""
             loading="eager"
             decoding="async"
-            width={1600}
-            height={1067}
+            width={2400}
+            height={1028}
           />
           <span className="science__hero-scrim" />
         </div>
@@ -267,7 +267,7 @@ export function SciencePage({ section }: Props) {
           </span>
           {/* Split so each character can rise behind its own mask. */}
           <h1
-            className="h2 science__hero-title"
+            className="h3 science__hero-title"
             aria-label={scienceHero.title}
           >
             <SplitText text={scienceHero.title} as="span" ariaLabel="" />
@@ -379,7 +379,7 @@ export function SciencePage({ section }: Props) {
           <span className="science__block-num mono" data-sci-reveal>
             01
           </span>
-          <h2 className="h3 science__block-title" data-sci-reveal>
+          <h2 className="h4 science__block-title" data-sci-reveal>
             Our standards
           </h2>
           <p className="lead science__block-lead" data-sci-reveal>
@@ -405,7 +405,7 @@ export function SciencePage({ section }: Props) {
           <span className="science__block-num mono" data-sci-reveal>
             02
           </span>
-          <h2 className="h3 science__block-title" data-sci-reveal>
+          <h2 className="h4 science__block-title" data-sci-reveal>
             Verified purity
           </h2>
           <p className="lead science__block-lead" data-sci-reveal>
@@ -422,7 +422,7 @@ export function SciencePage({ section }: Props) {
               loading="lazy"
               decoding="async"
               width={1400}
-              height={933}
+              height={930}
             />
           </figure>
 
@@ -457,11 +457,11 @@ export function SciencePage({ section }: Props) {
           <span className="science__block-num mono" data-sci-reveal>
             03
           </span>
-          <h2 className="h3 science__block-title" data-sci-reveal>
+          <h2 className="h4 science__block-title" data-sci-reveal>
             Lab reports
           </h2>
           <p className="lead science__block-lead" data-sci-reveal>
-            Every lot in the shop, with its published analysis and its price.
+            Each tested lot, with its published analysis and its price.
             Open a row to read the certificate exactly as the lab issued it, or
             add the lot straight to your cart.
           </p>
@@ -644,16 +644,15 @@ export function SciencePage({ section }: Props) {
             loading="lazy"
             decoding="async"
             width={1400}
-            height={933}
+            height={1044}
           />
           <div className="science__closing-body">
-            <h3 className="science__closing-title">
+            <h3 className="h4 science__closing-title">
               Need the paperwork for a specific lot?
             </h3>
             <p className="science__closing-text">
-              Batch data is printed on every product page. If you need something
-              we have not published, ask and we will pull it from the retained
-              sample record.
+              Each tested lot&apos;s report is on its product page. If you need
+              something that isn&apos;t there, message us and we&apos;ll help.
             </p>
             {/* The card is a burgundy field now, so the shared `.btn` (which
                 fills burgundy) would have been invisible on it. These are the

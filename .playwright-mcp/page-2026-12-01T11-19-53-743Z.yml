@@ -1,0 +1,278 @@
+- generic [ref=f2e2]:
+  - generic [ref=f2e4]:
+    - generic [ref=f2e5]: Booting interface
+    - generic [ref=f2e6]: 007 / 100
+    - generic [ref=f2e7]: 7%
+  - complementary "Announcement" [ref=f2e10]:
+    - generic [ref=f2e12]:
+      - list [ref=f2e13]:
+        - listitem [ref=f2e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e16]: Batch number and purity published on every lot
+        - listitem [ref=f2e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=f2e18]:
+        - listitem [ref=f2e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f2e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=f2e21]: Batch number and purity published on every lot
+        - listitem [ref=f2e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=f2e23] [cursor=pointer]
+  - banner [ref=f2e27]:
+    - generic [ref=f2e28]:
+      - link "Lyfe Health" [ref=f2e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=f2e38]: Lyfe
+      - generic [ref=f2e41]:
+        - button "Sign in" [ref=f2e43] [cursor=pointer]
+        - button "Open cart, 1 item" [ref=f2e47] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f2e52]: "1"
+        - button "Open menu" [ref=f2e53] [cursor=pointer]
+  - main [ref=f2e225]:
+    - generic [ref=f2e227]:
+      - navigation "Breadcrumb" [ref=f2e228]:
+        - button "Back to catalogue" [ref=f2e229] [cursor=pointer]
+        - generic [ref=f2e231]: Catalogue · Metabolic
+      - generic [ref=f2e232]:
+        - generic [ref=f2e233]:
+          - figure [ref=f2e234]:
+            - img "Retatrutide 20mg" [ref=f2e236]
+            - generic [ref=f2e237]: Verified supply
+            - generic [ref=f2e238]: Sealed & tested
+          - tablist "Product images" [ref=f2e239]:
+            - tab [selected] [ref=f2e240] [cursor=pointer]:
+              - img "Retatrutide 20mg view 1" [ref=f2e241]
+            - tab [ref=f2e242] [cursor=pointer]:
+              - img "Retatrutide 20mg view 2" [ref=f2e243]
+            - tab [ref=f2e244] [cursor=pointer]:
+              - img "Retatrutide 20mg view 3" [ref=f2e245]
+        - generic [ref=f2e246]:
+          - generic [ref=f2e247]:
+            - generic [ref=f2e248]: Metabolic
+            - heading "Retatrutide 20mg (R&D Only)" [level=1] [ref=f2e249]
+            - paragraph [ref=f2e250]: $350
+          - paragraph [ref=f2e251]: A 20mg Retatrutide formulation supplied in a pre-filled research device, provided exclusively for controlled laboratory R&D applications. Delivered in sealed format to support compound stability analysis, formulation studies, and delivery mechanism evaluation.
+          - paragraph [ref=f2e252]:
+            - strong [ref=f2e253]: "Safety Protocol:"
+            - text: Produced for laboratory research only. Not for human or veterinary consumption.
+          - note [ref=f2e254]: FOR RESEARCH PURPOSES ONLY. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals.
+          - generic [ref=f2e255]:
+            - button "View Janoshik Analytical Report" [ref=f2e256] [cursor=pointer]
+            - button "Read the batch certificate" [ref=f2e258] [cursor=pointer]
+          - region "Lab analysis" [ref=f2e259]:
+            - generic [ref=f2e260]:
+              - heading "Janoshik Third-Party Lab Analysis" [level=3] [ref=f2e261]
+              - paragraph [ref=f2e262]: Independently tested and verified by Janoshik Analytical.
+            - generic [ref=f2e263]:
+              - generic [ref=f2e264]:
+                - term [ref=f2e265]: Batch Number
+                - definition [ref=f2e266]: AR1721TRT
+              - generic [ref=f2e267]:
+                - term [ref=f2e268]: Fill Volume
+                - definition [ref=f2e269]: 2.4 mL
+              - generic [ref=f2e270]:
+                - term [ref=f2e271]: Purity
+                - definition [ref=f2e272]: 99.21%
+            - table [ref=f2e274]:
+              - rowgroup [ref=f2e275]:
+                - row [ref=f2e276]:
+                  - columnheader "Compound" [ref=f2e277]
+                  - columnheader "Concentration" [ref=f2e278]
+                  - columnheader "Verified Content" [ref=f2e279]
+              - rowgroup [ref=f2e280]:
+                - row [ref=f2e281]:
+                  - cell "Retatrutide" [ref=f2e282]
+                  - cell "9.57 mg/mL" [ref=f2e283]
+                  - cell "22.96 mg" [ref=f2e284]
+            - paragraph [ref=f2e285]: Concentration is measured per ml; verified content reflects the total assayed mass across the stated fill volume.
+          - generic [ref=f2e286]:
+            - tablist "Product details" [ref=f2e287]:
+              - tab "Package Contents" [selected] [ref=f2e288] [cursor=pointer]
+              - tab "Storage Logic" [ref=f2e289] [cursor=pointer]
+            - tabpanel [ref=f2e290]:
+              - listitem [ref=f2e291]: Pre-filled Research pen (20mg Retatrutide)
+              - listitem [ref=f2e292]: Research information sheet
+          - generic [ref=f2e293]:
+            - generic [ref=f2e294]:
+              - term [ref=f2e295]: Purity
+              - definition [ref=f2e296]: ≥99% HPLC
+            - generic [ref=f2e297]:
+              - term [ref=f2e298]: Form
+              - definition [ref=f2e299]: Pre-filled pen
+            - generic [ref=f2e300]:
+              - term [ref=f2e301]: Total content
+              - definition [ref=f2e302]: 20 mg total
+            - generic [ref=f2e303]:
+              - term [ref=f2e304]: Storage
+              - definition [ref=f2e305]: 2–8°C, do not freeze
+          - generic [ref=f2e306]:
+            - group "Quantity" [ref=f2e307]:
+              - button "Decrease quantity" [ref=f2e308] [cursor=pointer]: −
+              - generic [ref=f2e309]: "1"
+              - button "Increase quantity" [ref=f2e310] [cursor=pointer]: +
+            - button "Add to cart" [ref=f2e311] [cursor=pointer]
+          - note [ref=f2e313]: FOR RESEARCH PURPOSES ONLY. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals.
+      - generic [ref=f2e314]:
+        - generic [ref=f2e315]:
+          - generic [ref=f2e316]: Related
+          - heading "You might also need" [level=2] [ref=f2e317]
+        - generic [ref=f2e318]:
+          - link "Glow 70mg Cellular Glow 70mg $329 View" [ref=f2e319] [cursor=pointer]:
+            - /url: "#/product/p2"
+            - img "Glow 70mg" [ref=f2e321]
+            - generic [ref=f2e322]:
+              - generic [ref=f2e323]: Cellular
+              - heading "Glow 70mg" [level=3] [ref=f2e324]
+              - generic [ref=f2e325]:
+                - generic [ref=f2e326]: $329
+                - generic [ref=f2e327]: View
+          - link "Retatrutide 40mg Metabolic Retatrutide 40mg $629 View" [ref=f2e328] [cursor=pointer]:
+            - /url: "#/product/p6"
+            - img "Retatrutide 40mg" [ref=f2e330]
+            - generic [ref=f2e331]:
+              - generic [ref=f2e332]: Metabolic
+              - heading "Retatrutide 40mg" [level=3] [ref=f2e333]
+              - generic [ref=f2e334]:
+                - generic [ref=f2e335]: $629
+                - generic [ref=f2e336]: View
+          - link "Tirzepatide 40mg Metabolic Tirzepatide 40mg $399 View" [ref=f2e337] [cursor=pointer]:
+            - /url: "#/product/p4"
+            - img "Tirzepatide 40mg" [ref=f2e339]
+            - generic [ref=f2e340]:
+              - generic [ref=f2e341]: Metabolic
+              - heading "Tirzepatide 40mg" [level=3] [ref=f2e342]
+              - generic [ref=f2e343]:
+                - generic [ref=f2e344]: $399
+                - generic [ref=f2e345]: View
+      - generic [ref=f2e346]:
+        - generic [ref=f2e347]: Compliance
+        - note [ref=f2e348]: FOR RESEARCH PURPOSES ONLY. Not intended for human or veterinary use. Not intended to diagnose, treat, cure, or prevent any disease. Products are supplied strictly for laboratory and analytical research conducted by qualified professionals.
+  - contentinfo [ref=f2e148]:
+    - generic [ref=f2e149]:
+      - generic [ref=f2e150]:
+        - generic [ref=f2e151]:
+          - generic [ref=f2e152]:
+            - generic [ref=f2e153]: Lyfe
+            - generic [ref=f2e154]: Health
+          - paragraph [ref=f2e155]: Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.
+          - list [ref=f2e156]:
+            - listitem [ref=f2e157]:
+              - link "hello@lyfehealth.com" [ref=f2e158] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=f2e159]:
+              - link "WhatsApp" [ref=f2e160] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=f2e161]:
+            - heading "Stay updated" [level=4] [ref=f2e162]
+            - generic [ref=f2e163]:
+              - textbox "Email address" [ref=f2e164]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=f2e165] [cursor=pointer]
+            - paragraph [ref=f2e166]: Research updates and restock alerts. No spam.
+        - generic [ref=f2e167]:
+          - heading "Shop" [level=4] [ref=f2e168]
+          - list [ref=f2e169]:
+            - listitem [ref=f2e170]:
+              - link "Metabolic" [ref=f2e171] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=f2e172]:
+              - link "Recovery" [ref=f2e173] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=f2e174]:
+              - link "Cellular" [ref=f2e175] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=f2e176]:
+              - link "Skin & Hair" [ref=f2e177] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=f2e178]:
+              - link "All products" [ref=f2e179] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=f2e180]:
+          - heading "Laboratory" [level=4] [ref=f2e181]
+          - list [ref=f2e182]:
+            - listitem [ref=f2e183]:
+              - link "Bench Programme" [ref=f2e184] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=f2e185]:
+              - link "Our story" [ref=f2e186] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=f2e187]:
+              - link "Lab reports" [ref=f2e188] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=f2e189]:
+              - link "Contact" [ref=f2e190] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f2e191]:
+              - link "Account" [ref=f2e192] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=f2e193]:
+          - heading "Client care" [level=4] [ref=f2e194]
+          - list [ref=f2e195]:
+            - listitem [ref=f2e196]:
+              - link "Track order" [ref=f2e197] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=f2e198]:
+              - link "FAQ" [ref=f2e199] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f2e200]:
+              - link "Press Release" [ref=f2e201] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=f2e202]:
+              - link "Refund Policy" [ref=f2e203] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=f2e204]:
+              - link "Shipping Policy" [ref=f2e205] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=f2e206]:
+              - link "Privacy Policy" [ref=f2e207] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=f2e208]:
+              - link "Terms Of Service" [ref=f2e209] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=f2e210]:
+          - heading "Follow" [level=4] [ref=f2e211]
+          - list [ref=f2e212]:
+            - listitem [ref=f2e213]:
+              - link "WhatsApp" [ref=f2e214] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f2e215]:
+              - link "Instagram" [ref=f2e216] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f2e217]:
+              - link "Email" [ref=f2e218] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f2e220]:
+        - generic [ref=f2e221]: © 2026 Lyfe Health
+        - generic [ref=f2e222]: Global research supply
+      - paragraph [ref=f2e223]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=f2e224]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 1 item
+        - button: ×
+      - list:
+        - listitem:
+          - link:
+            - /url: "#/product/p3"
+          - generic:
+            - link:
+              - /url: "#/product/p3"
+              - text: BPC-157 & TB-500 40mg
+            - generic: Recovery
+            - generic:
+              - group:
+                - button: −
+                - generic: "1"
+                - button: +
+              - generic: $269
+          - button: ×
+      - contentinfo:
+        - generic:
+          - generic: Subtotal
+          - generic: $269
+        - paragraph: Taxes and any handling fees are calculated at checkout
+        - button: Proceed to checkout
+        - button: View cart

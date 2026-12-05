@@ -1,0 +1,323 @@
+- generic [ref=f7e2]:
+  - generic [ref=f7e4]:
+    - generic [ref=f7e5]: Booting interface
+    - generic [ref=f7e6]: 000 / 100
+    - generic [ref=f7e7]: 0%
+  - complementary "Announcement" [ref=f7e10]:
+    - generic [ref=f7e12]:
+      - list [ref=f7e13]:
+        - listitem [ref=f7e14]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f7e15]: Sealed and cold-packed before dispatch
+        - listitem [ref=f7e16]: Batch number and purity published on every lot
+        - listitem [ref=f7e17]: For research use only — not for human or veterinary use
+      - list [aria-hidden] [ref=f7e18]:
+        - listitem [ref=f7e19]: Third-party tested by Janoshik Analytical
+        - listitem [ref=f7e20]: Sealed and cold-packed before dispatch
+        - listitem [ref=f7e21]: Batch number and purity published on every lot
+        - listitem [ref=f7e22]: For research use only — not for human or veterinary use
+    - button "Dismiss announcement" [ref=f7e23] [cursor=pointer]
+  - banner [ref=f7e27]:
+    - generic [ref=f7e28]:
+      - link "Lyfe Health" [ref=f7e29] [cursor=pointer]:
+        - /url: "#home"
+        - generic [ref=f7e42]: Lyfe
+        - generic [ref=f7e44]: Health
+      - navigation "Primary" [ref=f7e46]:
+        - list [ref=f7e47]:
+          - listitem [ref=f7e48]:
+            - button "Shop" [ref=f7e49] [cursor=pointer]
+          - listitem [ref=f7e51]:
+            - button "Learn" [ref=f7e52] [cursor=pointer]
+          - listitem [ref=f7e54]:
+            - button "Support" [ref=f7e55] [cursor=pointer]
+      - generic:
+        - generic:
+          - generic:
+            - button "Sign in"
+          - button "Open cart, 1 item":
+            - generic [aria-hidden]: "1"
+  - main [ref=f7e57]:
+    - generic [ref=f7e58]:
+      - generic [ref=f7e62]:
+        - generic [ref=f7e63]: About
+        - heading "Know exactly what you're buying." [level=1] [ref=f7e64]
+        - paragraph [ref=f7e65]: Every lot we sell is tested by an independent lab and listed with its own report — purity, batch number and the full breakdown, on the product page before you add it to the cart. Orders ship sealed and cold-packed with the paperwork inside, and a real person answers when you ask about one.
+        - generic [ref=f7e66]:
+          - link "Shop all products" [ref=f7e67] [cursor=pointer]:
+            - /url: "#/shop"
+          - link "See a lab report" [ref=f7e68] [cursor=pointer]:
+            - /url: "#/science?s=reports"
+        - list [ref=f7e69]:
+          - listitem [ref=f7e70]: Independent lab report on every lot
+          - listitem [ref=f7e73]: Sealed and cold-packed
+          - listitem [ref=f7e76]: Tracked delivery worldwide
+      - region "What you get with every order" [ref=f7e79]:
+        - list [ref=f7e80]:
+          - listitem [ref=f7e81]:
+            - generic [ref=f7e85]:
+              - generic [ref=f7e86]: Reorder with confidence
+              - generic [ref=f7e87]: One spec, one fill volume, every time.
+          - listitem [ref=f7e88]:
+            - generic [ref=f7e92]:
+              - generic [ref=f7e93]: Check the numbers first
+              - generic [ref=f7e94]: Purity and batch on every product page.
+          - listitem [ref=f7e95]:
+            - generic [ref=f7e99]:
+              - generic [ref=f7e100]: Cold-packed and tracked
+              - generic [ref=f7e101]: Sealed, with the batch paperwork inside.
+          - listitem [ref=f7e102]:
+            - generic [ref=f7e106]:
+              - generic [ref=f7e107]: A real person answers
+              - generic [ref=f7e108]: On WhatsApp, usually the same day.
+      - generic [ref=f7e109]:
+        - generic [ref=f7e110]:
+          - generic [ref=f7e111]:
+            - term [ref=f7e112]:
+              - text: "99"
+              - generic [ref=f7e113]: "%+"
+            - definition [ref=f7e114]: Verified peptide purity
+          - generic [ref=f7e115]:
+            - term [ref=f7e116]:
+              - text: "1000"
+              - generic [ref=f7e117]: +
+            - definition [ref=f7e118]: Researchers served
+          - generic [ref=f7e119]:
+            - term [ref=f7e120]:
+              - text: "24"
+              - generic [ref=f7e121]: h
+            - definition [ref=f7e122]: WhatsApp reply
+        - list [ref=f7e123]:
+          - listitem [ref=f7e124]:
+            - generic [ref=f7e125]: Range
+            - generic [ref=f7e126]: Pre-filled peptide lots
+          - listitem [ref=f7e127]:
+            - generic [ref=f7e128]: Testing
+            - generic [ref=f7e129]: Independent, published
+          - listitem [ref=f7e130]:
+            - generic [ref=f7e131]: Support
+            - generic [ref=f7e132]: Real people on WhatsApp
+      - generic [ref=f7e134]:
+        - figure [ref=f7e135]:
+          - img "A Retatrutide 20mg carton being packed into a shipping box." [ref=f7e136]
+        - generic [ref=f7e137]:
+          - heading "A short catalogue, and a report behind every line of it." [level=2] [ref=f7e138]
+          - paragraph [ref=f7e139]: "We keep the range small on purpose: every lot is bought from a verified supplier, handled in controlled conditions, sampled, and sent to an independent lab before it goes on sale. The report comes back against that exact batch and we publish it as received — not a summary of it."
+          - paragraph [ref=f7e140]: So there is nothing on the site we cannot show you the paperwork for. If a lot has no report yet, it does not get listed.
+          - link "See how purity is verified" [ref=f7e141] [cursor=pointer]:
+            - /url: "#/science?s=purity"
+      - region "Four steps, and you can check our working at every one." [ref=f7e144]:
+        - generic [ref=f7e145]:
+          - generic [ref=f7e146]:
+            - generic [ref=f7e147]: How ordering works
+            - heading "Four steps, and you can check our working at every one." [level=2] [ref=f7e148]
+            - list [ref=f7e149]:
+              - listitem [ref=f7e150]:
+                - generic [ref=f7e151]: "01"
+                - generic [ref=f7e152]:
+                  - generic [ref=f7e153]: Browse the range
+                  - generic [ref=f7e154]: A short catalogue of pre-filled lots, each listed with its form, total content and price before you open it.
+              - listitem [ref=f7e155]:
+                - generic [ref=f7e156]: "02"
+                - generic [ref=f7e157]:
+                  - generic [ref=f7e158]: Read the report
+                  - generic [ref=f7e159]: Purity, batch number and the full compound breakdown sit on the product page. Read them before you add to cart.
+              - listitem [ref=f7e160]:
+                - generic [ref=f7e161]: "03"
+                - generic [ref=f7e162]:
+                  - generic [ref=f7e163]: Check out
+                  - generic [ref=f7e164]: Card or bank transfer, a confirmation email with your order number, and an account page you can reorder from.
+              - listitem [ref=f7e165]:
+                - generic [ref=f7e166]: "04"
+                - generic [ref=f7e167]:
+                  - generic [ref=f7e168]: Sealed, cold-packed, tracked
+                  - generic [ref=f7e169]: Your order ships in an insulated mailer with a cold pack and the batch paperwork inside, with a tracking number.
+            - list [ref=f7e170]:
+              - listitem [ref=f7e171]:
+                - link "Shipping policy" [ref=f7e172] [cursor=pointer]:
+                  - /url: "#/policies/shipping-policy"
+              - listitem [ref=f7e175]:
+                - link "Refund policy" [ref=f7e176] [cursor=pointer]:
+                  - /url: "#/policies/refund-policy"
+              - listitem [ref=f7e179]:
+                - link "Track an order" [ref=f7e180] [cursor=pointer]:
+                  - /url: "#/track"
+          - figure [ref=f7e183]:
+            - img "A Retatrutide 20mg carton on a counter beside a mailer as an order is packed." [ref=f7e184]
+      - list [ref=f7e186]:
+        - listitem [ref=f7e187]:
+          - blockquote [ref=f7e188]: “WhatsApp reply within the hour. That alone changed how we plan ordering for our team.”
+          - generic [ref=f7e190]:
+            - generic [ref=f7e191]: Rohan Natarajan
+            - generic [ref=f7e192]: Co-founder, Ember Research
+        - listitem [ref=f7e193]:
+          - blockquote [ref=f7e194]: “Support actually answered questions about handling and storage. Most suppliers send a generic FAQ link and disappear.”
+          - generic [ref=f7e196]:
+            - generic [ref=f7e197]: Marco Ruiz
+            - generic [ref=f7e198]: Procurement Lead, Vela Biotech
+      - generic [ref=f7e200]:
+        - figure [ref=f7e201]:
+          - img "A Retatrutide 20mg carton in front of sealed parcels ready for dispatch." [ref=f7e202]
+        - generic [ref=f7e203]:
+          - heading "Research use only" [level=2] [ref=f7e204]
+          - list [ref=f7e205]:
+            - listitem [ref=f7e206]: Produced for laboratory research only. Not for human or veterinary consumption.
+            - listitem [ref=f7e207]: These products are not intended to diagnose, treat, cure, or prevent any disease.
+            - listitem [ref=f7e208]: Supplied in sealed, fixed-volume formats intended for laboratory analysis.
+      - generic [ref=f7e210]:
+        - generic [ref=f7e211]:
+          - heading "Talk to us before you order" [level=2] [ref=f7e212]
+          - paragraph [ref=f7e213]: Questions about a lot, its report, or how an order ships — message us and a real person answers, usually the same day.
+        - generic [ref=f7e214]:
+          - link "hello@lyfehealth.com" [ref=f7e215] [cursor=pointer]:
+            - /url: mailto:hello@lyfehealth.com
+          - list [ref=f7e216]:
+            - listitem [ref=f7e217]:
+              - link "WhatsApp" [ref=f7e218] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f7e219]:
+              - link "Instagram" [ref=f7e220] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f7e221]:
+              - link "Email" [ref=f7e222] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f7e224]:
+        - img "A Retatrutide 20mg carton leaning against a delivered parcel on a doorstep." [ref=f7e225]
+        - generic [ref=f7e226]:
+          - heading "Ready to order?" [level=2] [ref=f7e227]
+          - paragraph [ref=f7e228]: Pick a lot, read its report, and it ships sealed and cold-packed with the paperwork inside.
+          - generic [ref=f7e229]:
+            - link "Shop all products" [ref=f7e230] [cursor=pointer]:
+              - /url: "#/shop"
+            - link "Track an order" [ref=f7e231] [cursor=pointer]:
+              - /url: "#/track"
+  - contentinfo [ref=f7e232]:
+    - generic [ref=f7e233]:
+      - generic [ref=f7e234]:
+        - generic [ref=f7e235]:
+          - generic [ref=f7e236]:
+            - generic [ref=f7e237]: Lyfe
+            - generic [ref=f7e238]: Health
+          - paragraph [ref=f7e239]: Reference-grade research peptides. Verified sourcing, third-party purity testing, and a real person on WhatsApp when you need one.
+          - list [ref=f7e240]:
+            - listitem [ref=f7e241]:
+              - link "hello@lyfehealth.com" [ref=f7e242] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+            - listitem [ref=f7e243]:
+              - link "WhatsApp" [ref=f7e244] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+          - generic [ref=f7e245]:
+            - heading "Stay updated" [level=4] [ref=f7e246]
+            - generic [ref=f7e247]:
+              - textbox "Email address" [ref=f7e248]:
+                - /placeholder: you@lab.com
+              - textbox [aria-hidden]
+              - button "Subscribe" [ref=f7e249] [cursor=pointer]
+            - paragraph [ref=f7e250]: Research updates and restock alerts. No spam.
+        - generic [ref=f7e251]:
+          - heading "Shop" [level=4] [ref=f7e252]
+          - list [ref=f7e253]:
+            - listitem [ref=f7e254]:
+              - link "Metabolic" [ref=f7e255] [cursor=pointer]:
+                - /url: "#/shop?research=metabolic"
+            - listitem [ref=f7e256]:
+              - link "Recovery" [ref=f7e257] [cursor=pointer]:
+                - /url: "#/shop?research=recovery"
+            - listitem [ref=f7e258]:
+              - link "Cellular" [ref=f7e259] [cursor=pointer]:
+                - /url: "#/shop?research=cellular"
+            - listitem [ref=f7e260]:
+              - link "Skin & Hair" [ref=f7e261] [cursor=pointer]:
+                - /url: "#/shop?research=formulation"
+            - listitem [ref=f7e262]:
+              - link "All products" [ref=f7e263] [cursor=pointer]:
+                - /url: "#/shop"
+        - generic [ref=f7e264]:
+          - heading "Laboratory" [level=4] [ref=f7e265]
+          - list [ref=f7e266]:
+            - listitem [ref=f7e267]:
+              - link "Bench Programme" [ref=f7e268] [cursor=pointer]:
+                - /url: "#bench"
+            - listitem [ref=f7e269]:
+              - link "Our story" [ref=f7e270] [cursor=pointer]:
+                - /url: "#/about"
+            - listitem [ref=f7e271]:
+              - link "Lab reports" [ref=f7e272] [cursor=pointer]:
+                - /url: "#/science?s=reports"
+            - listitem [ref=f7e273]:
+              - link "Contact" [ref=f7e274] [cursor=pointer]:
+                - /url: "#contact"
+            - listitem [ref=f7e275]:
+              - link "Account" [ref=f7e276] [cursor=pointer]:
+                - /url: "#/account"
+        - generic [ref=f7e277]:
+          - heading "Client care" [level=4] [ref=f7e278]
+          - list [ref=f7e279]:
+            - listitem [ref=f7e280]:
+              - link "Track order" [ref=f7e281] [cursor=pointer]:
+                - /url: "#/track"
+            - listitem [ref=f7e282]:
+              - link "FAQ" [ref=f7e283] [cursor=pointer]:
+                - /url: "#faq"
+            - listitem [ref=f7e284]:
+              - link "Press Release" [ref=f7e285] [cursor=pointer]:
+                - /url: "#/policies/press-release"
+            - listitem [ref=f7e286]:
+              - link "Refund Policy" [ref=f7e287] [cursor=pointer]:
+                - /url: "#/policies/refund-policy"
+            - listitem [ref=f7e288]:
+              - link "Shipping Policy" [ref=f7e289] [cursor=pointer]:
+                - /url: "#/policies/shipping-policy"
+            - listitem [ref=f7e290]:
+              - link "Privacy Policy" [ref=f7e291] [cursor=pointer]:
+                - /url: "#/policies/privacy-policy"
+            - listitem [ref=f7e292]:
+              - link "Terms Of Service" [ref=f7e293] [cursor=pointer]:
+                - /url: "#/policies/terms-of-service"
+        - generic [ref=f7e294]:
+          - heading "Follow" [level=4] [ref=f7e295]
+          - list [ref=f7e296]:
+            - listitem [ref=f7e297]:
+              - link "WhatsApp" [ref=f7e298] [cursor=pointer]:
+                - /url: https://wa.me/10000000000
+            - listitem [ref=f7e299]:
+              - link "Instagram" [ref=f7e300] [cursor=pointer]:
+                - /url: https://instagram.com/lyfehealth
+            - listitem [ref=f7e301]:
+              - link "Email" [ref=f7e302] [cursor=pointer]:
+                - /url: mailto:hello@lyfehealth.com
+      - generic [ref=f7e304]:
+        - generic [ref=f7e305]: © 2026 Lyfe Health
+        - generic [ref=f7e306]: Global research supply
+      - paragraph [ref=f7e307]: All products are supplied strictly for laboratory research and educational use. Not intended for human or veterinary consumption. Buyer is responsible for ensuring compliance with all applicable local laws and regulations.
+      - generic [aria-hidden] [ref=f7e308]: Lyfe Health
+  - generic [aria-hidden]:
+    - button
+    - dialog:
+      - banner:
+        - generic:
+          - text: Your cart
+          - heading [level=2]: 1 item
+        - button: ×
+      - list:
+        - listitem:
+          - link:
+            - /url: "#/product/p3"
+          - generic:
+            - link:
+              - /url: "#/product/p3"
+              - text: BPC-157 & TB-500 40mg
+            - generic: Recovery
+            - generic:
+              - group:
+                - button: −
+                - generic: "1"
+                - button: +
+              - generic: $269
+          - button: ×
+      - contentinfo:
+        - generic:
+          - generic: Subtotal
+          - generic: $269
+        - paragraph: Taxes and any handling fees are calculated at checkout
+        - button: Proceed to checkout
+        - button: View cart
