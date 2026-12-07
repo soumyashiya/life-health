@@ -10494,6 +10494,13 @@ textarea {
   position: relative;
   display: flex;
   align-items: flex-end;
+  /* Plain `62svh` — a `max(62svh, 42vw)` floor was added earlier on 2026-12-07
+     and **taken straight back out** when the client re-cut the banner. It was
+     propping up a 1.79:1 plate that the band cropped hard; the drop is now
+     **2.336:1**, i.e. the band's own shape, so there is barely any vertical
+     crop left to absorb and the floor only made things worse — a taller band
+     is a *narrower* ratio, which starts cropping width instead.
+     **If a future banner is squarer than ~2.1, that floor is the lever.** */
   min-height: 62svh;
   padding-top: clamp(8rem, 16vh, 12rem);
   padding-bottom: clamp(3rem, 6vh, 5rem);
@@ -10512,8 +10519,37 @@ textarea {
   object-fit: cover;
   /* Right-anchored (2026-12-01): the product group sits against the right
      edge of the plate and the spare width is plain wall on the left, so the
-     crop must come off the wall, never the cartons. */
-  object-position: 100% center;
+     crop must come off the wall, never the cartons.
+     **55%, not the 100% it was until 2026-12-07.** Right-anchoring is the
+     obvious move and it is wrong here, because under ~1400px the band is
+     NARROWER than this 2.336:1 plate and `cover` crops WIDTH — at which point
+     `100%` pulls the whole group leftward across the screen until it sits
+     under the copy. Measured at 1440 with `100%`: the packs landed at screen
+     x 674 while the lead ran to 749, i.e. 75px of type on printed artwork.
+     55% is bounded on both sides, which is why it is not simply "less":
+     window = `55% – 45%×(1−shown)`, so at 1440 (82.9% of the width shown) it
+     runs **9.4–92.5%** — far enough right that the packs start at x 806 and
+     the lead clears by 57px, and far enough left that the group's right edge
+     at 91.1% still fits. Above ~1400 the band is wider than the plate, cover
+     binds on HEIGHT, and this value stops mattering at all.
+     **Re-measure the pack span before changing it** — it is 56.3–91.1% on
+     this plate and was 44.3–93.5% on the one before. */
+  object-position: 55% center;
+}
+
+/* Below ~1200 the band is narrower still (62.8% of the width shown at 991),
+   and at that point the copy and the full pack group genuinely do not both
+   fit: the lead needs ~26% of the image width and the group is 34.8%, which
+   is 60.8% of the 62.8% available — so 55% left the lead 38px over the first
+   carton. 42% buys the clearance back by letting the group's right end run
+   past the frame. **That is the deliberate trade at this range**: a carton
+   cut by the viewport edge reads as the banner continuing, where type across
+   printed artwork does not. Above 1200 nothing is given up, which is why
+   this is scoped rather than applied to the base rule. */
+@media (max-width: 1199px) {
+  .science__hero-media img {
+    object-position: 42% center;
+  }
 }
 
 /* Scrim only where type sits — the banner itself stays legible rather than
@@ -10557,7 +10593,14 @@ textarea {
   margin: 1.1rem 0 1.25rem;
   /* Type scale matched to the About page (2026-12-04, requested): hero on
      the `.h3` helper, section titles on `.h4`, section leads and card copy
-     at the About page body size. 20ch is the About hero measure. */
+     at the About page body size. 20ch is the About hero measure.
+     A `min(20ch, 34vw)` cap was added and **reverted** on 2026-12-07: the
+     first `science-banner` drop was a 1.79:1 plate whose packs started at
+     44.3% of the width, so the headline ran onto printed artwork and the
+     measure had to track the VIEWPORT rather than the font. The re-cut drop
+     is 2.336:1 with the packs at 56.3%, which `20ch` clears on its own.
+     **Worth remembering if a banner ever puts its subject left of ~50%** —
+     a `ch` measure cannot see where the product is. */
   max-width: 20ch;
   color: #ffffff;
 }
@@ -10579,6 +10622,9 @@ textarea {
    the page-banner rule rules out dimming the photograph. Re-check this if the
    banner image changes. */
 .science__hero-lead {
+  /* Carried the same reverted `vw` cap as the title above — see that note.
+     This block overran the 1.79:1 plate's packs by 118px against the
+     headline's 82px, because it is the longer one. */
   max-width: 46ch;
   color: rgba(255, 255, 255, 0.88);
 }
@@ -11408,7 +11454,12 @@ textarea {
    reads before the copy; `order` puts it right on screen. */
 .science__closing {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  /* Both closing cards (About + Science), 2026-12-07: copy 58% / photo 42%,
+     height set by the copy column's floor. A photo column sized by its own
+     ratio left ~1100px of empty burgundy at 1920; a fixed share keeps the
+     photo large at every width, and 58/42 at this height crops the kit only
+     at the very edges. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 0;
   align-items: stretch;
   /* Full width on the report rows' edges (2026-12-05, requested). It was
@@ -11431,6 +11482,8 @@ textarea {
    column keeps a floor so the photo never collapses to a strip. */
 .science__closing img {
   order: 1;
+  /* Fills whatever height the copy column sets; height 0 keeps the photo's
+     own 1044px out of the row's sizing. */
   width: 100%;
   height: 0;
   min-height: 100%;
@@ -11441,24 +11494,30 @@ textarea {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: clamp(20rem, 30vw, 26rem);
-  padding: clamp(1.75rem, 3.5vw, 3rem);
+  /* Shared with `.about-page__closing-body` — keep the two in step. */
+  min-height: clamp(17rem, 24vw, 28rem);
+  padding: clamp(2rem, 4vw, 3.25rem);
 }
 
 /* On the `.h4` helper now, like `.about-page__closing-title` (2026-12-04,
    requested: Science sized like About). It was body-face sentence case at
    ~24px, so the two pages closed on different-looking bands. */
 .science__closing-title {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.1rem;
   color: var(--color-on-accent);
+  /* Scales with the card (2026-12-07, requested: the copy column read as
+     empty at wide widths). The `.h4` helper tops out at ~53px, which left the
+     heading a small block in a ~1000px field. */
+  font-size: clamp(2rem, 3.6vw, 4.5rem);
+  text-wrap: balance;
 }
 
 .science__closing-text {
-  font-size: 0.9375rem;
+  font-size: clamp(0.9375rem, 1.05vw, 1.1875rem);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.82);
   margin-bottom: 1.5rem;
-  max-width: 44ch;
+  max-width: 42ch;
 }
 
 .science__closing-actions {
@@ -11473,7 +11532,18 @@ textarea {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .science__purity,
+  .science__purity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .science__rail {
+    top: 56px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Stacks at 767, not 991, so it changes shape at the same width as the
+     About closing card (2026-12-07, requested: same height on both pages). */
   .science__closing {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -11482,6 +11552,7 @@ textarea {
      makes, and `order` has to be unset or it would sit below the copy. */
   .science__closing img {
     order: -1;
+    width: 100%;
     height: auto;
     min-height: 0;
     max-height: none;
@@ -11493,12 +11564,6 @@ textarea {
     padding: clamp(1.5rem, 4vw, 2rem);
   }
 
-  .science__rail {
-    top: 56px;
-  }
-}
-
-@media (max-width: 767px) {
   .science__report {
     grid-template-columns: auto minmax(0, 1fr);
     row-gap: 1rem;
@@ -11525,6 +11590,7 @@ textarea {
   .science__hero-media img {
     object-position: 12% center;
   }
+
 
   /* Deeper than it was (2026-10-21): stacked, the type runs the full column,
      so the directional ramp no longer covers it. The ramp is the fix, not
@@ -11576,7 +11642,26 @@ textarea {
   position: relative;
   display: flex;
   align-items: flex-end;
-  min-height: 58svh;
+  /* **The `45vw` floor is what keeps the pack in frame — added 2026-12-07.**
+     This band's height is set by its content, so it does not grow with the
+     viewport while its width does: measured, it was 1425x675 (2.11:1) at 1440
+     but 1905x729 (**2.61:1**) at 1920, against a 1.79:1 banner. `cover` then
+     showed only 68.5% of the image height there, and the subject needs 73.2%
+     (hair at 3.8% down to her hands at ~77%) — so her hands were cut and the
+     carton's bottom edge sat 2.9% off the frame, which reads as the product
+     being cropped. **No `object-position` can fix that**; there was less
+     image on screen than subject, so the only lever is the band's own shape.
+     **40vw is deliberately the smallest floor that works, not the best one**
+     (requested: the band should not get much taller). At 1920 it adds only
+     33px — 729 → 762 — which takes the pack's clearance below the frame from
+     2.9% to 5.1%, about 54px on screen, so it reads as standing in the frame
+     rather than sitting on its edge. Her fingers below the carton are still
+     cut; clearing those as well needs ~41vw, and 45vw (864px) frames the
+     whole subject but was too tall. **That is the dial if this is revisited.**
+     It is a `max()` floor, not a new height — below ~1900px the content is
+     already taller than 40vw, so **every width up to and including 1440 is
+     untouched** (675 at 1440, 647 at 1366, 777 at 375, all unchanged). */
+  min-height: max(58svh, 40vw);
   padding-top: clamp(8rem, 16vh, 12rem);
   padding-bottom: clamp(3rem, 6vh, 4.5rem);
   overflow: hidden;
@@ -11589,10 +11674,29 @@ textarea {
   z-index: 0;
 }
 
+/* **Y is 10%, not centre — fixed 2026-12-07 with the `about-banner` drop.**
+   A desktop band is WIDER than this 1.79 banner, so cover crops it
+   VERTICALLY here (the opposite of the ≤767 rule below, where the band is
+   phone-shaped and only x does anything). Centred, the crop takes ~7.6% off
+   the top at 1440 and **clipped the top of her hair**, which is the one thing
+   this frame cannot afford — she is the subject and the ceiling above her is
+   the only headroom in the shot.
+   8% is the value that survives the whole desktop range, and it is bounded
+   at both ends: measured on the source, her hair starts at **3.8%** and the
+   carton ends at **68.7%**, so the visible window has to hold a 64.9% span.
+   At 1440 it shows 84.8% of the height (window 1.2–86.0%, comfortable); at
+   1920 the band crops hardest and shows ~71.5% (window 2.3–73.8%), where the
+   hair clears by 1.5% and the pack's bottom edge by 5.1%. Hence not `top`,
+   which looks better at 1440 but puts the pack on the frame edge at 1920 —
+   the two constraints bracket this value from both directions.
+   It is paired with the `40vw` floor on `.about-page__hero` above: that sets
+   how much height there is to divide, this decides where it goes.
+   **Re-measure both spans before changing either.** */
 .about-page__hero-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 8%;
 }
 
 /* Scrim only where type sits — the banner itself stays legible rather than
@@ -12324,7 +12428,8 @@ textarea {
   padding-top: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* **Narrower than the rest of the page, and centred** (2026-12-01, requested).
+/* HISTORY — superseded 2026-12-07, the card is full width on the line again.
+   **Narrower than the rest of the page, and centred** (2026-12-01, requested).
    It is a closing card, not a band: its copy is a heading, two lines and two
    pills, so on the full page line it ran 1225px at 1440 and 1648px at 1920 and
    most of that was empty burgundy. `--about-closing-max` caps it and
@@ -12338,9 +12443,15 @@ textarea {
 .about-page__closing {
   --about-closing-max: 68rem;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  max-width: var(--about-closing-max);
-  margin-inline: auto;
+  /* Both closing cards (About + Science), 2026-12-07: copy 58% / photo 42%,
+     height set by the copy column's floor. A photo column sized by its own
+     ratio left ~1100px of empty burgundy at 1920; a fixed share keeps the
+     photo large at every width, and 58/42 at this height crops the kit only
+     at the very edges. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  /* Back on the page line, full width (2026-12-07, requested — the same move
+     the Science closing card made). The cap and the centring are gone; the
+     photo keeps its own 1400x930 ratio, so the whole kit stays in frame. */
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--brand-primary);
@@ -12352,24 +12463,39 @@ textarea {
      screen reader; on screen it belongs on the right. */
   order: 1;
   width: 100%;
-  height: 100%;
-  min-height: 16rem;
+  height: 0;
+  min-height: 100%;
   object-fit: cover;
+  /* The kit's lid runs to ~4% from the top; biasing up keeps it in frame
+     when the wide card crops top and bottom. */
+  object-position: center 40%;
 }
 
 .about-page__closing-body {
+  /* Centred on the photo's height: at full width the card is set by the
+     photo (~386px at 1440), which left the copy top-heavy over empty field. */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Sets the card's height — shared with `.science__closing-body`. */
+  min-height: clamp(17rem, 24vw, 28rem);
   padding: clamp(2rem, 4vw, 3.25rem);
 }
 
 .about-page__closing-title {
-  margin: 0 0 0.9rem;
+  margin: 0 0 1.1rem;
   color: var(--color-on-accent);
+  /* Scales with the card (2026-12-07, requested: the copy column read as
+     empty at wide widths). The `.h4` helper tops out at ~53px, which left the
+     heading a small block in a ~1000px field. */
+  font-size: clamp(2rem, 3.6vw, 4.5rem);
+  text-wrap: balance;
 }
 
 .about-page__closing-text {
   margin: 0;
-  max-width: 38ch;
-  font-size: 0.9375rem;
+  max-width: 42ch;
+  font-size: clamp(0.9375rem, 1.05vw, 1.1875rem);
   line-height: 1.65;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -12438,14 +12564,23 @@ textarea {
      the type. The new plate is composed the other way round — measured on the
      source, the pack sits at **55–86%** and the left half is clear wall — so
      72% dragged the crop straight onto the artwork again.
-     The pack cannot be rescued here whichever way this goes: at 375 the band
-     shows only ~29% of the banner's width and the pack spans 31%, so it does
-     not fit at any offset. 30% frames the clear burgundy wall and the edge of
-     her shoulder, which is what the vertical scrim below is built for, and
-     leaves the pack to the four images further down the page — all of which
-     carry it unobstructed. **Re-measure the pack's span before changing this.** */
+     **30% → 48% on 2026-12-07, with the `about-banner` client drop.** Measured
+     on that source the carton sits at **64.8–81.3%** (16.5% wide), further
+     right and smaller than the plate before it. At 375 the band shows 25.9% of
+     the banner's width, so the window runs **35.0–62.0%** — it stops 2.8%
+     short of the carton and frames the room, the lamp and the edge of her
+     shoulder instead of the flat wall 30% was landing on.
+     **Do not chase the pack with this value.** It now technically fits the
+     375 window (p 75–87% centres it) and that was tried: the last two lines of
+     the lead land straight on the printed artwork, which is the failure this
+     whole note exists about. The pack belongs to the four images further down
+     the page, all of which carry it unobstructed.
+     One value cannot be ideal across this range — the visible fraction swings
+     25.9% at 375 to 71.9% at 767, where the carton is in frame at *any*
+     offset. Checked at 320 / 375 / 430 / 767: type clear of the artwork and
+     legible at all four. **Re-measure the pack's span before changing this.** */
   .about-page__hero-media img {
-    object-position: 30% center;
+    object-position: 48% center;
   }
 
   .about-page__stats {
@@ -12462,6 +12597,8 @@ textarea {
 
   .about-page__closing-photo {
     order: -1;
+    width: 100%;
+    height: auto;
     min-height: 0;
     aspect-ratio: 16 / 9;
   }
@@ -17479,16 +17616,22 @@ textarea {
   clip-path: inset(0% 0% 0% 0%);
 }
 
-/* The near-square tile keeps ~76% of the 5:4 drop's width, and the bias is to
-   the RIGHT (2026-10-27, with the new client photograph): the pen runs from
-   the middle of that frame to 97% of it, so a centred crop clipped its cap at
-   the tile edge. 75% seats the whole device and still holds her face whole.
-   **Re-measure if the photograph changes.** */
+/* **35%, not the 75% it was until 2026-12-07 — the pen changed sides.** The
+   1/1.05 tile is portrait and the drop is 1.339:1 landscape, so cover crops
+   WIDTH and keeps 71.1% of it; y is inert here, hence `center` rather than
+   the old `30%`, which never did anything once the drop's ratio changed.
+   Measured on `003.jpg`: the pen runs **x 16.1–44.1%** and her head
+   **~36–70%**, where the 10-27 photograph had the pen out at 97%. At the old
+   75% the window was 21.7–92.8% and the pen's barrel was cut off at the tile
+   edge; 35% puts it at 10.1–81.2%, which clears the pen's left end by 6% and
+   still holds her face whole.
+   **Re-measure if the photograph changes** — this value has now been wrong
+   twice for exactly this reason. */
 .whychoose__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 75% 30%;
+  object-position: 35% center;
   display: block;
 }
 

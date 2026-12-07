@@ -80,7 +80,50 @@ import { projects, whyUs } from "./site";
      report. Nothing in the copy claims otherwise — the 2026-12-04 pass already
      cut this page back to "each tested lot" — but a lot that carries a report
      (`p1`, `p2`, `p3`, `p4`, `p6`) would say it better. */
-import heroPack from "../assets/science/hero-range.webp";
+/* ⚠ HERO REPLACED BY A CLIENT DROP, 2026-12-07 (requested) — `science-banner.png`
+   saved into `assets/science/`, converted at native size / q88 to
+   `science-banner.webp` (**1600x685**, so the hero `<img>`'s intrinsic size
+   is 1600x685 in `SciencePage.tsx`). The png stays beside it untouched.
+   `hero-range.webp` stays on disk, unused.
+
+   **The client re-cut this drop the same day and the second cut is what is
+   live.** The first was 5504x3072 (**1.79:1**) and cost a round of framing
+   work that has all been reverted — a `42vw` min-height floor, the hero
+   parallax cut 12 → 6, a `30% center` rule for ≤1399, and `vw` caps on the
+   title and lead. The re-cut is **2.336:1, the band's own shape**, with the
+   packs at **x 56.3–91.1%, y 24.8–90.1%**, so the original CSS fits it and
+   every one of those changes is out. Each still carries a note at its own
+   site explaining what it was for — they are the levers if a future banner
+   is squarer or puts its subject further left.
+
+   **⚠ RESOLUTION: this drop is only 1600px wide**, where the band measures
+   ~1905 CSS px at a 1920 viewport, so it upscales ~19% there. That is the
+   exact softness the About banner was re-encoded at 2400w to fix the same
+   day. Nothing can be done from this side — **ask the client for a 2400w
+   export** and re-run the conversion if the banner looks soft on a large
+   display.
+
+   **⚠⚠ COMPLIANCE — THIS REOPENS AN ITEM THE 12-01 PLATE HAD CLOSED, and it
+   is the sharpest version of it on the site. Client-directed.**
+   The three cartons are **MOTS-C, TESAMORELIN and CJC-1295 — none of which
+   this catalogue stocks** (not in `projects`, no price, no Janoshik report).
+   The plate it replaces pictured Retatrutide 20mg, Tirzepatide 40mg and Glow
+   70mg, all stocked, which is why its alt was allowed to name them.
+   Worse than the usual case for two reasons:
+   - **Every one of the three prints a consumer benefit claim, and at 2400w
+     they are legible**: "BOOST ENERGY, IMPROVE METABOLIC, INCREASE ENDURANCE"
+     (MOTS-C), "TARGETED BODY FAT · IMPROVE DEFINITION · PRESERVE LEAN MASS"
+     (TESAMORELIN), "GH RELEASE · LEAN MASS · METABOLIC SUPPORT" (CJC-1295).
+     That is the exact register every product page disclaims.
+   - It is the banner of the **Science page**, whose subject is what gets
+     tested and published — so three unstocked, unreported packs sit directly
+     above copy about certificates and batch numbers.
+   Mitigations applied, and they are not optional while this plate is live:
+   **no word in `scienceHero` may describe the packs**, `imageAlt` names no
+   compound, and the `<img>` is `alt=""` inside an `aria-hidden` wrapper.
+   **To close it:** point this import back at `hero-range.webp`, which is one
+   line and still on disk. */
+import heroPack from "../assets/science/science-banner.webp";
 import verifiedImg from "../assets/science/verified-latest.webp";
 import paperworkImg from "../assets/science/paperwork-latest.webp";
 
@@ -114,12 +157,13 @@ export const scienceHero = {
   title: "Read the report before you buy.",
   lead: "Each tested lot is listed with its own certificate from an independent lab: purity, batch number and the full compound breakdown, published exactly as it came back.",
   image: heroPack,
-  /* The alt NAMES the lot, which is only allowed because the pack in frame is
-     a stocked one and its artwork is the real catalogue render — see the
-     import block. On the bands picturing a carton the shop does not stock, the
-     alt must name no compound. */
-  imageAlt:
-    "Retatrutide 20mg, Tirzepatide 40mg and Glow 70mg cartons on travertine blocks, with a Glow pen in front.",
+  /* ⚠ THE ALT NAMES NO COMPOUND, and with the 12-07 drop that is mandatory,
+     not stylistic: the three cartons in frame are lots this catalogue does
+     not stock, and naming one would read as an offer. It named the three
+     stocked lots until 12-07, which was allowed because they *were* stocked —
+     see the import block. Restore the named version only if this points back
+     at `hero-range.webp`. */
+  imageAlt: "Research cartons standing on a dark burgundy studio ground.",
   /* Added 2026-10-21 with the storefront pass. Both resolve: the reports
      section is on this page, `#/shop` is the collection page. The page is the
      evidence layer, so the primary action is to READ a report — the shop link

@@ -535,6 +535,13 @@ own `overflow: auto` wrapper. **The PDP then read oversized at 1920** (gallery ~
 every route, so it was the last piece of chrome still on a centred 88rem container. See the
 Contact entry for the rest of that pass.
 
+**⚠ Superseded 2026-12-07 (requested):** both closing cards — `.about-page__closing` and
+`.science__closing` — are now **full width on the line**, cap and centring removed, and
+**built identically**: columns `1.2fr / 1fr` (copy 55%, photo 45%), title `clamp(2rem, 3.6vw, 4.5rem)` + text up to 19px so the copy fills its side, height set by the
+copy column's `min-height: clamp(17rem, 24vw, 28rem)` (346px at 1440, 448 at 1920), photo
+`height: 0; min-height: 100%; cover`. Both stack at ≤767. **Keep the two in step.** A
+photo column sized by its own ratio was tried and left ~1100px of empty burgundy at 1920.
+The note below is history.
 **One band is deliberately capped against it:** `.about-page__closing` ("Ready to order?")
 takes `--about-closing-max: 68rem` and `margin-inline: auto` (2026-12-01, requested). Its copy
 is a heading, two lines and two pills, so on the full line it ran 1225px at 1440 and 1648px at

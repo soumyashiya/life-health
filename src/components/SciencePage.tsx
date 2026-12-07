@@ -163,6 +163,16 @@ export function SciencePage({ section }: Props) {
       );
 
       /* The banner drifts slower than the page scrolling over it. */
+      /* **Back to 12 (2026-12-07, second `science-banner` drop).** It was cut
+         to 6 earlier the same day because the first drop was a 1.79:1 plate
+         whose cartons filled 18.3–83.5% of the height — at 12 the scrub slid
+         the image up 8.9% of its own height and sliced the bases off all
+         three packs *as you scrolled*, which no static screenshot shows. The
+         re-cut drop is 2.336:1 with the packs at 24.8–90.1%, so the slack is
+         back and so is the original value.
+         **The lesson, not the number:** this scrub's safe amount depends on
+         how much vertical slack the plate has. Check it by scrolling, not by
+         looking at the hero at rest. */
       gsap.to(".science__hero-media img", {
         yPercent: 12,
         ease: "none",
@@ -255,8 +265,8 @@ export function SciencePage({ section }: Props) {
             alt=""
             loading="eager"
             decoding="async"
-            width={2400}
-            height={1028}
+            width={1600}
+            height={685}
           />
           <span className="science__hero-scrim" />
         </div>

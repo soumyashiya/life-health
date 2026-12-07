@@ -137,7 +137,46 @@ import { aboutCopy, projects, site, testimonials, whyUs } from "./site";
      unnamed UV drops instead.
    - Minor, in the drop: the needle caps read *ALUVI* / *ALITYI*. Illegible at
      render size and not worth a pass on its own. */
-import heroImg from "../assets/about/holding-box-burgundy.webp";
+
+/* ⚠ THE HERO IS A CLIENT DROP AS OF 2026-12-07 (requested) — `about-banner.jpg`
+   saved into `assets/about/`, converted to `about-banner.webp`. The jpeg stays
+   beside it untouched, the usual convention. This is the drop the 12-04 note
+   above says never arrived. `holding-box-burgundy.webp` is **not orphaned** by
+   it — `data/navigation.ts` still reads it as the About dropdown's thumbnail,
+   so don't delete it.
+
+   It is **composed for this slot**: a burgundy room with the figure standing
+   right and the whole left half clear wall and furniture, which is exactly what
+   the directional scrim is built for. Measured on the source, the carton sits
+   at **64.8%–81.3%** of the frame (16.5% wide) — further right and smaller than
+   the plate it replaces, whose pack ran 55–86%. **Re-measure that span before
+   touching `object-position` at ≤767px.**
+
+   **No open compliance item.** The pack is **Retatrutide 40mg (`p6`), stocked**,
+   and its printed copy is faithful at 1:1 against
+   `products/retatrutide-40mg-beige.webp` — headline, the GLP-1/GIP/glucagon
+   strapline, the ALLUVI HEALTHCARE lockup, the GMP seal (**genuine on this
+   pack**, unlike the BPC/TB carton the Science page flags), 40mg, "4 doses of
+   10 mg" and all three storage lines match. She holds the carton at chest
+   height with her face clear of it — the line this band has held since
+   2026-10-15 — and nothing reads as treatment. The hero `<img>` is `alt=""`
+   inside an `aria-hidden` wrapper, so no alt names anything either way.
+
+   **⚠ RE-ENCODED AT 2400w ON THE SAME DAY (requested: better quality), so the
+   hero `<img>`'s intrinsic size is `2400x1340` in `AboutPage.tsx`** — it was
+   1600x894 and before that 1600x900; a stale pair here reserves the wrong box.
+   The first pass followed this file's usual 1600w / q82 recipe, which is sized
+   for the *section* images further down the page. This one is **full-bleed**
+   and measures 1905 CSS px at a 1920 viewport, so 1600 was being upscaled and
+   the pack's printed copy rendered as mush. At 2400 / q85
+   (`-compression_level 6 -preset photo`, lanczos) it is legible again —
+   strapline, pen label, seal and storage lines all readable at 1:1. 52 → 111
+   KB, which is worth it on the one `loading="eager"` image on the route.
+   q88 was indistinguishable from q85 at +24 KB, and 2800w only marginally
+   sharper at +35 KB; 2400 matches the Science hero's precedent. **Any future
+   full-bleed banner should start at 2400, not at the 1400–1600 the section
+   images use.** */
+import heroImg from "../assets/about/about-banner.webp";
 import operationsImg from "../assets/about/short-catalogue.webp";
 import complianceImg from "../assets/about/research.webp";
 import counterImg from "../assets/about/how-ordering.webp";

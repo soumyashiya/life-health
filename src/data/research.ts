@@ -78,16 +78,57 @@ import formulationImg from "../assets/research/formulation.webp";
    - cellular — NAD+ 1,000mg (stocked)
    - formulation (Skin & Hair) — Glow GHK-Cu (stocked, `p2`)
    - recovery — **CJC-1295, which this catalogue does NOT stock.** Open,
-     client-directed: nothing in the tile may name or describe that pack, and
-     the tile keeps `alt=""`. Swap it for a stocked recovery lot (BPC-157 &
-     TB-500, `p3`) to close it.
+     client-directed — **closed by the 12-07 drop below.**
    The earlier compliance notes on the injury and face-centred frames are
    closed with this drop: these are posed studio portraits with the product
    held, no injury gesture and no treatment setting. */
-import metabolicShop from "../assets/shop-categories/metabolic-2.webp";
-import cellularShop from "../assets/shop-categories/nad-cellular-2.webp";
-import recoveryShop from "../assets/shop-categories/recovery-2.webp";
-import formulationShop from "../assets/shop-categories/skin-hair-2.webp";
+
+/* ⚠ ALL FOUR REPLACED AGAIN FROM A CLIENT DROP, 2026-12-07 (requested) — saved
+   into `assets/shop-categories/new-shop/` with generic Higgsfield filenames
+   (`hf_<date>_<time>_<uuid>.png`, 4800x3584 each), so **the mapping came from
+   the pack in each frame, not from the filename**:
+   | drop (time) | pack | tile |
+   |---|---|---|
+   | 094732 | Glow GHK-Cu 10/10/50mg (`p2`) | `skin-hair-3.webp` |
+   | 102154 | NAD+ 1,000mg (`p5`) | `nad-cellular-3.webp` |
+   | 102751 | Retatrutide 40mg + Tirzepatide 40mg + Retatrutide 20mg (`p6`/`p4`/`p1`) | `metabolic-3.webp` |
+   | 104045 | BPC-157 & TB-500 40mg (`p3`) | `recovery-3.webp` |
+
+   **⚠ THIS CLOSES THE TILE SET'S LAST OPEN COMPLIANCE ITEM.** Every pack in
+   frame is now a **stocked** lot — recovery was CJC-1295, which the catalogue
+   does not carry, and is now BPC-157 & TB-500, exactly the swap the 11-30 note
+   asked for. Every printed strength was checked against the catalogue: 40/40/20
+   mg, 1,000 mg, 40 mg and the 10/10/50 mg blend all match. The new recovery
+   frame also has **no injury gesture** — the man rests his head on his hand
+   beside the pack, where the 10-26 frame had him gripping his knee.
+
+   **⚠ THE CROPS ARE 7:6, NOT SQUARE, AND THAT IS NOT A STYLE CHOICE.** The
+   `*-2.webp` siblings are 1000² and rely on `.cats__media`'s 7/6 tile cropping
+   ~14% off their height. These sources are 4800x3584 (1.339:1) and a centred
+   square crop would have **cut three of the four**: measured, the cartons sit
+   at x 33.3–92.1% (cellular), 9.8–72.8% (metabolic) and y 67–99% (recovery),
+   all outside the 12.7–87.3% / 7–93% a square + tile crop leaves. Cutting each
+   to the tile's own 7:6 (4182x3584 → 1050x900) at a **per-image x offset**
+   measured off its cartons — 309 / 618 / 0 / 309 px — means `cover` crops
+   nothing at render and every pack and figure is whole. **Re-measure per image
+   if these are replaced**; a single shared offset does not work.
+
+   **⚠ COMPLIANCE, minor and open: the GLOW and NAD+ cartons are re-renders
+   with garbled small print.** Checked at 1:1 — GLOW reads "CELLULAR REPAIP"
+   and a mangled blend line, and **NAD+'s storage line renders as "25°C to
+   10°C"**, which is not a real spec (the same class of error as the Campaign
+   band's 2°C→8°C corruption, which this file says never to ship unchecked).
+   **Why it is minor here and not there:** the tile renders ~293x251 at 1440,
+   so each carton is ~70px wide and the storage block is ~2px tall — far below
+   legibility, where the Campaign band showed its pack nearly full width. The
+   copy a viewer *can* read — compound name, ALLUVI HEALTHCARE, the strength
+   badge — is correct on all four. Tiles take `alt=""` either way. **Do not
+   reuse these four frames anywhere the pack renders large** (a banner, a PDP
+   gallery) without re-rendering or compositing the real artwork on. */
+import metabolicShop from "../assets/shop-categories/metabolic-3.webp";
+import cellularShop from "../assets/shop-categories/nad-cellular-3.webp";
+import recoveryShop from "../assets/shop-categories/recovery-3.webp";
+import formulationShop from "../assets/shop-categories/skin-hair-3.webp";
 
 /**
  * ⚠ `"peptide"` was removed from this union on 2026-10-26 (requested: remove

@@ -7,7 +7,7 @@ import { whyChooseCopy, whyUs } from "../data/site";
    It replaced `categories/cellular.webp`, a lifestyle still that band never
    owned: that file is shared with the contact band's photo circles, so this
    band got its own asset rather than overwriting it. */
-import photo from "../assets/whychoose/photo.webp";
+import photo from "../assets/whychoose/photo-2.webp";
 import packA from "../assets/products/retatrutide-20mg.webp";
 import packB from "../assets/products/glow-70mg.webp";
 import packC from "../assets/products/tirzepatide-40mg.webp";
@@ -148,7 +148,7 @@ export function WhyChoose() {
               src={photo}
               alt={whyChooseCopy.photoAlt}
               width={1400}
-              height={1120}
+              height={1046}
               loading="lazy"
               decoding="async"
             />

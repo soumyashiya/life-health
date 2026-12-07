@@ -96,7 +96,9 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
       <div className="container">
         <header className="shop-page__hero">
           <span className="eyebrow">{area ? "Category" : "Shop"}</span>
-          <h1 className="h2 shop-page__title">
+          {/* `.h3`, matching the About page's hero title — the two page heads
+              read as one set rather than the shop shouting a step louder. */}
+          <h1 className="h3 shop-page__title">
             {area ? `${area.name}.` : "Shop all products."}
           </h1>
           <p className="lead">

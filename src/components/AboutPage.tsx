@@ -95,8 +95,8 @@ export function AboutPage() {
             alt=""
             loading="eager"
             decoding="async"
-            width={1600}
-            height={900}
+            width={2400}
+            height={1340}
           />
           <span className="about-page__hero-scrim" />
         </div>
