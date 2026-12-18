@@ -112,6 +112,9 @@ export const heroCopy = {
      line. */
   lines: [["Feel better."], ["Live", "stronger."], ["Every day."]],
   lede: "Pre-filled research pens, sealed and shipped cold. The lab report sits on each product page, so you can check the numbers before you order.",
+  /* Phones set the lede in a narrow column beside the figure, where the full
+     sentence ran seven lines. Same facts, shorter. */
+  ledeShort: "Pre-filled research pens, sealed and shipped cold, with lab reports on the product pages.",
   cta: { label: "Explore products", href: "#/shop" },
   /* Already published on the About page (`aboutCopy.stats`); not a new claim. */
   proof: { value: "1000+", label: "Researchers served" },

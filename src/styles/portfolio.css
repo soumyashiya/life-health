@@ -2147,6 +2147,201 @@
   }
 }
 
+/* Phone-only pieces: hidden everywhere else. */
+.hero__badges,
+.hero__lede-short {
+  display: none;
+}
+
+/* ---- Phones held upright: one full-height blush card (2026-12-17, requested
+   to a client mock). The two desktop cards are stacked into a single grid
+   cell, so type sits over the figure the way the mock draws it. Desktop and
+   tablet are untouched. Ink type here, not white: the ground is pale. ---- */
+@media (max-width: 767px) and (orientation: portrait) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    /* Type and figure share one cell — copy left, her right, as the mock
+       sets them — then the trust strip. */
+    grid-template-rows: 1fr auto;
+    /* One screen, but capped against the width: copy and figure sit side by
+       side as the mock draws them, and on a tall phone a full-height band
+       either blows her up past the type or strands her under it. */
+    min-height: min(calc(100svh - var(--announce-h, 0px)), 172vw);
+    gap: 0;
+    padding: 0 0 clamp(1rem, 4vw, 1.5rem);
+    color: var(--brand-ink);
+    background:
+      radial-gradient(90% 55% at 100% 72%, rgba(184, 90, 102, 0.22), transparent 70%),
+      linear-gradient(180deg, #fbf4f3 0%, #f6e6e5 100%);
+  }
+  .hero :focus-visible {
+    outline-color: var(--brand-primary);
+  }
+
+  .hero__panel {
+    grid-area: 1 / 1;
+    z-index: 2;
+    justify-content: flex-start;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+    /* Clears the fixed bar (~75px tall), which floats over this card on
+       phones. No `--announce-h` here: `body` already pads for that strip, so
+       adding it again opened a gap with the strip up and, with it dismissed,
+       left the eyebrow touching the logo. */
+    padding: 8.25rem var(--gutter) 4.5rem
+      calc(var(--gutter) + var(--nav-pad-x));
+    pointer-events: none;
+  }
+  .hero__content {
+    gap: 0.9rem;
+    max-width: none;
+    pointer-events: auto;
+  }
+  /* Sized to the mock's ratio (~9vw), not to fill the width: at 11vw the
+     headline ran into her and the block read as crowded. */
+  .hero__title {
+    font-size: clamp(1.85rem, 9vw, 2.6rem);
+    line-height: 1.02;
+    color: var(--brand-ink);
+  }
+  .hero__line:last-child > span {
+    color: var(--brand-primary);
+  }
+  .hero__disc {
+    background: var(--brand-primary-soft);
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+  /* A narrow column beside her, so the short form of the copy. */
+  .hero__lede {
+    margin: 0.15rem 0 0;
+    max-width: min(50%, 13.5rem);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--brand-ink);
+    opacity: 0.78;
+  }
+  .hero__lede-full {
+    display: none;
+  }
+  .hero__lede-short {
+    display: inline;
+  }
+  .hero__cta {
+    margin-top: 0.5rem;
+    padding: 0.75rem 1.2rem;
+    background: var(--brand-primary);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    box-shadow: 0 16px 30px -16px rgba(109, 22, 34, 0.75);
+  }
+  .hero__cta:hover,
+  .hero__cta:focus-visible {
+    background: var(--brand-primary-deep);
+  }
+  /* The faces and packshots make way for the trust strip. */
+  .hero__foot {
+    display: none;
+  }
+
+  .hero__visual {
+    grid-area: 1 / 1;
+    z-index: 1;
+    order: 0;
+    height: auto;
+    border-radius: 0;
+    background: transparent;
+  }
+  /* A burgundy sweep behind her shoulders — the mock's red curve, built in CSS
+     so it tracks the brand token. */
+  .hero__visual::before {
+    content: "";
+    position: absolute;
+    right: -34%;
+    bottom: -10%;
+    width: 104%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 35% 30%,
+      var(--brand-rose) 0%,
+      var(--brand-primary) 55%,
+      var(--brand-primary-deep) 100%
+    );
+    opacity: 0.9;
+  }
+  .hero__frame {
+    inset: 0;
+  }
+  .hero__wordmark {
+    display: none;
+  }
+  /* Bottom-right, sized by height so the type above keeps its room. */
+  .hero__model {
+    --hero-figure: 100%;
+    left: auto;
+    right: -27%;
+    bottom: 0;
+    transform: none;
+    width: auto;
+    height: 68%;
+    max-height: none;
+    object-position: 100% 100%;
+  }
+
+  .hero__badges {
+    grid-row: 3;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 0 var(--gutter);
+    margin-top: -2.5rem;
+    padding: 0.85rem 0.5rem;
+    list-style: none;
+    border-radius: var(--radius-lg);
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 18px 40px -24px rgba(109, 22, 34, 0.45);
+  }
+  .hero__badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0 0.4rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--brand-primary-deep);
+  }
+  .hero__badge + .hero__badge {
+    border-left: 1px solid var(--brand-border);
+  }
+  .hero__badge svg {
+    flex: 0 0 auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--brand-primary);
+  }
+}
+
+@media (max-width: 374px) and (orientation: portrait) {
+  .hero__badge {
+    font-size: 0.625rem;
+  }
+  .hero__lede {
+    max-width: 46%;
+    font-size: 0.75rem;
+  }
+  /* Smaller so the carton clears the CTA. */
+  .hero__model {
+    height: 60%;
+  }
+}
+
 /* Phones held sideways and folded foldables (short and wide, 2026-12-01).
    Stacked, the hero ran ~800px on a ~390px-tall screen and the photo card
    shrank to a strip. Side by side — the desktop composition — both cards
@@ -5300,6 +5495,127 @@ textarea {
   border-color: var(--color-accent);
 }
 
+/* ⚠ PHONE PDP (2026-12-17, requested "better UI for mobile"). Stacked, the
+   buy row came after the description, safety note, disclaimer, both report
+   buttons, the whole lab table, the tabs and the spec grid — ~2,400px down a
+   390px phone. `order` lifts price → buy → the research-use disclaimer to
+   directly under the title, then the description and specs, then the lab
+   proof. Nothing is removed: the first disclaimer moves up beside the button
+   and the duplicate `--buy` copy is hidden, so the compliance line still sits
+   directly under the only purchase control. Sits after the base PDP rules so
+   it wins on source order. */
+@media (max-width: 767px) {
+  .pdp__crumbs {
+    flex-wrap: nowrap;
+    margin-bottom: 1.25rem;
+  }
+  .pdp__back {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .pdp__crumb-trail {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .pdp__grid {
+    gap: 1.5rem;
+  }
+
+  .pdp__details {
+    gap: 1.1rem;
+  }
+  .pdp__heading {
+    order: 1;
+    gap: 0.5rem;
+  }
+  .pdp__title {
+    font-size: clamp(1.65rem, 7.6vw, 2.25rem);
+    line-height: 1;
+  }
+  .pdp__price {
+    font-size: 1.75rem;
+  }
+  .pdp__buy {
+    order: 2;
+  }
+  .pdp__details > .pdp__disclaimer:not(.pdp__disclaimer--buy) {
+    order: 3;
+    font-size: 0.75rem;
+  }
+  .pdp__disclaimer--buy {
+    display: none;
+  }
+  .pdp__summary {
+    order: 4;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .pdp__specs {
+    order: 5;
+  }
+  .pdp__safety {
+    order: 6;
+    font-size: 0.8125rem;
+  }
+  .pdp__cert-actions {
+    order: 7;
+  }
+  .pdp__details > .lab {
+    order: 8;
+  }
+  .pdp__tabs {
+    order: 9;
+  }
+
+  /* A snapped rail, as the home bands do on a phone — one full-width card each
+     ran ~340px apiece, and three in a 2-up grid left an orphan. */
+  .related__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-right: calc(-1 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
+    padding-right: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .related__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .related__card {
+    scroll-snap-align: start;
+    transform: none;
+  }
+  .related__card {
+    border-radius: var(--radius-lg);
+  }
+  .related__body {
+    padding: 0.75rem 0.8rem 0.85rem;
+    gap: 0.3rem;
+  }
+  .related__sector {
+    font-size: 0.5625rem;
+    letter-spacing: 0.16em;
+  }
+  .related__name {
+    font-size: 1rem;
+  }
+  .related__row {
+    margin-top: 0.25rem;
+  }
+  .related__price {
+    font-size: 0.9375rem;
+  }
+  .related__view {
+    display: none;
+  }
+}
+
 .pdp__footer-disclaimer {
   margin-top: 3rem;
   padding-top: 1.5rem;
@@ -6717,6 +7033,67 @@ textarea {
   }
 }
 
+/* ----------------------------------------------------------------
+   Phone fields, shared by the two real forms — sign in / create
+   account and checkout (2026-12-18, requested).
+
+   ⚠ A FIELD ON A CARD WAS INVISIBLE. `.field input` and the cards it
+   sits on (`.auth__card`, `.checkout__section`, `.checkout__summary`)
+   all read --color-bg-elev, so on a phone every input was a hairline
+   with no fill step inside it. Both forms drop the card on mobile and
+   the fields take the fill instead, which is also what gives them back
+   the ~40px the card's inline padding was costing inside the page
+   gutter. Keep the two forms on this one block — they were drifting
+   apart before it.
+   ---------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .auth__form .field,
+  .checkout__form .field {
+    margin-bottom: 0.9rem;
+  }
+
+  .auth__form .field label,
+  .checkout__form .field label {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    color: var(--brand-muted);
+  }
+
+  .auth__form .field input,
+  .checkout__form .field input {
+    min-height: 3.25rem;
+    padding: 0.9rem 1.05rem;
+    border-radius: 0.85rem;
+    border-color: var(--brand-border);
+    background: var(--brand-sand);
+  }
+
+  .auth__form .field input:focus,
+  .checkout__form .field input:focus {
+    background: var(--color-bg);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--brand-primary-soft);
+  }
+
+  .auth__form .field input[aria-invalid="true"],
+  .checkout__form .field input[aria-invalid="true"] {
+    border-color: #d1626b;
+    background: rgba(229, 115, 115, 0.08);
+  }
+
+  .checkout__form .field__error {
+    font-size: 0.6875rem;
+    letter-spacing: 0.06em;
+    color: #a8232d;
+  }
+
+  /* The native picker glyph is drawn in the UA's own grey and all but
+     disappears on the sand fill. */
+  .auth__form .field input[type="date"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+  }
+}
+
 /* ================================================================
    Cart page
    ================================================================ */
@@ -7044,7 +7421,13 @@ textarea {
   }
 }
 
+/* ⚠ `min-width: 0` is load-bearing, not tidying. A <fieldset> ships with
+   `min-inline-size: min-content`, so it refuses to shrink below its widest
+   label and overflows its own column instead — measured 253px inside a 217px
+   track at 320, which clipped the right edge of every field in the form. The
+   same family as the bare-`1fr` floor documented in the responsive pass. */
 .checkout__section {
+  min-width: 0;
   margin: 0 0 1.5rem;
   padding: 1.5rem;
   border: 1px solid var(--color-outline);
@@ -7097,9 +7480,12 @@ textarea {
   color: var(--color-fg);
 }
 
+/* The quantity must not break off its own multiplication sign — at 320 a
+   long lot name wrapped the line as "Retatrutide 20mg ×" / "1". */
 .checkout__summary-name .mono {
   color: var(--color-fg-dim);
   font-size: 0.75rem;
+  white-space: nowrap;
 }
 
 .checkout__promo {
@@ -7162,12 +7548,150 @@ textarea {
   color: var(--color-accent);
 }
 
-/* Phone summary: a little less padding so the card does not eat a third of
-   a 375px screen in gutters. */
+/* Phones, cart + checkout (2026-12-17, requested "better UI for mobile").
+   The 2.5rem display titles were desktop scale and each page opened on a
+   heading that filled the first screen. */
 @media (max-width: 480px) {
+  .cart-page__head,
+  .checkout__head {
+    margin-bottom: 1.5rem;
+  }
+  .cart-page__title,
+  .checkout__title {
+    font-size: clamp(2rem, 9vw, 2.5rem);
+  }
+  .cart-page__lede,
+  .checkout__lede {
+    font-size: 0.9375rem;
+  }
+  .checkout--empty,
+  .checkout--signin {
+    padding: 2.5rem 0;
+  }
+}
+
+/* ----------------------------------------------------------------
+   Checkout on a phone (2026-12-18, requested). Same finding as the auth
+   page: `.checkout__section` and `.field input` both read
+   --color-bg-elev, so the form was three nested sand boxes deep
+   (page → fieldset card → compliance card) and the inputs had no fill
+   of their own to read against. The fieldsets stop being cards here —
+   the legend plus a hairline is enough to separate two sections — and
+   the shared field block near `.field` gives the inputs the fill. The
+   SUMMARY stays a card on purpose: it is the receipt, and it is the
+   one thing on the page that should read as an object.
+
+   ⚠ Nothing here is a sticky "Place order" bar, deliberately. The CTA
+   cannot do anything useful until the form validates, so a bar that
+   follows the reader down the page mostly delivers failed submits. The
+   scroll to it is shortened instead — paired name/city rows and a
+   flatter summary take ~340px out of a 390 phone.
+   ---------------------------------------------------------------- */
+@media (max-width: 767px) {
+  .checkout__grid {
+    gap: 1.75rem;
+  }
+
+  .checkout__section {
+    margin: 0 0 1.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* A legend only sits in a border gap while there is a border. With the
+     card gone it becomes the section's heading, and the rule under it is
+     what now separates Contact from Address. */
+  .checkout__section legend {
+    display: block;
+    width: 100%;
+    padding: 0 0 0.7rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--brand-border);
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    color: var(--brand-ink);
+  }
+
+  /* Both pairs fit two-up well above 374px, and stacking them cost four
+     rows of scroll on the shortest fields in the form. */
+  .checkout__form .field-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .checkout__error {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.65rem;
+    background: rgba(229, 115, 115, 0.14);
+    color: #a8232d;
+    font-size: 0.6875rem;
+    line-height: 1.55;
+    letter-spacing: 0.06em;
+  }
+
   .checkout__summary {
-    padding: 1.15rem;
     position: static;
+    padding: 1.25rem 1.15rem 1.35rem;
+    border-color: var(--brand-border);
+    border-radius: var(--radius-lg);
+    gap: 1.1rem;
+  }
+
+  .checkout__summary-items li {
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .checkout__promo-row input {
+    min-height: 3rem;
+    border-color: var(--brand-border);
+  }
+
+  .checkout__promo-row button {
+    min-height: 3rem;
+    padding-inline: 1.1rem;
+    border-color: var(--brand-primary);
+    color: var(--brand-primary);
+  }
+
+  /* The total is what the reader is actually here to check. */
+  .checkout__summary-total dd {
+    font-size: 1.6rem;
+  }
+
+  /* This copy is required and stays in full — but as a white box inside
+     the sand card it was a third nesting level, and it read louder than
+     the total above it. Fine print under a rule instead. */
+  .checkout__compliance {
+    padding: 1rem 0 0;
+    border: 0;
+    border-top: 1px solid var(--brand-border);
+    border-radius: 0;
+    background: none;
+  }
+
+  .checkout__compliance p {
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--brand-muted);
+  }
+
+  .checkout__submit {
+    min-height: 3.5rem;
+    padding: 1rem 1.25rem;
+    border-radius: 0.9rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* At 320 the paired rows have ~130px each — the postcode placeholder and
+   "First name" both start clipping, so they go back to one column. */
+@media (max-width: 374px) {
+  .checkout__form .field-row {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -7366,6 +7890,162 @@ textarea {
   justify-content: flex-end;
   margin-top: 0.375rem;
   font-size: 0.85rem;
+}
+
+/* The reveal sits inside the field, so the input has to reserve room for it —
+   without the padding-right a long password runs under the glyph. */
+.auth__pass {
+  position: relative;
+  display: flex;
+}
+
+.auth__pass > input {
+  flex: 1;
+  min-width: 0;
+  padding-right: 3.1rem;
+}
+
+.auth__reveal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 3rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease-out);
+}
+
+.auth__reveal:hover,
+.auth__reveal:focus-visible {
+  color: var(--brand-primary);
+}
+
+.auth__reveal svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Phones (2026-12-18, requested). The card chrome was costing the form its
+   width and hiding its own fields: `.auth__card` and `.field input` both read
+   --color-bg-elev, so every input was a ghost rectangle inside a box inside
+   the page gutter. On a phone there is nothing to inset a card from, so the
+   border, fill and inline padding come off and the gutter does that job —
+   the fields take the sand fill instead and become the only drawn objects on
+   the screen. Every control clears 44px. */
+@media (max-width: 767px) {
+  .auth__card {
+    max-width: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    gap: 1.5rem;
+  }
+
+  .auth__tabs {
+    background: var(--brand-sand);
+    border-color: var(--brand-border);
+    padding: 0.3rem;
+    gap: 0.3rem;
+  }
+
+  .auth__tab {
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    font-size: 0.6875rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    color: var(--brand-muted);
+  }
+
+  .auth__tab--active {
+    background: var(--brand-primary);
+    color: var(--color-on-accent);
+  }
+
+  .auth__head {
+    gap: 0.3rem;
+  }
+
+  .auth__title {
+    font-size: 2rem;
+  }
+
+  .auth__lede {
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    color: var(--brand-muted);
+    max-width: 36ch;
+  }
+
+  /* A link in a row of its own is the easiest thing on this form to miss
+     with a thumb — give it the full target without opening a gap. */
+  .auth__form .field__meta {
+    margin-top: 0;
+  }
+
+  .auth__form .field__meta .auth__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .auth__submit {
+    min-height: 3.5rem;
+    margin-top: 0.4rem;
+    border-radius: 0.9rem;
+    font-size: 0.95rem;
+  }
+
+  /* Mono micro-type on a tinted page was the weakest thing in the form, and
+     it is the one line a reader has to act on. Both states become a block. */
+  .auth__error,
+  .auth__info {
+    margin-bottom: 1rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.65rem;
+    font-size: 0.6875rem;
+    line-height: 1.55;
+    letter-spacing: 0.06em;
+  }
+
+  .auth__error {
+    background: rgba(229, 115, 115, 0.14);
+    color: #a8232d;
+  }
+
+  .auth__info {
+    background: rgba(63, 140, 86, 0.12);
+    color: #2f6b40;
+  }
+
+  .auth__foot {
+    margin-top: 1.4rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--brand-border);
+    text-align: center;
+    font-size: 0.9rem;
+  }
+}
+
+/* At 320 "Create account" still has to hold one line inside its tab. */
+@media (max-width: 374px) {
+  .auth__tab {
+    padding-inline: 0.35rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+
+  .auth__title {
+    font-size: 1.75rem;
+  }
 }
 
 /* ================================================================
@@ -14006,6 +14686,15 @@ textarea {
    contrast row that the eye skims rather than reads. It must stay quiet: this
    sits between the hero and the showcase and competing with either breaks the
    run down the page. */
+/* Phones held upright drop the band (2026-12-17, requested): the phone hero
+   closes on a strip carrying the same claims, so it read twice in a row.
+   Same query as that strip — anywhere the strip is hidden, this stays. */
+@media (max-width: 767px) and (orientation: portrait) {
+  .trustbar {
+    display: none;
+  }
+}
+
 .trustbar {
   background: var(--brand-bg);
   padding-block: clamp(1.25rem, 2.6vw, 2rem);
@@ -21343,20 +22032,74 @@ textarea {
   }
 }
 
+/* Phones: a snapped rail of portrait tiles with the next one peeking in
+   (2026-12-17, requested "better UI for mobile"). The stacked single column it
+   replaces ran four full-width photographs — ~900px of scrolling for four
+   links. The rail bleeds to the right edge so the peek reads as "more". */
 @media (max-width: 767px) {
   .cats__head {
-    align-items: flex-start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 0.9rem 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .cats__head-copy {
+    grid-column: 1 / -1;
+    gap: 0.5rem;
+  }
+  .cats__title {
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+  }
+  .cats__lead {
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  .cats__all {
+    grid-column: 1;
+    justify-self: start;
+    padding: 0.55rem 0.95rem;
+    border: 1px solid var(--brand-border);
+    border-radius: 999px;
+    font-size: 0.625rem;
+  }
+  .cats__grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 70%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+    margin-right: calc(-1 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
+    padding-right: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .cats__grid::-webkit-scrollbar {
+    display: none;
+  }
+  .cats__grid > li {
+    scroll-snap-align: start;
+  }
+  .cats__card {
+    border-radius: var(--radius-lg);
+  }
+  .cats__media {
+    aspect-ratio: 4 / 5;
+  }
+  .cats__body {
+    padding: 1rem 0.95rem 1.05rem;
+  }
+  .cats__name {
+    font-size: 1.05rem;
   }
 }
 
-@media (max-width: 420px) {
-  /* Two tiles at this width leave the label unreadable; one column with a
-     wider crop reads properly. */
+@media (max-width: 374px) {
   .cats__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cats__media {
-    aspect-ratio: 16 / 10;
+    grid-auto-columns: 78%;
   }
 }
 
@@ -21713,6 +22456,118 @@ body.has-modal {
     max-width: 14rem;
     max-height: 7.5rem;
     object-fit: contain;
+  }
+
+  /* Phone pass (2026-12-18, requested): a bottom sheet rather than a card
+     floating mid-screen — it sits where the thumb is, reads as dismissible,
+     and the CTAs land in reach. Rounded top only, a grab handle, the pack on
+     a sand band with a soft burgundy glow, both CTAs full width side by side. */
+  .partner {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .partner__card {
+    width: 100%;
+    max-height: calc(100svh - 1.5rem);
+    grid-template-rows: auto minmax(0, 1fr);
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -24px 60px -30px rgba(23, 23, 23, 0.6);
+    animation-name: partner-sheet;
+    animation-duration: 0.5s;
+  }
+  .partner__card::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 50%;
+    width: 2.5rem;
+    height: 4px;
+    margin-left: -1.25rem;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.18);
+    z-index: 2;
+  }
+  .partner__media {
+    padding: 1.6rem 1.25rem 1rem;
+    background:
+      radial-gradient(60% 80% at 50% 60%, rgba(139, 30, 45, 0.14), transparent 70%),
+      var(--brand-sand);
+  }
+  /* The render's carton spans ~97% of its canvas width but only ~37% of its
+     height, so crop the canvas to the carton (`900 / 430`, the ratio the
+     WhyChoose packs use) instead of shrinking the whole thing — contained,
+     the pack read as a thumbnail. */
+  .partner__media img {
+    width: min(15rem, 68%); /* clears the close button in the corner */
+    max-width: none;
+    max-height: none;
+    aspect-ratio: 900 / 430;
+    object-fit: cover;
+    filter: drop-shadow(0 14px 18px rgba(61, 12, 20, 0.18));
+  }
+  .partner__body {
+    scrollbar-width: none;
+    gap: 0.7rem;
+    padding: 1.25rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+  .partner__brand {
+    font-size: 1.35rem;
+  }
+  .partner__title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+  }
+  .partner__lead {
+    font-size: 0.875rem;
+    line-height: 1.6;
+  }
+  .partner__marks {
+    margin: 0;
+    gap: 0.4rem;
+  }
+  .partner__marks li {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.6875rem;
+    background: var(--brand-primary-soft);
+    border-color: transparent;
+  }
+  .partner__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+  }
+  .partner__actions > a {
+    justify-content: center;
+    min-height: 2.875rem;
+    padding-inline: 0.5rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .partner__note {
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    text-align: center;
+  }
+  .partner__close {
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-color: transparent;
+    box-shadow: 0 4px 14px -6px rgba(23, 23, 23, 0.35);
+  }
+}
+
+@media (max-width: 374px) {
+  .partner__actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@keyframes partner-sheet {
+  from {
+    transform: translateY(100%);
   }
 }
 
@@ -22171,6 +23026,190 @@ body.has-modal {
   color: var(--brand-primary);
 }
 
+/* ⚠ PHONE PASS 2 (2026-12-17, requested "better UI for mobile"). The 90% card
+   filled the screen — one product per ~520px of scroll, with the next barely
+   showing. Cards are ~76% now so the next one reads as "swipe for more",
+   matching the category rail above, and the head and body type step down so
+   the band stops reading as desktop type on a phone. Sits after every other
+   `.range__*` rule on purpose (see the `.range__flag` note above). */
+@media (max-width: 640px) {
+  .range__head {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .range__eyebrow {
+    margin-bottom: 0.7rem;
+    padding: 0.32rem 0.7rem;
+    font-size: 0.625rem;
+  }
+  .range__title {
+    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+  }
+  .range__lead {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.55;
+  }
+  /* Three equal columns across the full width, icons back on — left-packed,
+     the three labels left the right third of the row empty. */
+  .range__trust {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    padding: 0.7rem 0;
+    border-block: 1px solid var(--brand-border);
+  }
+  .range__trust-item,
+  .range__trust-item:first-child,
+  .range__trust-item:last-child {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0 0.35rem;
+    text-align: center;
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+  .range__trust-item svg {
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    color: var(--brand-primary);
+  }
+
+  .range__rail {
+    grid-auto-columns: 76%;
+  }
+  /* One quiet line in the body face, not two lines of tracked mono capitals. */
+  .range__bench {
+    margin-top: 0.35rem;
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+  .range__card {
+    border-radius: var(--radius-lg);
+  }
+  /* Shorter tile (requested): 6/5 instead of square. The packshot is still
+     contained, and its own beige margin above and below the pack is what the
+     pills sit in — measured clear at 320 and 390. */
+  .range__media {
+    aspect-ratio: 6 / 5;
+  }
+  /* A touch smaller so the pills clear the carton and the pen. */
+  .range__media-link img {
+    transform: scale(0.88);
+  }
+  .range__card:hover .range__media-link img {
+    transform: scale(0.91);
+  }
+  /* The shelf line goes on phones (requested) — the name already carries the
+     strength, and the chip on the tile carries the format. */
+  .range__desc {
+    display: none;
+  }
+  .range__badge {
+    top: 0.65rem;
+    left: 0.65rem;
+    padding: 0.25rem 0.55rem 0.25rem 0.4rem;
+    font-size: 0.6875rem;
+  }
+  .range__chip {
+    left: 0.65rem;
+    bottom: 0.65rem;
+    padding: 0.22rem 0.55rem 0.22rem 0.32rem;
+    font-size: 0.6875rem;
+  }
+  .range__chip-dot {
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+  .range__flag {
+    right: 0.65rem;
+    bottom: 0.65rem;
+  }
+  /* Phone pass 3 (2026-12-18, requested): name · batch · saving tag, then
+     price and a compact Add pill on ONE row at the card's foot. The stacked
+     price / two-line saving / full-width pill ran ~150px of body; this is
+     ~110px. `.range__foot-row` dissolves (`display: contents`) so the batch
+     and price it wraps can take grid areas of their own. The last row is
+     `1fr` + `align-self: end`, so the action row lines up across cards. */
+  .range__body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      "name  name"
+      "batch batch"
+      "bench bench"
+      "price add";
+    column-gap: 0.6rem;
+    row-gap: 0.2rem;
+    padding: 0.85rem 0.85rem 0.9rem;
+  }
+  .range__foot-row {
+    display: contents;
+  }
+  .range__name {
+    grid-area: name;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .range__batch {
+    grid-area: batch;
+    font-size: 0.6875rem;
+  }
+  .range__bench {
+    grid-area: bench;
+    justify-self: start;
+    margin-top: 0.4rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 6px;
+    background: var(--brand-primary-soft);
+    font-size: 0.625rem;
+    line-height: 1.35;
+  }
+  .range__price {
+    grid-area: price;
+    align-self: end;
+    margin-top: 0.75rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding-bottom: 0.15rem;
+  }
+  .range__add {
+    grid-area: add;
+    align-self: end;
+    width: auto;
+    margin-top: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    gap: 0.35rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+  }
+  .range__add svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .range__rail {
+    grid-auto-columns: 84%;
+  }
+  /* Price and pill share one row; at 320 the bag glyph is what has to give. */
+  .range__add {
+    padding: 0.6rem 0.75rem;
+  }
+  .range__add svg {
+    display: none;
+  }
+}
+
 /* ---- footer: contact addresses under the tagline (2026-10-21) ----
    They moved out of the old "Contact" column when the three link columns
    became the reference's Shop / Laboratory / Client care. */
@@ -22211,4 +23250,354 @@ body.has-modal {
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.72);
+}
+
+/* ===========================================================================
+   PHONE MODALS (2026-12-18, requested: "all modal set better ui and
+   transition in mobile view"). One block for every overlay so they share a
+   language on a phone:
+   - the centred cards (certificate summary, Janoshik report, order receipt,
+     partner) become BOTTOM SHEETS — full width, top corners rounded, a grab
+     handle, sliding up from the screen edge;
+   - every panel moves on the same curve (`--sheet-ease`, the iOS sheet
+     spring) so the cart, the menu and the sheets feel like one system;
+   - the cart drawer gets rounded leading corners and the menu's rows
+     stagger in.
+   Every modal here is conditionally rendered (or toggled by class), so these
+   are entrance animations only; reduced motion turns them all off below.
+   =========================================================================== */
+:root {
+  --sheet-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-scrim {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  /* ---- shells: pin to the bottom edge, no outer gutter ---- */
+  .lab-sheet,
+  .cert-modal,
+  .order-modal {
+    align-items: flex-end;
+    padding: 0;
+    animation: sheet-scrim 0.3s ease-out both;
+  }
+
+  /* ---- the sheets themselves ---- */
+  .lab-sheet__paper,
+  .cert-modal__panel,
+  .order-modal__card,
+  .order-modal__card--receipt,
+  .partner__card {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100svh - 1.5rem);
+    border: 0;
+    border-radius: 1.5rem 1.5rem 0 0;
+    box-shadow: 0 -24px 60px -30px rgba(23, 23, 23, 0.55);
+    animation: sheet-up 0.55s var(--sheet-ease) both;
+  }
+
+  /* Grab handle. On the burgundy mastheads (certificate summary, receipt) it
+     is a white hairline; on the light panels an ink one. */
+  .lab-sheet__paper::before,
+  .cert-modal__panel::before,
+  .order-modal__card::before {
+    content: "";
+    position: absolute;
+    top: 0.55rem;
+    left: 50%;
+    z-index: 3;
+    width: 2.5rem;
+    height: 4px;
+    margin-left: -1.25rem;
+    border-radius: 999px;
+    background: rgba(23, 23, 23, 0.18);
+    pointer-events: none;
+  }
+  .lab-sheet__paper::before,
+  .order-modal__card--receipt::before {
+    background: rgba(255, 255, 255, 0.45);
+  }
+
+  /* Room under the last control for the home indicator. */
+  .lab-sheet__paper,
+  .order-modal__card--receipt {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .cert-modal__body {
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Headers clear the handle. */
+  .lab-sheet__head {
+    padding-top: 1.6rem;
+  }
+  .cert-modal__head {
+    padding-top: 1.5rem;
+    background: #ffffff;
+  }
+  .cert-modal__panel {
+    background: #ffffff;
+    max-height: 92svh;
+  }
+  .cert-modal__title {
+    font-size: 1.2rem;
+    line-height: 1.1;
+  }
+  .order-modal__head {
+    padding-top: 2.1rem;
+  }
+
+  /* Close controls: a steady 44px target on every sheet. */
+  .lab-sheet__close,
+  .cert-modal__close,
+  .order-modal__close {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* The partner sheet already had its own entrance — put it on the shared
+     curve so it matches the rest. */
+  .partner__card {
+    animation: sheet-up 0.55s var(--sheet-ease) both;
+  }
+
+  /* ---- cart drawer: same curve, rounded leading edge, deeper shadow ---- */
+  .cart__panel {
+    width: min(26rem, 90vw);
+    border-left: 0;
+    border-radius: 1.25rem 0 0 1.25rem;
+    transition: transform 0.55s var(--sheet-ease);
+  }
+  /* Shadow only while open — parked off-screen, it bled a grey band down the
+     right edge of every page. */
+  .cart.is-open .cart__panel {
+    box-shadow: -24px 0 60px -30px rgba(23, 23, 23, 0.55);
+  }
+  .cart__overlay {
+    background: rgba(23, 23, 23, 0.5);
+  }
+
+  /* ---- menu: same curve, and the rows arrive one after another ---- */
+  .mobnav {
+    transition: transform 0.55s var(--sheet-ease), visibility 0.55s;
+  }
+  .mobnav__item,
+  .mobnav__foot {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.4s ease-out, transform 0.55s var(--sheet-ease);
+  }
+  .mobnav.is-open .mobnav__item,
+  .mobnav.is-open .mobnav__foot {
+    opacity: 1;
+    transform: none;
+  }
+  .mobnav.is-open .mobnav__item:nth-child(1) { transition-delay: 0.12s; }
+  .mobnav.is-open .mobnav__item:nth-child(2) { transition-delay: 0.17s; }
+  .mobnav.is-open .mobnav__item:nth-child(3) { transition-delay: 0.22s; }
+  .mobnav.is-open .mobnav__item:nth-child(4) { transition-delay: 0.27s; }
+  .mobnav.is-open .mobnav__item:nth-child(n + 5) { transition-delay: 0.32s; }
+  .mobnav.is-open .mobnav__foot { transition-delay: 0.34s; }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .lab-sheet,
+  .cert-modal,
+  .order-modal,
+  .lab-sheet__paper,
+  .cert-modal__panel,
+  .order-modal__card,
+  .partner__card {
+    animation: none;
+  }
+  .cart__panel,
+  .mobnav,
+  .mobnav__item,
+  .mobnav__foot {
+    transition: none;
+  }
+  .mobnav__item,
+  .mobnav__foot {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===========================================================================
+   PHONE FOOTER (2026-12-18, requested: "footer also set better ui for mobile
+   view"). One column of ~25 stacked links ran the footer to ~1,700px on a
+   390 phone. Now: the brand block is a full-width card at the top (tagline,
+   contact chips, the subscribe field as ONE pill with the button inside it),
+   the four link columns sit 2 × 2 under it, the meta line is one row and the
+   disclaimer is a quiet tinted note. At the end of the file so it wins over
+   the base footer rules and the later `.footer__contacts` block.
+   =========================================================================== */
+@media (max-width: 767px) {
+  .footer {
+    padding-block: 2.5rem 1.25rem;
+  }
+  .footer__top {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ---- brand card ---- */
+  .footer__brand-block {
+    grid-column: 1 / -1;
+    gap: 0.75rem;
+    padding: 1.35rem 1.25rem 1.4rem;
+    border-radius: var(--radius-lg);
+    background: #ffffff;
+    box-shadow: 0 18px 40px -30px rgba(61, 12, 20, 0.35);
+  }
+  .footer__brand-name {
+    font-size: 1.6rem;
+  }
+  .footer__brand-accent {
+    font-size: 0.875rem;
+  }
+  .footer__tagline {
+    max-width: none;
+    font-size: 0.875rem;
+  }
+
+  /* Contact chips — thumb-sized targets instead of two inline words. */
+  .footer__contacts {
+    margin: 0.15rem 0 0;
+    gap: 0.5rem;
+  }
+  .footer__contacts a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.25rem;
+    padding: 0 0.75rem;
+    border-radius: 999px;
+    background: var(--brand-primary-soft);
+    color: var(--brand-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  /* Subscribe: one pill, the button seated inside it. */
+  .footer__subscribe {
+    max-width: none;
+    margin-top: 0.6rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--brand-border);
+    gap: 0.6rem;
+  }
+  .footer__subscribe-row {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: 1px solid var(--brand-border);
+    border-radius: 999px;
+    background: var(--brand-sand);
+    transition: border-color 0.3s var(--ease-out);
+  }
+  .footer__subscribe-row:focus-within {
+    border-color: var(--brand-primary);
+  }
+  .footer .footer__subscribe-input {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+  }
+  .footer__subscribe-btn {
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .footer__subscribe-note,
+  .footer__subscribe-msg {
+    font-size: 0.75rem;
+  }
+
+  /* ---- link columns, 2 × 2 ---- */
+  .footer__col {
+    gap: 0.8rem;
+  }
+  .footer__col-title {
+    font-size: 0.625rem;
+    color: var(--brand-primary);
+  }
+  .footer__links,
+  .footer__socials {
+    gap: 0.15rem;
+  }
+  /* 36px rows rather than bare words: same list, easier to hit. */
+  .footer__links a,
+  .footer__socials a {
+    display: flex;
+    align-items: center;
+    min-height: 2.25rem;
+    font-size: 0.875rem;
+  }
+
+  /* ---- meta + disclaimer ---- */
+  .footer__divider {
+    margin-bottom: 1rem;
+  }
+  .footer__row {
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .footer__meta {
+    font-size: 0.625rem;
+    letter-spacing: 0.14em;
+  }
+  .footer__disclaimer {
+    margin-top: 1.25rem;
+    padding: 0.9rem 1rem;
+    border-top: 0;
+    border-radius: var(--radius-md);
+    background: rgba(139, 30, 45, 0.05);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+  .footer__big {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .footer__top {
+    column-gap: 0.85rem;
+  }
+  .footer__brand-block {
+    padding: 1.15rem 0.9rem 1.2rem;
+  }
+  /* Too narrow for field + button in one pill (the field shrank to ~88px and
+     cut its own placeholder) — the button drops under it, full width. */
+  .footer__subscribe-row {
+    flex-wrap: wrap;
+    border-radius: 1.5rem;
+  }
+  .footer .footer__subscribe-input,
+  .footer__subscribe-btn {
+    flex: 1 1 100%;
+  }
+  .footer__links a,
+  .footer__socials a {
+    font-size: 0.8125rem;
+  }
 }

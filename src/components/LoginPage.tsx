@@ -7,6 +7,66 @@ type Mode = "signin" | "signup" | "reset";
 
 type Props = { redirect?: string };
 
+/* A phone keyboard gives no echo of what was typed, so the reveal is the one
+   control this form was missing. Rendered inside the field, never beside the
+   label, so it cannot be mistaken for part of the label row. */
+function PasswordField({
+  id,
+  label,
+  value,
+  autoComplete,
+  onChange,
+  children,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  autoComplete: string;
+  onChange: (v: string) => void;
+  children?: React.ReactNode;
+}) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="field">
+      <label htmlFor={id}>{label}</label>
+      <div className="auth__pass">
+        <input
+          id={id}
+          type={shown ? "text" : "password"}
+          autoComplete={autoComplete}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          required
+        />
+        <button
+          type="button"
+          className="auth__reveal"
+          onClick={() => setShown((s) => !s)}
+          aria-label={shown ? "Hide password" : "Show password"}
+          aria-pressed={shown}
+        >
+          {shown ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M3 3l18 18" strokeLinecap="round" />
+              <path d="M10.6 10.6a2 2 0 002.8 2.8" strokeLinecap="round" />
+              <path
+                d="M6.3 6.4C4.3 7.7 2.8 9.6 2 12c1.7 4.1 5.4 6.5 10 6.5 1.8 0 3.4-.4 4.8-1.1M9.9 5.7A11 11 0 0112 5.5c4.6 0 8.3 2.4 10 6.5-.7 1.7-1.7 3.1-3 4.2"
+                strokeLinecap="round"
+              />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+              <path d="M2 12c1.7-4.1 5.4-6.5 10-6.5S20.3 7.9 22 12c-1.7 4.1-5.4 6.5-10 6.5S3.7 16.1 2 12z" />
+              <circle cx="12" cy="12" r="2.6" />
+            </svg>
+          )}
+        </button>
+      </div>
+      {children}
+    </div>
+  );
+}
+
 const readResetToken = (): string | null => {
   if (typeof window === "undefined") return null;
   const hash = window.location.hash;
@@ -259,18 +319,13 @@ export function LoginPage({ redirect }: Props) {
               </div>
             </>
           )}
-          <div className="field">
-            <label htmlFor="au-pass">
-              {mode === "reset" ? "New password" : "Password"}
-            </label>
-            <input
-              id="au-pass"
-              type="password"
-              autoComplete={mode === "signin" ? "current-password" : "new-password"}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+          <PasswordField
+            id="au-pass"
+            label={mode === "reset" ? "New password" : "Password"}
+            autoComplete={mode === "signin" ? "current-password" : "new-password"}
+            value={password}
+            onChange={setPassword}
+          >
             {mode === "signin" && (
               <div className="field__meta">
                 <button
@@ -283,19 +338,15 @@ export function LoginPage({ redirect }: Props) {
                 </button>
               </div>
             )}
-          </div>
+          </PasswordField>
           {(mode === "signup" || mode === "reset") && (
-            <div className="field">
-              <label htmlFor="au-conf">Confirm password</label>
-              <input
-                id="au-conf"
-                type="password"
-                autoComplete="new-password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                required
-              />
-            </div>
+            <PasswordField
+              id="au-conf"
+              label="Confirm password"
+              autoComplete="new-password"
+              value={confirm}
+              onChange={setConfirm}
+            />
           )}
 
           {error && <p className="auth__error">{error}</p>}

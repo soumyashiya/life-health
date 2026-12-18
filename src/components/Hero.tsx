@@ -1,7 +1,18 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { heroCopy, projects, site, testimonials } from "../data/site";
+import { heroCopy, projects, site, testimonials, trustBar } from "../data/site";
+
+/* The phone layout closes on a three-up trust strip (2026-12-17, requested to
+   a client mock). Its reference reads "Fast & Free Shipping" — there is no
+   free-shipping rule anywhere in this project, so the strip reads the first
+   three `trustBar` claims instead, which the band below already evidences. */
+const BADGE_ICONS: Record<string, string> = {
+  seal: "M12 3l7 3v5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6l7-3zM8.8 12l2.2 2.2 4.2-4.4",
+  lab: "M9.5 3h5M10.5 3v6.2L5.6 18a1.4 1.4 0 0 0 1.2 2h10.4a1.4 1.4 0 0 0 1.2-2l-4.9-8.8V3M8 14.5h8",
+  doc: "M4 8l8-4 8 4v8l-8 4-8-4V8zM4 8l8 4 8-4M12 12v8",
+};
+const BADGES = trustBar.slice(0, 3);
 /* A client-supplied cut-out (`latest-images/hero-withoutbg.png`), so the right
    half is a figure standing on a plain ground with the wordmark ghosted behind
    her — no background photograph, and so no second layer to keep aligned. */
@@ -90,7 +101,7 @@ export function Hero({ ready = true }: { ready?: boolean }) {
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       const lines = ".hero__line > span";
-      const bits = ".hero__content > *:not(.hero__title), .hero__foot";
+      const bits = ".hero__content > *:not(.hero__title), .hero__foot, .hero__badges";
       gsap.set(lines, { yPercent: 110 });
       gsap.set(bits, { opacity: 0, y: 24 });
       if (!ready) return;
@@ -144,7 +155,10 @@ export function Hero({ ready = true }: { ready?: boolean }) {
             ))}
           </h1>
 
-          <p className="hero__lede">{heroCopy.lede}</p>
+          <p className="hero__lede">
+            <span className="hero__lede-full">{heroCopy.lede}</span>
+            <span className="hero__lede-short">{heroCopy.ledeShort}</span>
+          </p>
 
           <a className="hero__cta" href={heroCopy.cta.href} data-cursor data-cursor-text="Shop">
             {heroCopy.cta.label}
@@ -212,6 +226,27 @@ export function Hero({ ready = true }: { ready?: boolean }) {
           />
         </div>
       </div>
+
+      {/* Phones only (hidden in CSS above 767px), where it replaces the foot
+          row of faces and packshots. */}
+      <ul className="hero__badges">
+        {BADGES.map((b) => (
+          <li className="hero__badge" key={b.label}>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden
+            >
+              <path d={BADGE_ICONS[b.icon] ?? BADGE_ICONS.seal} />
+            </svg>
+            <span>{b.label}</span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
