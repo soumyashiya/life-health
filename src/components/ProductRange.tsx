@@ -256,8 +256,11 @@ export function ProductRange() {
                         the client-confirmed rate — never typed. The reference
                         prints the same chip on every card. */}
                     <span className="range__bench mono">
-                      Save {formatUsdExact(p.price * benchCopy.discount)} with
-                      the Bench Programme
+                      Save {formatUsdExact(p.price * benchCopy.discount)}
+                      {/* Phones show the short tail; the long one wrapped to
+                          two lines in a 290px card. */}
+                      <span className="range__bench-long"> with the Bench Programme</span>
+                      <span className="range__bench-short"> · Bench plan</span>
                     </span>
 
                     {/* ⚠ The full-width pill the 2026-10-26 reference closes
@@ -277,7 +280,7 @@ export function ProductRange() {
                       onClick={() => add(p.id)}
                       data-cursor
                     >
-                      {added ? "Added" : "Add to cart"}
+                      <span className="range__add-label">{added ? "Added" : "Add to cart"}</span>
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
                         {added ? (
                           <path d="M5 12.5 10 17.5 19 7.5" />

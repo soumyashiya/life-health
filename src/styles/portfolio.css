@@ -23601,3 +23601,195 @@ body.has-modal {
     font-size: 0.8125rem;
   }
 }
+
+/* ── Why choose us hidden on phones (2026-12-18, requested) ─────────
+   The section keeps id="why-us"; on a phone the footer's "Why Us"
+   link has nothing visible to scroll to. Desktop/tablet untouched. */
+@media (max-width: 767px) {
+  .whychoose { display: none; }
+}
+
+/* ── PHONE BENCH PROGRAMME (2026-12-18, requested) ───────────────────
+   The worked example becomes a sand "offer ticket" (name + saving chip,
+   then the discounted price with the real catalogue price struck beside
+   it), both CTAs go full width, and the four benefits turn into a snapped
+   rail so the band stops running ~1,400px. Every figure still comes from
+   the component — this is layout only. */
+@media (max-width: 767px) {
+  .bench { padding-block: 2.75rem 2.5rem; overflow: hidden; }
+  .bench__inner { gap: 2rem; }
+
+  .bench__title {
+    margin: 0.85rem 0 1rem;
+    font-size: clamp(1.85rem, 8.4vw, 2.4rem);
+    line-height: 1;
+  }
+  .bench__line > span { text-wrap: balance; }
+
+  .bench__lead { font-size: 0.9rem; line-height: 1.6; }
+
+  .bench__price {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name save"
+      "now  now"
+      "unit was";
+    row-gap: 0.5rem;
+    align-items: baseline;
+    gap: 0.85rem 0.5rem;
+    margin-top: 1.35rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 0;
+    border-radius: var(--radius-lg);
+    background: var(--brand-sand);
+    color: var(--brand-ink);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.55);
+  }
+  .bench__price-name {
+    grid-area: name;
+    min-width: 0;
+    align-self: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .bench__price-save {
+    grid-area: save;
+    align-self: center;
+    margin: 0;
+    padding: 0.35rem 0.6rem;
+    background: var(--brand-primary);
+    color: var(--color-on-accent);
+    font-size: 0.5625rem;
+    white-space: nowrap;
+  }
+  .bench__price-now {
+    grid-area: now;
+    margin-top: 0.35rem;
+    font-size: 2.1rem;
+    color: var(--brand-primary);
+  }
+  .bench__price-unit {
+    grid-area: unit;
+    color: var(--brand-muted);
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .bench__price-was {
+    grid-area: was;
+    justify-self: end;
+    color: var(--brand-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .bench__terms {
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .bench__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+    margin-top: 1.4rem;
+  }
+  .bench__actions .about-page__pill {
+    width: 100%;
+    min-height: 3rem;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .bench__note {
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    line-height: 1.6;
+  }
+
+  /* Benefits: a snapped rail bleeding to the right edge, next card peeking. */
+  .bench__benefits {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: calc(-1 * (var(--hero-inset) + var(--gutter) + var(--nav-pad-x)));
+    padding-right: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+    scroll-padding-left: 0;
+  }
+  .bench__benefits::-webkit-scrollbar { display: none; }
+  .bench__benefit {
+    scroll-snap-align: start;
+    padding: 1.1rem 1.1rem 1.2rem;
+  }
+  .bench__benefit-num { font-size: 1.25rem; }
+  .bench__benefit-title { margin: 0.6rem 0 0.4rem; font-size: 0.9375rem; }
+  .bench__benefit-text { font-size: 0.78rem; line-height: 1.55; }
+}
+
+@media (max-width: 374px) {
+  .bench__benefits { grid-auto-columns: 84%; }
+  .bench__price-now { font-size: 1.8rem; }
+}
+
+/* ── Range card, phone pass 4 (2026-12-18, requested: "card feels congested")
+   Fewer things fighting for the card: the "20 mg total" chip goes (the name
+   already carries the strength), batch holds one line, the Bench saving is
+   a one-line tag ("Save $52.50 · Bench plan"), and Add to cart becomes a
+   round icon button — its text stays as the accessible name. */
+.range__bench-short { display: none; }
+
+@media (max-width: 640px) {
+  .range__chip { display: none; }
+
+  .range__body {
+    row-gap: 0.3rem;
+    padding: 1rem 1rem 1.05rem;
+  }
+  .range__name { font-size: 1rem; }
+  .range__batch {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  .range__bench {
+    margin-top: 0.45rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 999px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .range__bench-long { display: none; }
+  .range__bench-short { display: inline; }
+
+  .range__price { margin-top: 0.9rem; font-size: 1.35rem; }
+
+  .range__add {
+    width: 2.75rem;
+    height: 2.75rem;
+    min-height: 0;
+    margin-top: 0.9rem;
+    padding: 0;
+    justify-content: center;
+    border-radius: 999px;
+  }
+  .range__add svg { display: block; width: 1.15rem; height: 1.15rem; }
+  .range__add-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

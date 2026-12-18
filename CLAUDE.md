@@ -2832,6 +2832,7 @@ Built to a client reference: a two-line headline top left, an enormous pale ghos
 a smaller **CHOOSE US** beside it, a photograph overlapping the ghost word, a stack of three
 packs, and a numbered list of four reasons.
 
+- **⚠ HIDDEN AT ≤767px (2026-12-18, requested)** — one `display: none` rule at the end of `portfolio.css`. Its GSAP triggers still build (zero-size, harmless); the footer's `#why-us` link scrolls nowhere on phones.
 - **It carries `id="why-us"`.** The footer's `Why Us` link has been a dead anchor since the
   old `WhyUs` band was unmounted on 2026-10-16; it resolves again. (That band is still
   unmounted and still in the tree — this is a different component, not a remount.)
@@ -3413,7 +3414,9 @@ New* badges → the **published purity** (or nothing); wishlist heart → the **
 Packshots sit at `scale(0.88)` so the carton does not run edge to edge. Arrows/dots verified
 stepping 0 → 1 and disabling at each end.
 
-**Phone pass 2 (2026-12-17, requested):** ≤640 the rail card is **76%** (84% ≤374), not 90%, so the next card peeks like the category rail above; head, pills and body type all step down. The block sits **after `.range__bench`**, at the end of the range rules, for the same source-order reason as `.range__flag`. **Pass 3 (2026-12-18):** ≤640 `.range__body` is a grid — name · batch · Bench saving as a tinted tag, then **price and a compact Add pill on one row**, pinned to the card foot (`.range__foot-row` is `display: contents`); ≤374 the pill drops its bag glyph.
+**Phone pass 2 (2026-12-17, requested):** ≤640 the rail card is **76%** (84% ≤374), not 90%, so the next card peeks like the category rail above; head, pills and body type all step down. The block sits **after `.range__bench`**, at the end of the range rules, for the same source-order reason as `.range__flag`. **Pass 3 (2026-12-18):** ≤640 `.range__body` is a grid — name · batch · Bench saving as a tinted tag, then **price and a compact Add pill on one row**, pinned to the card foot (`.range__foot-row` is `display: contents`); ≤374 the pill drops its bag glyph. **Pass 4 (2026-12-18, "congested")** — block at the end of `portfolio.css`: ≤640 the `20 mg total` chip is hidden, batch is one line with ellipsis, the Bench line reads "Save $X · Bench plan" (`.range__bench-long`/`-short` spans in `ProductRange.tsx`), and Add to cart is a round icon button with `.range__add-label` visually hidden (still the accessible name).
+
+**Bench Programme phone pass (2026-12-18):** ≤767 the worked example is a sand ticket (name + saving chip / price / unit + struck catalogue price), CTAs full width, benefits a snapped rail. Layout only — figures still computed in the component.
 
 **⚠ THE CARD WAS RESTYLED TO A NEW CLIENT REFERENCE, 2026-10-26** — a supplement storefront
 whose cards are **sand on sand with a full-width burgundy button**. The products themselves
