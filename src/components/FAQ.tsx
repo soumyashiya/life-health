@@ -10,7 +10,9 @@ import { useParallax } from "../hooks/useParallax";
    TESAMORELIN pack the catalogue does not carry. `portrait-burgundy.webp`,
    `documents.webp`, `photo.webp`, `figure.webp` and `portrait.webp` are all
    kept on disk, unused. */
-import portrait from "../assets/faq/portrait-latest.webp";
+/* Red-blazer edit (2026-12-23, requested): the jacket recoloured with Higgsfield,
+   then the ORIGINAL pen pixels composited back over it, so the pack is unchanged. */
+import portrait from "../assets/faq/portrait-red-v2.webp";
 
 /**
  * Rebuilt 2026-10-19 to a client reference: a large serif heading with one

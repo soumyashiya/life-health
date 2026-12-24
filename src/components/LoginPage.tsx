@@ -332,7 +332,7 @@ export function LoginPage({ redirect }: Props) {
                   type="button"
                   className="auth__link"
                   onClick={onForgotPassword}
-                  disabled={forgotSending}
+                  disabled={forgotSending} aria-busy={forgotSending}
                 >
                   {forgotSending ? "Sending…" : "Forgot your password?"}
                 </button>
@@ -355,7 +355,7 @@ export function LoginPage({ redirect }: Props) {
           <button
             type="submit"
             className="btn btn--primary auth__submit"
-            disabled={submitting}
+            disabled={submitting} aria-busy={submitting}
           >
             {submitting
               ? mode === "signin"

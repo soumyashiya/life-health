@@ -201,6 +201,81 @@
   --radius-md: 8px;
   --radius-lg: 16px;
 
+  /* ---- Mobile-first foundation (2026-12-23) -------------------------------
+     Shared tokens for every route. **Each desktop value equals what the site
+     already rendered**, so adding them changed nothing above 767px; the phone
+     values live in the max-width blocks at the end of this file. Bands may
+     keep their own numbers — new work should reach for these first.
+
+     Breakpoints (custom properties cannot be read inside a media query, so
+     they are recorded here rather than tokenised): 991 desktop→mobile nav ·
+     767 phone · 480 small phone · 374 narrow phone; 1199 / 640 secondary.
+     Always `max-width`, desktop-first. */
+
+  /* Spacing scale — 4px base. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* The line every band, the bar and the footer start on — the calc that is
+     restated in ~20 rules in portfolio.css. New rules should read this. */
+  --page-x: calc(var(--hero-inset) + var(--gutter) + var(--nav-pad-x));
+
+  /* Gap between a section's head and its body, and between stacked blocks. */
+  --stack-gap: var(--space-6);
+  --head-gap: clamp(1.5rem, 3vw, 2.5rem);
+
+  /* Fluid type scale. Body stays 16/24; these are for labels and copy that
+     are not one of the heading helpers. */
+  --fs-2xs: 0.6875rem;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lead: clamp(1.0625rem, 1.7vw, 1.3125rem);
+
+  /* Controls. 44px is the WCAG/Apple minimum; buttons sit a step above it. */
+  --tap-min: 2.75rem;
+  --btn-h: 3rem;
+  --btn-h-sm: 2.5rem;
+  --btn-pad-x: 1.375rem;
+
+  /* Radius aliases on top of the three base steps. */
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+  --radius-card: var(--radius-lg);
+
+  /* Overlay stacking — one scale, low to high. Header and its dropdowns sit
+     under every overlay; a confirmation can open over a sheet; toasts float
+     over everything but never block it. (The custom cursor ring keeps its
+     own 100000 so it stays above all of these.) */
+  --z-nav: 50;
+  --z-drawer: 70;      /* mobile menu */
+  --z-cart: 90;
+  --z-modal: 120;      /* partner, certificate, order receipt */
+  --z-sheet: 130;      /* lab summary, quick view, filters, image viewer */
+  --z-dialog: 140;     /* confirmations */
+  --z-toast: 150;
+  /* One scrim for every overlay. Warm ink rather than pure black so it reads
+     as the page dimming, not a hole punched in it. */
+  --scrim: rgba(23, 18, 19, 0.48);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+
+  /* Device safe areas. `viewport-fit=cover` (index.html) makes these live on
+     notched phones; everywhere else they resolve to 0, so desktop is
+     untouched. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
@@ -233,6 +308,14 @@ body {
   overflow-x: clip;
 }
 
+html {
+  /* iOS inflates text when a phone turns landscape; keep the type scale the
+     one we set. No effect on desktop browsers. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   min-height: 100svh;
   /* Room for the fixed announcement bar. Padding on `body` shifts the normal
@@ -241,6 +324,10 @@ body {
      `AnnouncementBar` sets this to `0px` when dismissed, which closes the gap
      everywhere at once. */
   padding-top: var(--announce-h, 0px);
+  /* Landscape notch: with viewport-fit=cover the page would otherwise run
+     under it. Resolves to 0 everywhere else. */
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
 }
 
 html.lenis,
@@ -263,6 +350,14 @@ html.lenis body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a,
+button,
+summary,
+label {
+  /* No double-tap-to-zoom delay on controls. */
+  touch-action: manipulation;
 }
 
 button {
@@ -528,5 +623,122 @@ p {
   :root {
     --section-pad-y: 2.25rem;
     --section-pad-x: 1.25rem;
+
+    /* Phone foundation — see the token block in :root. */
+    --stack-gap: var(--space-5);
+    --head-gap: var(--space-6);
+    --btn-pad-x: 1.25rem;
+    --radius-card: 14px;
   }
+
+  /* Shared controls clear the touch minimum. */
+  .btn {
+    min-height: var(--btn-h);
+    justify-content: center;
+  }
+
+  /* Slightly tighter leading for the narrow measure. */
+  .lead {
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --stack-gap: var(--space-4);
+    --head-gap: var(--space-5);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Shared responsive utilities (2026-12-23). Opt-in classes — nothing on the
+   site carries them yet, so they cannot move an existing layout. Use them for
+   new markup instead of restating the same flex/grid rules per band.
+   --------------------------------------------------------------------------- */
+
+/* Starts on the page line, full width — the alternative to `.container`. */
+.page-x {
+  padding-inline: var(--page-x);
+}
+
+/* Full-bleed past the page line, e.g. a snapped rail. */
+.bleed-x {
+  margin-inline: calc(var(--page-x) * -1);
+  padding-inline: var(--page-x);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Auto-fitting grid. `min(100%, …)` stops a track ever being wider than the
+   grid on a narrow phone — the bare-1fr floor trap. */
+.grid-auto {
+  display: grid;
+  gap: var(--grid-gap, var(--space-6));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+}
+
+/* Snapped horizontal rail for phones; a plain grid above 767px. */
+.rail-mobile {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+}
+
+@media (max-width: 767px) {
+  .rail-mobile {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: var(--rail-card, 76%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .rail-mobile > * {
+    scroll-snap-align: start;
+  }
+  .rail-mobile::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Media frames: the child image fills and crops. */
+.ratio-square,
+.ratio-portrait,
+.ratio-landscape,
+.ratio-wide {
+  position: relative;
+  overflow: hidden;
+}
+.ratio-square { aspect-ratio: 1 / 1; }
+.ratio-portrait { aspect-ratio: 4 / 5; }
+.ratio-landscape { aspect-ratio: 4 / 3; }
+.ratio-wide { aspect-ratio: 16 / 9; }
+:is(.ratio-square, .ratio-portrait, .ratio-landscape, .ratio-wide) > :is(img, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hit area at least 44px without changing what is painted. */
+.tap {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.safe-bottom {
+  padding-bottom: max(var(--safe-pad-b, 0px), var(--safe-bottom));
 }

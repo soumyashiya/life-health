@@ -23793,3 +23793,2763 @@ body.has-modal {
     white-space: nowrap;
   }
 }
+
+/* ── Contact band hidden on phones (2026-12-23, requested) ───────────
+   The footer's email/WhatsApp chips already carry the same contact
+   routes there. #contact links scroll nowhere on phones. */
+@media (max-width: 767px) {
+  .contact { display: none; }
+}
+
+/* ===========================================================================
+   SAFE AREAS ON FIXED CHROME (2026-12-23, mobile foundation)
+   `viewport-fit=cover` makes `--safe-*` live on notched phones; on every
+   other device they are 0, so none of this moves a desktop pixel. `body`
+   pads the flow for a landscape notch — fixed elements resolve against the
+   viewport and need it themselves.
+   =========================================================================== */
+.nav__shell {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.cart__panel {
+  padding-right: var(--safe-right);
+}
+
+.cart__footer {
+  padding-bottom: calc(1.5rem + var(--safe-bottom));
+}
+
+.mobnav {
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+.mobnav__scroll {
+  padding-bottom: calc(2rem + var(--safe-bottom));
+}
+
+/* ===========================================================================
+   PHONE HOME PASS (2026-12-23, requested: a mobile layout per section, not a
+   shrunk desktop). Everything is ≤767 except the review-note colour fix and
+   the hover/tap hint swap, which are correct at every width. Bands that
+   already had their own phone pass (hero, range, bench, categories, footer)
+   are left as they are.
+   =========================================================================== */
+
+/* ---- Reviews: the note over a clip is a dark card, so its type is light at
+   every width. It inherited the light theme's ink (#4a4746 on rgba(16,15,14))
+   and was close to unreadable — same inversion trap as the About hero. ---- */
+.stories__quote {
+  color: rgba(255, 255, 255, 0.86);
+}
+.stories__by-name {
+  color: #ffffff;
+}
+.stories__by-role {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* The lead names the gesture; touch gets the tap wording. */
+.stories__hint--tap {
+  display: none;
+}
+@media (hover: none) {
+  .stories__hint--hover {
+    display: none;
+  }
+  .stories__hint--tap {
+    display: inline;
+  }
+}
+
+/* A tapped card opens exactly as a hovered one does. */
+.stories__card.is-open {
+  z-index: 6;
+  transform: translateY(-0.35rem);
+}
+.stories__card.is-open .stories__review {
+  opacity: 1;
+  transform: rotate(-3.5deg) scale(1);
+  pointer-events: auto;
+}
+.stories__card.is-open .stories__name,
+.stories__card.is-open::after {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  /* ---------------- About band: heading first, then a two-photo collage,
+     then the story. The desktop order put a photo above the heading, so the
+     band opened on an image with no context. ---------------- */
+  .aboutband__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "eyebrow" "title" "media" "copy";
+    gap: 0;
+    align-items: start;
+  }
+  .aboutband__panel,
+  .aboutband__row {
+    display: contents;
+  }
+  .aboutband__eyebrow {
+    grid-area: eyebrow;
+    margin-bottom: 0.75rem;
+  }
+  .aboutband__title {
+    grid-area: title;
+    margin-bottom: 1.25rem;
+  }
+  .aboutband__media--tall {
+    grid-area: media;
+    width: 100%;
+  }
+  /* The inset overlaps the tall photo's lower-right corner. `translate`, not
+     `transform` — the entrance tweens this frame. The border is inside the
+     clip-path box, so it survives the wipe. */
+  .aboutband__media--inset {
+    grid-area: media;
+    justify-self: end;
+    align-self: end;
+    width: 44%;
+    z-index: 1;
+    margin-right: -0.25rem;
+    translate: 0 32%;
+    border: 4px solid var(--color-bg);
+    border-radius: 14px;
+    box-shadow: 0 18px 30px -18px rgba(61, 12, 20, 0.45);
+  }
+  .aboutband__copy {
+    grid-area: copy;
+    /* clears the inset's overhang */
+    margin-top: clamp(3.25rem, 15vw, 4.25rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .aboutband__text {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  /* ---------------- Science band: the four steps become a numbered,
+     snapped rail instead of ~620px of stacked boxes. ---------------- */
+  .sciband__media {
+    aspect-ratio: 4 / 3;
+  }
+  .sciband__lead {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .sciband__chips {
+    counter-reset: sciband-step;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74%;
+    gap: 0.75rem;
+    max-width: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: calc(var(--page-x) * -1);
+    padding-right: var(--page-x);
+    scroll-padding-left: 0;
+  }
+  .sciband__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .sciband__chip {
+    counter-increment: sciband-step;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem 1.1rem 1.25rem;
+    border-radius: 14px;
+    background: #ffffff;
+    scroll-snap-align: start;
+  }
+  .sciband__chip::after {
+    content: counter(sciband-step, decimal-leading-zero);
+    position: absolute;
+    top: 1.1rem;
+    right: 1.1rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--brand-primary);
+    opacity: 0.18;
+  }
+  .sciband__icon {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .sciband__chip-title {
+    font-size: 1rem;
+  }
+  .sciband__chip-note {
+    font-size: 0.875rem;
+  }
+  .sciband__foot {
+    margin-top: 1.5rem;
+  }
+  .sciband__cta {
+    width: 100%;
+    justify-content: center;
+    min-height: var(--btn-h);
+  }
+
+  /* ---------------- Final CTA: one full-width primary, the second link a
+     real outlined control rather than tracked micro-text. ---------------- */
+  .finalcta {
+    padding-block: 3.25rem;
+  }
+  .finalcta__inner {
+    padding-inline: var(--page-x);
+    gap: 1rem;
+  }
+  .finalcta__title {
+    font-size: clamp(2.1rem, 10vw, 2.75rem);
+  }
+  .finalcta__lead {
+    font-size: 1rem;
+  }
+  .finalcta__actions {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+    margin-top: 0.75rem;
+  }
+  .finalcta__btn,
+  .finalcta__ghost {
+    justify-content: center;
+    min-height: var(--btn-h);
+    border-radius: var(--radius-pill);
+  }
+  .finalcta__ghost {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: #ffffff;
+  }
+  .finalcta__ghost:active {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .finalcta__note {
+    max-width: 30ch;
+  }
+
+  /* ---------------- Reviews: less air above the rail; the rail's own
+     padding already makes room for the lifted columns. ---------------- */
+  .stories__head {
+    gap: 0.75rem;
+    margin-bottom: 0;
+    padding-inline: var(--page-x);
+  }
+  .stories__title {
+    font-size: clamp(1.9rem, 9vw, 2.5rem);
+  }
+  .stories__lead {
+    font-size: 0.9375rem;
+  }
+  .stories__rail {
+    padding-block: 2.25rem 2.75rem;
+  }
+  .stories__card {
+    width: 12.5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* The note is wider than its card on desktop; on a phone that pushed it
+     past the screen edge. */
+  .stories__review {
+    inset: -5% -6%;
+    padding: 0.9rem;
+  }
+  .stories__quote {
+    font-size: 0.8125rem;
+    -webkit-line-clamp: 8;
+  }
+
+  /* ---------------- FAQ: a landscape crop so the questions start within the
+     first screen of the band, not under a 380px portrait. ---------------- */
+  .faq__main {
+    row-gap: 1.25rem;
+  }
+  .faq__title {
+    font-size: clamp(1.9rem, 9.2vw, 2.6rem);
+  }
+  .faq__figure {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+  }
+  .faq__figure img {
+    object-position: center 30%;
+  }
+  .faq__more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: stretch;
+    min-height: var(--btn-h);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+    font-weight: 600;
+  }
+
+  /* ---------------- Newsletter: field and button in one pill, the
+     footer's form shape, instead of two stacked bars. ---------------- */
+  .newsband__form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 0.3rem;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-pill);
+    background: #ffffff;
+  }
+  .newsband__form:focus-within {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px var(--brand-primary-soft);
+  }
+  .newsband__input {
+    border: 0;
+    background: transparent;
+    padding: 0.75rem 0.9rem;
+  }
+  .newsband__input:focus-visible {
+    outline: none;
+  }
+  .newsband__submit {
+    padding: 0.75rem 1.35rem;
+    min-height: var(--btn-h-sm);
+  }
+  .newsband__note {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    top: calc(100% + 0.75rem);
+  }
+  .newsband__inner {
+    padding-bottom: 2rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .sciband__chips {
+    grid-auto-columns: 84%;
+  }
+  .newsband__submit {
+    padding-inline: 1rem;
+  }
+}
+
+/* Touch keeps :hover on whatever was last tapped, which would leave a closed
+   card open — on touch only `.is-open` opens a note. */
+@media (hover: none) {
+  .stories__card:hover:not(.is-open) {
+    z-index: auto;
+    transform: none;
+  }
+  .stories__card:hover:not(.is-open) .stories__review {
+    opacity: 0;
+    transform: rotate(-5deg) scale(0.9);
+  }
+  .stories__card:hover:not(.is-open) .stories__name,
+  .stories__card:hover:not(.is-open)::after {
+    opacity: 1;
+  }
+  .stories__card:hover:not(.is-open) .stories__photo {
+    transform: none;
+  }
+}
+
+/* ===========================================================================
+   PHONE ROUTES PASS (2026-12-23, requested: every route gets a phone layout).
+   ≤767 only, except the hidden-by-default PDP buy bar, gallery counter and
+   policy switcher, which render nothing above that width.
+   =========================================================================== */
+
+/* Rendered on every width, shown only on phones. */
+.pdp__sticky,
+.pdp__media-count,
+.policy-page__switch {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* ---------------- SHOP: two-up product grid. One card per row made six
+     lots ~1,400px of scroll; two-up is how a phone storefront reads. ---- */
+  .shop-page__hero .lead {
+    font-size: 0.9375rem;
+  }
+  .shop-page__controls {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+  .shop-page__sort .shop-page__sort-select {
+    width: auto;
+    max-width: 9.5rem;
+  }
+  .shop-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .shop-card {
+    border-radius: 14px;
+  }
+  .shop-card:hover {
+    transform: none;
+  }
+  /* The packshots are 4:3 with the pack centred, so the tile takes their
+     own ratio — a square left the carton small in a band of beige. */
+  .shop-card__media {
+    aspect-ratio: 4 / 3;
+    background: #e4dace;
+  }
+  .shop-card__badge {
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.22rem 0.45rem;
+    font-size: 0.5rem;
+  }
+  .shop-card__body {
+    padding: 0.75rem 0.8rem 0.85rem;
+    gap: 0.3rem;
+  }
+  .shop-card__sector {
+    font-size: 0.55rem;
+    letter-spacing: 0.14em;
+  }
+  .shop-card__name {
+    font-size: 1rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .shop-card__summary {
+    display: none;
+  }
+  .shop-card__row {
+    margin-top: auto;
+    padding-top: 0.4rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .shop-card__price {
+    font-size: 1.15rem;
+  }
+  .shop-card__add {
+    min-height: 2.5rem;
+    text-align: center;
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--color-on-accent);
+  }
+  .shop-card__add:hover,
+  .shop-card__add:active {
+    background: var(--brand-primary-deep);
+    border-color: var(--brand-primary-deep);
+  }
+
+  /* ---------------- PDP: swipeable gallery with a counter, and a buy bar
+     that follows the reader once the main buy row leaves the screen. ---- */
+  .pdp__media {
+    touch-action: pan-y;
+    border-radius: 18px;
+  }
+  .pdp__media-count {
+    display: block;
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    padding: 0.3rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(23, 23, 23, 0.6);
+    color: #ffffff;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+  /* The corner tag shares that corner on slide 1. */
+  .pdp__media-tag--br {
+    bottom: 2.75rem;
+  }
+  .pdp__thumbs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+  }
+  .pdp__thumb {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .pdp__sticky {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    padding: 0.7rem var(--page-x) calc(0.7rem + var(--safe-bottom));
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--brand-border);
+    box-shadow: 0 -10px 30px -18px rgba(23, 23, 23, 0.35);
+    transform: translateY(110%);
+    transition: transform 0.45s var(--sheet-ease, var(--ease-out));
+  }
+  .pdp__sticky.is-visible {
+    transform: none;
+  }
+  .pdp__sticky-info {
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    gap: 0.1rem;
+  }
+  .pdp__sticky-name {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pdp__sticky-price {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--brand-primary);
+  }
+  .pdp__sticky-price .mono {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    color: var(--brand-muted);
+  }
+  .pdp__sticky-add {
+    flex: none;
+    min-height: var(--btn-h);
+    padding-inline: 1.4rem;
+    border-radius: var(--radius-pill);
+    background: var(--brand-primary);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    font-size: 0.875rem;
+  }
+  .pdp__sticky-add:active {
+    background: var(--brand-primary-deep);
+  }
+  /* The bar must not cover the last of the page. */
+  .pdp {
+    padding-bottom: 5rem;
+  }
+
+  /* ---------------- ABOUT: three stats in one row, quotes as a rail. ---- */
+  .about-page__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .about-page__stats div {
+    padding: 1rem 0.65rem 1.1rem;
+    gap: 0.35rem;
+    border-radius: 14px;
+  }
+  .about-page__stat-value {
+    font-size: clamp(1.6rem, 8vw, 2.1rem);
+  }
+  .about-page__stat-label {
+    font-size: 0.5625rem;
+    letter-spacing: 0.1em;
+    line-height: 1.35;
+  }
+  .about-page__quotes {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: calc(var(--page-x) * -1);
+    padding-right: var(--page-x);
+  }
+  .about-page__quotes::-webkit-scrollbar {
+    display: none;
+  }
+  .about-page__quote {
+    scroll-snap-align: start;
+  }
+
+  /* ---------------- SCIENCE: hero stats in one row, standards as a rail. */
+  .science__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .science__stats div {
+    padding: 0.75rem 0.6rem 0.8rem;
+    border-radius: 12px;
+  }
+  .science__stat-value {
+    font-size: clamp(1rem, 4.8vw, 1.3rem);
+  }
+  .science__stat-label {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
+  .science__standards {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-right: calc(var(--page-x) * -1);
+    padding-right: var(--page-x);
+  }
+  .science__standards::-webkit-scrollbar {
+    display: none;
+  }
+  .science__standard {
+    scroll-snap-align: start;
+  }
+
+  /* ---------------- CART: thumb + name on top, then a full-width row of
+     stepper · line total, with Remove as its own tap target. ---------- */
+  .cart-line {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: 0.85rem;
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+  .cart-line__controls {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "qty price" "remove remove";
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .cart-line__qty {
+    grid-area: qty;
+  }
+  .cart-line__qty button {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+  .cart-line__price {
+    grid-area: price;
+    justify-self: end;
+    font-size: 1.15rem;
+    color: var(--brand-primary);
+  }
+  .cart-line__remove {
+    grid-area: remove;
+    justify-self: start;
+    margin-left: 0;
+    min-height: 2rem;
+    padding: 0;
+  }
+
+  /* ---------------- TRACK: the form card fills the column. ---------- */
+  .track__form .btn,
+  .track__submit {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* ---------------- POLICIES: sibling policies as a chip rail. ------- */
+  .policy-page__switch {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(var(--page-x) * -1) 1.5rem;
+    padding: 0 var(--page-x) 0.25rem;
+  }
+  .policy-page__switch::-webkit-scrollbar {
+    display: none;
+  }
+  .policy-page__switch-link {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-pill);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-fg);
+    background: #ffffff;
+  }
+  .policy-page__switch-link.is-active {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--color-on-accent);
+  }
+  .policy-page__title {
+    font-size: clamp(2rem, 9vw, 2.6rem);
+  }
+  .policy-page__section h3 {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 339px) {
+  /* Two-up stops being legible at the narrowest phones. */
+  .shop-page__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-page__stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ===========================================================================
+   BUTTON & TOUCH FEEDBACK (2026-12-23, requested). One layer for every real
+   control on the site; nothing here adds a control.
+   - Press uses the individual `scale` property, never `transform`, so it
+     composes with GSAP tweens and with each control's own hover lift.
+   - Durations stay at 120–220ms and only `scale`/`opacity`/colour animate,
+     so it is compositor-only work on a phone.
+   - Reduced motion: index.css zeroes every transition, so the press still
+     reads (instant) without travel.
+   =========================================================================== */
+
+:root {
+  --press-scale: 0.96;
+  --press-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---- Pill and icon controls: scale on press ---- */
+:is(
+  .btn, .about-page__pill, .account-btn, .hero__cta, .finalcta__btn,
+  .finalcta__ghost, .sciband__cta, .aboutband__cta, .cats__all, .range__all,
+  .cart__checkout, .cart__empty-cta, .cart__view, .faq__more, .finder__next,
+  .finder__back, .finder__restart, .footer__subscribe-btn, .lab-sheet__report,
+  .newsband__submit, .pdp__add, .pdp__sticky-add, .pdp__qty-btn,
+  .pdp__cert-link, .pdp__back, .range__add, .range__arrow, .shop-card__add,
+  .report__add, .shop-page__chip, .policy-page__switch-link, .auth__reveal,
+  .paycap__copy, .shop-page__search-clear, .cart-line__qty button,
+  .checkout__promo button
+) {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    scale 0.22s var(--press-ease),
+    transform 0.35s var(--ease-out),
+    translate 0.35s var(--ease-out),
+    background-color 0.25s var(--ease-out),
+    border-color 0.25s var(--ease-out),
+    color 0.25s var(--ease-out),
+    box-shadow 0.3s var(--ease-out),
+    opacity 0.25s var(--ease-out);
+}
+
+:is(
+  .btn, .about-page__pill, .account-btn, .hero__cta, .finalcta__btn,
+  .finalcta__ghost, .sciband__cta, .aboutband__cta, .cats__all, .range__all,
+  .cart__checkout, .cart__empty-cta, .cart__view, .faq__more, .finder__next,
+  .finder__back, .finder__restart, .footer__subscribe-btn, .lab-sheet__report,
+  .newsband__submit, .pdp__add, .pdp__sticky-add, .pdp__qty-btn,
+  .pdp__cert-link, .pdp__back, .range__add, .range__arrow, .shop-card__add,
+  .report__add, .shop-page__chip, .policy-page__switch-link, .auth__reveal,
+  .paycap__copy, .shop-page__search-clear, .cart-line__qty button,
+  .checkout__promo button
+):active:not(:disabled):not([aria-disabled="true"]) {
+  scale: var(--press-scale);
+  transition-duration: 0.12s;
+}
+
+/* Header controls and modal close buttons keep their own transitions (the
+   bar animates their size on scroll), so they only take the press itself. */
+:is(
+  .nav__icon-btn, .nav__toggle, .cart__close, .cert-modal__close,
+  .lab-sheet__close, .mobnav__close, .order-modal__close, .partner__close,
+  .announce__close, .pdp__thumb, .range__dot
+):active {
+  scale: 0.92;
+}
+
+/* ---- Full-width rows: a tint, not a scale — shrinking a 340px row by 4%
+   reads as the layout jumping. ---- */
+:is(.faq__trigger, .mobnav__trigger, .report__summary, .science__rail-link,
+    .cart-line__remove, .cart-page__continue):active {
+  opacity: 0.6;
+}
+
+/* Product tiles that are links: a gentle press on touch only. */
+@media (hover: none) {
+  :is(.shop-card, .range__card, .cats__item, .related__card) {
+    transition: scale 0.22s var(--press-ease);
+  }
+  :is(.shop-card, .range__card, .cats__item, .related__card):active {
+    scale: 0.985;
+  }
+}
+
+/* ---- Disabled: one look everywhere ---- */
+:is(button, .btn):disabled,
+[aria-disabled="true"]:is(button, a) {
+  cursor: not-allowed;
+  opacity: 0.5;
+  box-shadow: none;
+}
+/* …except while loading, where the label is still meaningful. */
+button[aria-busy="true"]:disabled {
+  opacity: 0.85;
+  cursor: progress;
+}
+
+/* ---- Loading: a small spinner beside the existing "Sending…" label ---- */
+button[aria-busy="true"]::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 0.9em;
+  height: 0.9em;
+  margin-left: 0.55em;
+  vertical-align: -0.12em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+@keyframes btn-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* ---- Success: every add-to-cart control confirms in the same way — a
+   short pop and the success ink — while its label already reads "Added". */
+:is(.shop-card__add, .pdp__add, .pdp__sticky-add, .range__add, .report__add).is-added {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #ffffff;
+  animation: btn-pop 0.42s var(--press-ease);
+}
+@keyframes btn-pop {
+  0% { scale: 0.94; }
+  55% { scale: 1.05; }
+  100% { scale: 1; }
+}
+
+/* The cart badge remounts on each change (keyed on the count) and pops. */
+.nav__cart-badge {
+  animation: badge-pop 0.45s var(--press-ease);
+}
+@keyframes badge-pop {
+  0% { scale: 0.4; }
+  60% { scale: 1.25; }
+  100% { scale: 1; }
+}
+
+/* ---- Icons inside controls slide on press, smoothly ---- */
+:is(.btn, .finalcta__btn, .sciband__cta, .hero__cta, .aboutband__cta,
+    .about-page__pill) svg {
+  transition: translate 0.3s var(--ease-out), rotate 0.3s var(--ease-out);
+}
+:is(.btn, .finalcta__btn, .sciband__cta, .hero__cta, .aboutband__cta,
+    .about-page__pill):active svg {
+  translate: 3px 0;
+}
+
+/* ---- Touch targets: no control under 44px on a touch screen ---- */
+@media (pointer: coarse) {
+  :is(.shop-page__chip, .policy-page__switch-link, .range__all, .cats__all,
+      .pdp__back, .cart-line__remove, .cart-page__continue, .finder__back) {
+    min-height: var(--tap-min);
+    display: inline-flex;
+    align-items: center;
+  }
+  .cart-line__qty button,
+  .pdp__qty-btn {
+    min-width: var(--tap-min);
+    min-height: var(--tap-min);
+  }
+}
+
+/* ===========================================================================
+   PDP ADD-TO-CART STAGES (2026-12-23, client reference, phone view).
+   idle → adding: rings pulse over the product, the button reads "Adding…"
+   → added: a green check lands on the product and the button turns a soft
+   green with a tick → idle. The cart is written on the tap; this is feedback.
+   Desktop keeps its existing button and never shows the overlay.
+   =========================================================================== */
+.pdp__stage,
+.pdp__add-tick {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* Buy row: quantity on its own row, then one full-width button. */
+  .pdp__buy {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .pdp__qty {
+    justify-self: start;
+  }
+  .pdp__add {
+    position: relative;
+    width: 100%;
+    min-height: 3.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 12px 24px -16px rgba(109, 22, 34, 0.7);
+  }
+  .pdp__add:hover {
+    transform: none;
+    filter: none;
+  }
+  /* "Added": the reference's soft green, ink text, tick at the right. */
+  .pdp__add.is-added,
+  .pdp__sticky-add.is-added {
+    background: #e3f1e8;
+    border-color: #bfdcc9;
+    color: var(--color-success);
+    box-shadow: none;
+  }
+  .pdp__add-tick {
+    display: block;
+    position: absolute;
+    right: 1.15rem;
+    width: 1.15rem;
+    height: 1.15rem;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    scale: 0.4;
+    transition: opacity 0.25s var(--ease-out), scale 0.35s var(--press-ease);
+  }
+  .pdp__add.is-added .pdp__add-tick {
+    opacity: 1;
+    scale: 1;
+  }
+  /* The global spinner sits beside the label; keep it for "Adding…". */
+
+  /* ---- overlay on the product image ---- */
+  .pdp__stage {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    background: rgba(255, 255, 255, 0);
+    transition: background-color 0.35s var(--ease-out);
+  }
+  .pdp__stage--adding,
+  .pdp__stage--added {
+    background: rgba(255, 255, 255, 0.42);
+  }
+  .pdp__stage-bag {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.5rem;
+    height: 1.5rem;
+    color: #ffffff;
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    z-index: 1;
+  }
+  .pdp__stage-rings,
+  .pdp__stage-done {
+    grid-area: 1 / 1;
+  }
+
+  /* Adding: three rings breathe out from a soft centre. */
+  .pdp__stage-rings {
+    position: relative;
+    width: 7.5rem;
+    height: 7.5rem;
+    opacity: 0;
+    transition: opacity 0.2s var(--ease-out);
+  }
+  .pdp__stage-rings::before {
+    content: "";
+    position: absolute;
+    inset: 32%;
+    border-radius: 50%;
+    background: var(--brand-primary);
+    box-shadow: 0 0 0 6px rgba(139, 30, 45, 0.18);
+  }
+  .pdp__stage-rings span {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2.5px solid rgba(139, 30, 45, 0.7);
+    scale: 0.35;
+    opacity: 0;
+  }
+  .pdp__stage--adding .pdp__stage-rings {
+    opacity: 1;
+  }
+  .pdp__stage--adding .pdp__stage-rings span {
+    animation: pdp-ring 1.05s var(--ease-out) infinite;
+  }
+  .pdp__stage--adding .pdp__stage-rings span:nth-child(2) {
+    animation-delay: 0.18s;
+  }
+  .pdp__stage--adding .pdp__stage-rings span:nth-child(3) {
+    animation-delay: 0.36s;
+  }
+  @keyframes pdp-ring {
+    0% { scale: 0.35; opacity: 0.85; }
+    100% { scale: 1.25; opacity: 0; }
+  }
+
+  /* Added: a green disc pops in and the tick draws itself. */
+  .pdp__stage-done {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    scale: 0.6;
+    transition: opacity 0.25s var(--ease-out), scale 0.45s var(--press-ease);
+  }
+  .pdp__stage--added .pdp__stage-done {
+    opacity: 1;
+    scale: 1;
+  }
+  .pdp__stage-check {
+    display: grid;
+    place-items: center;
+    width: 4.75rem;
+    height: 4.75rem;
+    border-radius: 50%;
+    background: var(--color-success);
+    color: #ffffff;
+    box-shadow: 0 16px 34px -12px rgba(47, 125, 79, 0.7), 0 0 0 10px rgba(47, 125, 79, 0.14);
+  }
+  .pdp__stage-check svg {
+    width: 2.4rem;
+    height: 2.4rem;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+  .pdp__stage--added .pdp__stage-check svg {
+    animation: pdp-tick 0.4s 0.12s var(--ease-out) forwards;
+  }
+  @keyframes pdp-tick {
+    to { stroke-dashoffset: 0; }
+  }
+  .pdp__stage-label {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-fg);
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.9);
+  }
+}
+
+/* Reduced motion: no rings, the check is simply shown. */
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .pdp__stage-check svg {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ===========================================================================
+   MOBILE NAVIGATION DRAWER (.mnav) — rebuilt 2026-12-23 to a premium-app
+   reference. Replaces `.mobnav` (its CSS is left in the file, unused).
+   A left panel over a dimmed page; search with live product suggestions;
+   drill-down sub-panels with a "‹ Shop" back row. Only the 991px-and-down
+   menu button opens it.
+   =========================================================================== */
+
+/* Menu icon: the three lines fold into a cross while the drawer is open. */
+.nav__toggle span,
+.nav__toggle span::before,
+.nav__toggle span::after {
+  transition: rotate 0.35s var(--sheet-ease, var(--ease-out)),
+    top 0.25s var(--ease-out), background-color 0.2s, opacity 0.2s;
+}
+.nav__toggle[aria-expanded="true"] span {
+  background-color: transparent;
+}
+.nav__toggle[aria-expanded="true"] span::before {
+  top: 0;
+  rotate: 45deg;
+}
+.nav__toggle[aria-expanded="true"] span::after {
+  top: 0;
+  rotate: -45deg;
+}
+
+.mnav {
+  --mnav-w: min(88vw, 24rem);
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  visibility: hidden;
+  color: var(--brand-ink);
+  transition: visibility 0s linear 0.5s;
+}
+.mnav.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.mnav__scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(23, 18, 19, 0.45);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+}
+.mnav.is-open .mnav__scrim {
+  opacity: 1;
+}
+
+.mnav__panel {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--mnav-w);
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  box-shadow: 18px 0 50px -20px rgba(23, 18, 19, 0.45);
+  padding-top: var(--safe-top);
+  padding-left: var(--safe-left);
+  translate: -102% 0;
+  transition: translate 0.5s var(--sheet-ease, cubic-bezier(0.32, 0.72, 0, 1));
+  touch-action: pan-y;
+}
+.mnav.is-open .mnav__panel {
+  translate: 0 0;
+}
+
+/* ---- head ---- */
+.mnav__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.6rem 1.25rem;
+}
+.mnav__brand {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+.mnav__brand span {
+  font-size: 0.65rem;
+  letter-spacing: 0.24em;
+  color: var(--brand-primary);
+}
+.mnav__close {
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border-radius: 50%;
+  background: var(--brand-sand);
+  color: var(--brand-ink);
+  transition: rotate 0.35s var(--ease-out), background-color 0.2s;
+}
+.mnav__close svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.mnav.is-open .mnav__close {
+  rotate: 90deg;
+}
+.mnav__close:active {
+  scale: 0.9;
+}
+
+/* ---- search ---- */
+.mnav__search {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.25rem 1.25rem 0.75rem;
+  padding: 0 0.4rem 0 0.9rem;
+  min-height: 2.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-sand);
+  border: 1px solid transparent;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.mnav__search:focus-within {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px var(--brand-primary-soft);
+}
+.mnav__search > svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke-width: 1.7;
+  color: var(--brand-muted);
+}
+.mnav__search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 16px;
+  color: var(--brand-ink);
+  outline: none;
+}
+/* The pill draws the focus ring (:focus-within above); the global input
+   focus style would otherwise draw a second box inside it. */
+.mnav .mnav__search input:is(:focus, :focus-visible) {
+  outline: none;
+  box-shadow: none;
+  border: 0;
+}
+.mnav__search input::-webkit-search-cancel-button {
+  display: none;
+}
+.mnav__search-clear {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--brand-muted);
+}
+.mnav__search-clear svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* ---- body: two views side by side, slid by a class ---- */
+.mnav__body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 1px solid var(--brand-border);
+}
+.mnav__track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  translate: 0 0;
+  transition: translate 0.45s var(--sheet-ease, cubic-bezier(0.32, 0.72, 0, 1));
+}
+.mnav__track.is-sub {
+  translate: -50% 0;
+}
+.mnav__view {
+  width: 50%;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.5rem 1.25rem calc(1.5rem + var(--safe-bottom));
+}
+.mnav__view--search {
+  width: 100%;
+  animation: mnav-fade 0.3s var(--ease-out);
+}
+@keyframes mnav-fade {
+  from { opacity: 0; translate: 0 6px; }
+}
+
+/* ---- level 1 ---- */
+.mnav__list {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+.mnav__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 3.5rem;
+  padding: 0;
+  border-bottom: 1px solid var(--brand-border);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--brand-ink);
+  transition: color 0.2s, padding-left 0.3s var(--ease-out);
+}
+.mnav__item:active {
+  color: var(--brand-primary);
+  padding-left: 0.35rem;
+}
+.mnav__chev {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--brand-muted);
+  transition: translate 0.25s var(--ease-out);
+}
+.mnav__item:active .mnav__chev {
+  translate: 3px 0;
+}
+/* Active page: a burgundy dot before the label. */
+.mnav__item.is-current,
+.mnav__link.is-current,
+.mnav__row.is-current .mnav__row-label,
+.mnav__foot-link.is-current {
+  color: var(--brand-primary);
+}
+.mnav__item.is-current > span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.55rem 0.2em 0;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  vertical-align: middle;
+}
+
+.mnav__label {
+  margin: 1.1rem 0 0.65rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+.mnav__chips {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+}
+.mnav__chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  color: var(--brand-ink);
+  transition: background-color 0.2s, border-color 0.2s, scale 0.15s;
+}
+.mnav__chip:active {
+  scale: 0.96;
+}
+.mnav__chip.is-current {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}
+
+.mnav__foot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 1rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--brand-border);
+}
+.mnav__foot-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: 0.9375rem;
+  color: var(--brand-ink);
+}
+.mnav__foot-link:active {
+  opacity: 0.6;
+}
+
+/* ---- level 2 ---- */
+.mnav__back {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 3rem;
+  margin-bottom: 0.25rem;
+  border-bottom: 1px solid var(--brand-border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+.mnav__back svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  transition: translate 0.25s var(--ease-out);
+}
+.mnav__back:active svg {
+  translate: -3px 0;
+}
+.mnav__rows,
+.mnav__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mnav__row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.75rem;
+  padding: 0.35rem 0;
+  border-radius: 10px;
+  transition: background-color 0.2s;
+}
+.mnav__row:active {
+  background: var(--brand-sand);
+}
+.mnav__row-thumb {
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #e4dace;
+}
+.mnav__row-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mnav__row-text {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.mnav__row-label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+.mnav__row-meta {
+  font-size: 0.8125rem;
+  color: var(--brand-muted);
+}
+.mnav__link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-size: 0.9375rem;
+  color: var(--brand-ink);
+}
+.mnav__link:active {
+  opacity: 0.6;
+}
+.mnav__all {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-h);
+  margin-top: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  transition: scale 0.15s, background-color 0.2s;
+}
+.mnav__all:active {
+  scale: 0.97;
+  background: var(--brand-primary-deep);
+}
+
+/* ---- search results: two-up product tiles ---- */
+.mnav__tiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 0.75rem;
+  margin: 0;
+  padding: 0;
+}
+.mnav__tile {
+  display: grid;
+  gap: 0.3rem;
+  transition: scale 0.15s;
+}
+.mnav__tile:active {
+  scale: 0.97;
+}
+.mnav__tile-media {
+  display: block;
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #e4dace;
+  margin-bottom: 0.2rem;
+}
+.mnav__tile-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.mnav__tile-name {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+.mnav__tile-price {
+  font-size: 0.8125rem;
+  color: var(--brand-muted);
+}
+
+/* Focus rings inside the panel stay visible on the white ground. */
+.mnav :focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mnav__panel,
+  .mnav__track {
+    transition: none;
+  }
+}
+
+/* =============================================================================
+   OVERLAYS — shared system (2026-12-23, requested)
+   Every modal, sheet, drawer and popup on one scale (`--z-*` in index.css),
+   one scrim (`--scrim`), one curve (`--ease-sheet`) and one scroll lock
+   (lib/scrollLock.ts). New surfaces use <Sheet> (components/Sheet.tsx); the
+   older modals keep their markup and gain exit animations via `.is-leaving`
+   (hooks/usePresence.ts).
+   ========================================================================== */
+
+/* ---- scroll lock: the root, not just <body>. With Lenis stopped this is
+   enough on Android and desktop; iOS rubber-banding is cancelled in JS. ---- */
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* A scroll inside an overlay must not chain out to the page when it hits its
+   end — iOS 16+ and every Android browser honour this. */
+.sheet__body,
+.cart__panel,
+.cart__items,
+.mnav__view,
+.lab-sheet,
+.lab-sheet__paper,
+.cert-modal,
+.cert-modal__panel,
+.order-modal,
+.partner__card {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ---- stacking: everything reads the one scale ---- */
+.mnav { z-index: var(--z-drawer); }
+.cart { z-index: var(--z-cart); }
+.partner,
+.cert-modal,
+.order-modal { z-index: var(--z-modal); }
+.lab-sheet { z-index: var(--z-sheet); }
+
+/* ---- one scrim colour across the older overlays too ---- */
+.cart__overlay,
+.mnav__scrim {
+  background: var(--scrim);
+}
+
+/* Close controls: 44px targets everywhere, including the cart's bare "×". */
+.cart__close,
+.sheet__close {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+}
+
+/* ---- exits for the older modals (they only ever animated in) ---- */
+@keyframes overlay-out {
+  to { opacity: 0; }
+}
+@keyframes panel-out {
+  to { opacity: 0; transform: translateY(14px) scale(0.98); }
+}
+@keyframes sheet-down {
+  to { transform: translateY(100%); }
+}
+.lab-sheet.is-leaving,
+.cert-modal.is-leaving,
+.partner.is-leaving {
+  pointer-events: none;
+}
+.lab-sheet.is-leaving,
+.cert-modal.is-leaving,
+.partner.is-leaving .partner__backdrop {
+  animation: overlay-out 0.28s ease-in both;
+}
+.lab-sheet.is-leaving .lab-sheet__paper,
+.cert-modal.is-leaving .cert-modal__panel,
+.partner.is-leaving .partner__card {
+  animation: panel-out 0.28s ease-in both;
+}
+@media (max-width: 767px) {
+  .lab-sheet.is-leaving .lab-sheet__paper,
+  .cert-modal.is-leaving .cert-modal__panel,
+  .partner.is-leaving .partner__card {
+    animation: sheet-down 0.3s cubic-bezier(0.4, 0, 1, 1) both;
+  }
+}
+
+/* =============================================================================
+   <Sheet> — bottom sheet / dialog / viewer
+   ========================================================================== */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sheet);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, var(--safe-top)) max(1rem, var(--safe-right)) max(1rem, var(--safe-bottom))
+    max(1rem, var(--safe-left));
+}
+.sheet--dialog { z-index: var(--z-dialog); }
+
+.sheet__scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--scrim);
+  opacity: 0;
+  transition: opacity 0.32s ease;
+  /* The scrim is a tap target, never a scroll surface. */
+  touch-action: none;
+}
+.sheet.is-shown .sheet__scrim { opacity: 1; }
+
+.sheet__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 34rem);
+  max-height: min(48rem, calc(100svh - 2rem));
+  background: #fff;
+  color: var(--brand-ink);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 30px 80px -30px rgba(23, 18, 19, 0.5);
+  opacity: 0;
+  transform: translateY(16px) scale(0.98);
+  transition:
+    opacity 0.28s ease,
+    transform 0.36s var(--ease-sheet),
+    translate 0.36s var(--ease-sheet);
+  outline: none;
+  /* Own layer, so iOS composites the slide instead of repainting it. */
+  will-change: transform;
+}
+.sheet.is-shown .sheet__panel {
+  opacity: 1;
+  transform: none;
+}
+/* While a finger drags the sheet, it follows with no easing lag. */
+.sheet.is-dragging .sheet__panel { transition: none; }
+
+.sheet__grab {
+  flex: none;
+  padding: 1.25rem 1.25rem 0.75rem 1.5rem;
+}
+.sheet__handle { display: none; }
+.sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sheet__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.sheet__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--brand-sand);
+  color: var(--brand-ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease, rotate 0.3s var(--ease-out), scale 0.15s ease;
+}
+.sheet__close svg { width: 1.1rem; height: 1.1rem; }
+.sheet__close:hover { background: var(--brand-border); rotate: 90deg; }
+.sheet__close:active { scale: 0.92; }
+.sheet__close:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+.sheet__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0.25rem 1.5rem 1.5rem;
+}
+.sheet__foot {
+  flex: none;
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem calc(1rem + var(--safe-bottom));
+  border-top: 1px solid var(--brand-border);
+}
+.sheet__btn {
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--btn-h);
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font: 600 0.95rem/1 var(--font-body);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, scale 0.15s ease;
+}
+.sheet__btn:active { scale: 0.97; }
+.sheet__btn:focus-visible { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+.sheet__btn--primary { background: var(--brand-primary); color: var(--color-on-accent); }
+.sheet__btn--primary:hover { background: var(--brand-primary-deep); }
+.sheet__btn--ghost { background: #fff; color: var(--brand-ink); border-color: var(--brand-border); }
+.sheet__btn--ghost:hover { border-color: var(--brand-ink); }
+.sheet__btn--danger { background: var(--color-danger); color: #fff; }
+.sheet__btn--danger:hover { background: #9e1f2f; }
+
+.sheet__message {
+  margin: 0;
+  color: var(--brand-muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* ---- dialog: compact, centred at every width ---- */
+.sheet--dialog .sheet__panel { width: min(100%, 25rem); }
+.sheet--dialog .sheet__foot { border-top: 0; padding-top: 0.5rem; }
+.sheet--dialog .sheet__title { font-size: 1.25rem; }
+
+/* ---- phones: the sheet variant docks to the bottom edge ---- */
+@media (max-width: 767px) {
+  .sheet--sheet {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .sheet--sheet .sheet__panel {
+    width: 100%;
+    max-height: calc(100svh - max(2.5rem, var(--safe-top) + 1rem));
+    border-radius: 1.5rem 1.5rem 0 0;
+    opacity: 1;
+    transform: translateY(100%);
+    transition:
+      transform 0.42s var(--ease-sheet),
+      translate 0.3s var(--ease-sheet);
+    box-shadow: 0 -20px 60px -30px rgba(23, 18, 19, 0.5);
+  }
+  .sheet--sheet.is-shown .sheet__panel { transform: none; }
+  /* The whole head strip is the drag area; the handle just shows it. */
+  .sheet--sheet .sheet__grab {
+    padding: 0.6rem 1.25rem 0.5rem;
+    touch-action: none;
+    cursor: grab;
+  }
+  .sheet--sheet .sheet__handle {
+    display: block;
+    width: 2.5rem;
+    height: 0.3rem;
+    margin: 0 auto 0.6rem;
+    border-radius: 999px;
+    background: var(--brand-border);
+  }
+  .sheet--sheet .sheet__body { padding: 0.25rem 1.25rem 1.25rem; }
+  .sheet--sheet .sheet__foot { padding: 0.85rem 1.25rem calc(0.85rem + var(--safe-bottom)); }
+  .sheet__title { font-size: 1.15rem; }
+  /* Phone confirmations: still centred, but the buttons stack full width so
+     the destructive one cannot be hit by a thumb aiming for Cancel. */
+  .sheet--dialog .sheet__foot { flex-direction: column-reverse; }
+}
+
+/* ---- viewer: full screen, dark ground ---- */
+.sheet--viewer { padding: 0; }
+.sheet--viewer .sheet__scrim { background: rgba(14, 11, 12, 0.94); }
+.sheet--viewer .sheet__panel {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  color: #fff;
+  transform: scale(0.96);
+}
+.sheet--viewer .sheet__grab {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: max(1rem, var(--safe-top)) max(1rem, var(--safe-right)) 0 0;
+}
+.sheet--viewer .sheet__close {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.sheet--viewer .sheet__close:hover { background: rgba(255, 255, 255, 0.24); }
+.sheet--viewer .sheet__body { padding: 0; overflow: hidden; height: 100%; }
+
+.viewer {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: max(4.5rem, var(--safe-top) + 3.5rem) max(1rem, var(--safe-right))
+    max(4rem, var(--safe-bottom) + 3rem) max(1rem, var(--safe-left));
+  /* Pinch-zoom stays native; horizontal swipes are read in JS. */
+  touch-action: pan-y pinch-zoom;
+}
+.viewer__img {
+  max-width: min(100%, 60rem);
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: var(--radius-lg);
+  animation: viewer-in 0.35s var(--ease-out) both;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@keyframes viewer-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+.viewer__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, scale 0.15s ease;
+}
+.viewer__nav svg { width: 1.25rem; height: 1.25rem; }
+.viewer__nav:hover { background: rgba(255, 255, 255, 0.26); }
+.viewer__nav:active { scale: 0.92; }
+.viewer__nav--prev { left: max(1rem, var(--safe-left)); }
+.viewer__nav--next { right: max(1rem, var(--safe-right)); }
+.viewer__dots {
+  position: absolute;
+  left: 50%;
+  bottom: max(1.5rem, var(--safe-bottom) + 0.75rem);
+  translate: -50% 0;
+  display: flex;
+  gap: 0.45rem;
+}
+.viewer__dots span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: background-color 0.2s ease, width 0.25s var(--ease-out);
+}
+.viewer__dots span.is-active { width: 1.3rem; border-radius: 999px; background: #fff; }
+@media (max-width: 767px) {
+  /* Swipe is the control on a phone; the arrows would sit on the image. */
+  .viewer__nav { display: none; }
+}
+
+/* PDP: the expand control over the gallery */
+.pdp__media-inner { cursor: zoom-in; }
+.pdp__zoom {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--brand-border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--brand-ink);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, scale 0.15s ease;
+}
+.pdp__zoom svg { width: 1.1rem; height: 1.1rem; }
+.pdp__zoom:hover { background: #fff; }
+.pdp__zoom:active { scale: 0.92; }
+
+/* =============================================================================
+   Shop: filter & sort sheet, quick view
+   ========================================================================== */
+.shop-page__filter-btn { display: none; }
+@media (max-width: 767px) {
+  /* The select folds into the sheet; search keeps its row. */
+  .shop-page__sort { display: none; }
+  .shop-page__filter-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: var(--tap-min);
+    padding: 0 1rem;
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-pill);
+    background: #fff;
+    color: var(--brand-ink);
+    font: 600 0.9rem/1 var(--font-body);
+    cursor: pointer;
+  }
+  .shop-page__filter-btn svg { width: 1.1rem; height: 1.1rem; }
+  .shop-page__filter-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    border-radius: 999px;
+    background: var(--brand-primary);
+    color: #fff;
+    font-size: 0.72rem;
+  }
+}
+
+.filters__group {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.filters__legend {
+  padding: 0 0 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-muted);
+}
+.filters__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0 2.5rem 0 0;
+  border-bottom: 1px solid var(--brand-border);
+  color: var(--brand-ink);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease, opacity 0.15s ease;
+}
+.filters__option:active { opacity: 0.6; }
+.filters__option.is-active { color: var(--brand-primary); font-weight: 600; }
+.filters__meta { margin-left: auto; color: var(--brand-muted); font-size: 0.75rem; font-weight: 400; }
+.filters__tick {
+  position: absolute;
+  right: 0.25rem;
+  top: 50%;
+  width: 1.25rem;
+  height: 1.25rem;
+  translate: 0 -50%;
+  border: 1.5px solid var(--brand-border);
+  border-radius: 50%;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.filters__option.is-active .filters__tick {
+  border-color: var(--brand-primary);
+  background: var(--brand-primary)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E")
+    center / 70% no-repeat;
+}
+.filters__option:has(input:focus-visible) { outline: 2px solid var(--brand-primary); outline-offset: 2px; }
+
+/* Quick view trigger on each shop card */
+.shop-card { position: relative; }
+.shop-card__quick {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.5rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--brand-ink);
+  font: 600 0.8rem/1 var(--font-body);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  translate: 0 -4px;
+  transition: opacity 0.25s ease, translate 0.25s var(--ease-out), background-color 0.2s ease, scale 0.15s ease;
+}
+.shop-card__quick svg { width: 1.05rem; height: 1.05rem; }
+.shop-card:hover .shop-card__quick,
+.shop-card__quick:focus-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.shop-card__quick:hover { background: #fff; }
+.shop-card__quick:active { scale: 0.94; }
+/* Touch has no hover: the control stands, as an icon only. */
+@media (hover: none) {
+  .shop-card__quick { opacity: 1; translate: 0 0; width: 2.5rem; padding: 0; justify-content: center; }
+  .shop-card__quick-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+.quick__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+.quick__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: #e4dace;
+}
+.quick__media img { width: 100%; height: 100%; object-fit: cover; }
+.quick__purity {
+  position: absolute;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-primary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.quick__sector { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand-muted); }
+.quick__name {
+  margin: 0.35rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.quick__price { margin: 0 0 0.75rem; font-size: 1.2rem; font-weight: 600; color: var(--brand-primary); }
+.quick__summary { margin: 0 0 1rem; color: var(--brand-muted); font-size: 0.95rem; line-height: 1.55; }
+.quick__specs { margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.quick__specs div { padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: var(--brand-sand); }
+.quick__specs dt { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand-muted); }
+.quick__specs dd { margin: 0.15rem 0 0; font-size: 0.88rem; font-weight: 600; }
+.quick__note { margin: 0 0 0.75rem; font-size: 0.78rem; line-height: 1.5; color: var(--brand-muted); }
+.quick__more { color: var(--brand-primary); font-weight: 600; font-size: 0.92rem; }
+.quick__more:hover { color: var(--brand-primary-deep); }
+.quick__qty {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--radius-pill);
+}
+.quick__qty button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 0;
+  background: none;
+  font-size: 1.15rem;
+  color: var(--brand-ink);
+  cursor: pointer;
+}
+.quick__qty button:disabled { opacity: 0.35; cursor: not-allowed; }
+.quick__qty span { min-width: 1.5rem; text-align: center; font-weight: 600; }
+.quick__add { flex: 1 1 auto; }
+@media (min-width: 768px) {
+  .sheet.quick .sheet__panel { width: min(100%, 56rem); }
+  .quick__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  /* Square frame, 4:3 packshot: contain on the packshot's own beige, so
+     the pen is never cropped off the side. */
+  .quick__media { aspect-ratio: 1 / 1; }
+  .quick__media img { object-fit: contain; }
+}
+
+/* =============================================================================
+   Toasts — form and cart feedback
+   ========================================================================== */
+.toasts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + var(--safe-bottom));
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: min(calc(100% - 2rem), 26rem);
+  translate: -50% 0;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  border-radius: 1rem;
+  background: #1d1819;
+  color: #fff;
+  box-shadow: 0 18px 40px -18px rgba(23, 18, 19, 0.6);
+  pointer-events: auto;
+  animation: toast-in 0.38s var(--ease-sheet) both;
+}
+.toast.is-leaving { animation: toast-out 0.26s ease-in both; }
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateY(10px) scale(0.97); }
+}
+.toast__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--color-success);
+}
+.toast--error .toast__icon { background: var(--color-danger); }
+.toast--info .toast__icon { background: var(--brand-primary); }
+.toast__icon svg { width: 0.95rem; height: 0.95rem; }
+.toast__msg { flex: 1 1 auto; min-width: 0; font-size: 0.9rem; line-height: 1.35; }
+.toast__action {
+  flex: none;
+  min-height: 2.5rem;
+  padding: 0 0.85rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font: 600 0.85rem/1 var(--font-body);
+  cursor: pointer;
+}
+.toast__action:hover { background: rgba(255, 255, 255, 0.22); }
+.toast__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+}
+.toast__close svg { width: 1rem; height: 1rem; }
+.toast__close:hover { color: #fff; }
+/* Clear the PDP's fixed buy bar on phones. */
+@media (max-width: 767px) {
+  body:has(.pdp__sticky.is-visible) .toasts { bottom: calc(5.5rem + var(--safe-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet__scrim,
+  .sheet__panel,
+  .sheet--sheet .sheet__panel { transition: opacity 0.15s linear; transform: none; }
+  .toast,
+  .toast.is-leaving,
+  .viewer__img,
+  .lab-sheet.is-leaving,
+  .cert-modal.is-leaving,
+  .lab-sheet.is-leaving .lab-sheet__paper,
+  .cert-modal.is-leaving .cert-modal__panel,
+  .partner.is-leaving .partner__card,
+  .partner.is-leaving .partner__backdrop { animation-duration: 0.01ms; }
+}
+
+/* ===========================================================================
+   PHONE PDP, TIDY PASS (2026-12-24, requested: better mobile view). <=767 only.
+   Three things read as clutter on a phone: two corner tags sitting on the
+   carton beside the counter and the zoom button, a lone stepper with an empty
+   row beside it, and the research-use line drawn as a heavy box directly under
+   the button. Nothing is removed from the page except the two decorative tags;
+   the compliance copy stays in full.
+   =========================================================================== */
+@media (max-width: 767px) {
+  .pdp__media-tag {
+    display: none;
+  }
+  .pdp__thumbs {
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.15rem;
+  }
+  .pdp__thumb {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 12px;
+  }
+
+  .pdp__heading {
+    gap: 0.4rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--brand-border);
+  }
+  .pdp__price {
+    margin-top: 0.15rem;
+  }
+
+  /* Label left, stepper right, button across: the stepper no longer strands
+     half a row. The label is decorative; the group carries its own name. */
+  .pdp__buy {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.85rem 0.75rem;
+  }
+  .pdp__buy::before {
+    content: "Quantity";
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-fg);
+  }
+  .pdp__qty {
+    justify-self: end;
+  }
+  .pdp__add {
+    grid-column: 1 / -1;
+    min-height: 3.5rem;
+  }
+
+  /* Fine print with an accent rule, not a second card under the button. */
+  .pdp__details > .pdp__disclaimer:not(.pdp__disclaimer--buy) {
+    padding: 0.1rem 0 0.1rem 0.75rem;
+    border: 0;
+    border-left: 2px solid var(--color-accent);
+    border-radius: 0;
+    background: none;
+    font-size: 0.75rem;
+    line-height: 1.55;
+    color: var(--color-fg-muted);
+  }
+}
+
+/* ===========================================================================
+   FOOTER GAP PASS (2026-12-24, requested: responsive at every size, no empty
+   space). The four link columns are uneven (5 / 5 / 7 / 3 links), and two
+   layouts left holes because of it:
+   - 768-1100: three tracks, so the brand block sat alone in row one's first
+     cell and "Client care" dropped under it, leaving the third cell of row two
+     empty. The brand block now spans both rows and the four columns sit 2 x 2
+     beside it.
+   - <=767: "Follow" (3 links) sat beside "Client care" (7), with ~150px of
+     sand under it. Client care now runs full width with its links in two
+     columns, and Follow is a full-width row of chips under it.
+   =========================================================================== */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .footer__top {
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr));
+    gap: 2.25rem 2rem;
+  }
+  .footer__brand-block {
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer__top {
+    gap: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .footer__col:nth-of-type(n + 4) {
+    grid-column: 1 / -1;
+  }
+  /* Client care: same 2-up rhythm as the Shop / Laboratory pair above it. */
+  .footer__col:nth-of-type(4) .footer__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+  /* Follow: three short links, so a row of chips rather than a stranded list. */
+  .footer__socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .footer__socials a {
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--brand-border);
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+  .footer__socials a:hover {
+    transform: none;
+  }
+}
+
+/* Same pass, >=768: two things that only added height. The subscribe field and
+   its button wrapped onto two rows in the narrow brand column (the field's
+   12rem basis plus the button never fit), and the watermark ran to 14rem,
+   ~230px of outline under the disclaimer. Field + button share one row, and
+   the mark is capped lower so the footer ends sooner. */
+/* One row only from 1280 up: below that the brand column is too narrow and the
+   field shrank to ~110px, cutting its own placeholder. */
+@media (min-width: 1280px) {
+  .footer__subscribe-row {
+    flex-wrap: nowrap;
+  }
+  .footer__subscribe-input {
+    flex: 1 1 0;
+  }
+  .footer__subscribe-btn {
+    padding-inline: 1.1rem;
+  }
+}
+@media (min-width: 768px) {
+  .footer__big {
+    font-size: clamp(4rem, 11vw, 9rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
+/* ===========================================================================
+   PHONE SHOP CARD (2026-12-24, requested: card not looking good on mobile).
+   <=767. The 4:3 tile left no room round the carton, so the burgundy "Lab
+   verified" slab and the 40px quick-view disc both sat on the printed pack,
+   and a full-width button under the price made each card a tall block.
+   Now: a square tile with the whole packshot contained (clear strips above and
+   below the pack, where the two controls live), the badge as a quiet white
+   chip, a smaller quick-view disc with its hit area kept at 44px, and price +
+   a compact Add pill on one row.
+   =========================================================================== */
+@media (max-width: 767px) {
+  .shop-page__grid {
+    gap: 0.85rem 0.7rem;
+  }
+  .shop-card {
+    border: 1px solid var(--brand-border);
+    border-radius: 16px;
+    background: #ffffff;
+    overflow: hidden;
+  }
+  .shop-card__media {
+    aspect-ratio: 1 / 1;
+  }
+  .shop-card__media img {
+    object-fit: contain;
+  }
+  .shop-card__badge {
+    top: 0.5rem;
+    left: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--brand-primary);
+    font-size: 0.5rem;
+    /* Tight tracking: at 320 the card is ~135px and the chip has to clear the
+       quick-view disc beside it. */
+    letter-spacing: 0.04em;
+  }
+  .shop-card__badge::before {
+    content: "";
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: var(--brand-primary);
+  }
+  .shop-card__quick {
+    top: 0.4rem;
+    right: 0.4rem;
+    width: 1.9rem;
+    height: 1.9rem;
+    padding: 0;
+    justify-content: center;
+    opacity: 1;
+    translate: 0 0;
+  }
+  .shop-card__quick svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  /* The disc is 30px; the target stays 44. */
+  .shop-card__quick::after {
+    content: "";
+    position: absolute;
+    inset: -0.45rem;
+  }
+  .shop-card__quick-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .shop-card__body {
+    padding: 0.7rem 0.75rem 0.8rem;
+    gap: 0.25rem;
+  }
+  .shop-card__name {
+    font-size: 0.975rem;
+    line-height: 1.1;
+    min-height: 2.2em; /* two lines reserved, so the rows line up across a pair */
+  }
+  .shop-card__row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-top: 0.5rem;
+  }
+  .shop-card__price {
+    font-size: 1.1rem;
+  }
+  .shop-card__add {
+    flex: 0 0 auto;
+    min-height: 2.25rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .shop-card__add-rest {
+    display: none;
+  }
+}
+
+/* ===========================================================================
+   HOME, IN-BETWEEN WIDTHS (2026-12-24, requested: no breakage on any device,
+   tablets and foldables included). A 21-viewport per-element sweep found no
+   overflow anywhere; what was wrong was layout at the widths between the
+   phone pass (<=480 in practice) and the desktop design (>=1200):
+
+   481-767  large phones, folded-open foldables, small tablets. These take the
+            phone rules, whose rail cards are sized as a share of a ~390px
+            screen: a 70% category tile was 520px wide and 650px tall at 744.
+   768-991  tablets. The contact band kept its desktop `min-height: 100svh`
+            with its photo columns hidden, leaving ~200px of empty ground.
+   992-1199 small laptops and landscape tablets, on the desktop grid at its
+            tightest: the contact email ran under both photo columns, the
+            why-us labels wrapped while a spacer track sat empty beside them,
+            and the about paragraph was 13px in a 237px column.
+   =========================================================================== */
+@media (min-width: 481px) and (max-width: 767px) {
+  /* Rails: more, smaller cards rather than one oversized card and a sliver. */
+  .cats__grid {
+    grid-auto-columns: 40%;
+  }
+  .range__rail {
+    grid-auto-columns: 46%;
+  }
+  .sciband__chips {
+    grid-auto-columns: 44%;
+  }
+  .bench__benefits {
+    grid-auto-columns: 46%;
+  }
+  /* A full-width pill is a phone control; here it read as a burgundy bar. */
+  .aboutband__cta {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .contact {
+    min-height: 0;
+    padding-block: clamp(4rem, 9vw, 6rem);
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+  /* 10.1 x the font size is the address's width; 5vw keeps it inside the
+     centre column with both 12rem photo columns standing. */
+  .contact__email {
+    font-size: 5vw;
+  }
+  /* The list takes its extra width out of the empty spacer track, as the
+     2026-10-19 bump did, so all four labels hold one line again. */
+  .whychoose__front {
+    grid-template-columns: 22% minmax(0, 1fr) auto minmax(0, 31%);
+  }
+  .aboutband__row {
+    grid-template-columns: 0.4fr 0.6fr;
+  }
+  .aboutband__text {
+    font-size: 0.875rem;
+  }
+}
+
+/* ===========================================================================
+   HERO ON A PORTRAIT TABLET (2026-12-24, reported on iPad Pro 13, 1032x1376).
+   At >=992 the hero is the desktop split, whose height tracks the SCREEN
+   (90svh, capped 56rem) while the figure's size tracks the CARD'S WIDTH. On a
+   portrait tablet the screen is tall and the right card narrow, so the card
+   stood ~840px tall around a ~390px figure: half of it was empty wall with the
+   wordmark stranded far above her. Portrait only, so landscape tablets and
+   laptops keep the desktop band untouched:
+   - the band's height follows the width instead of the screen height;
+   - the photo card takes a larger share (the 60% panel split at <=1199 was set
+     for landscape);
+   - she is let slightly past the card's sides, which her arms clear.
+   =========================================================================== */
+@media (min-width: 992px) and (orientation: portrait) {
+  .hero {
+    --hero-split: 56%;
+    min-height: clamp(36rem, 60vw, 44rem);
+  }
+  .hero__model {
+    --hero-figure: 112%;
+  }
+  .hero__wordmark {
+    top: 8%;
+  }
+}
+
+/* ===========================================================================
+   HERO ON A SMALL PORTRAIT TABLET (2026-12-24, reported on iPad Mini,
+   768x1024). The <=991 rule stacks the hero: a short, wide photo strip with
+   the figure small in the middle of it, then the full burgundy panel under it
+   - two screens of hero before any product. From 768 up there is room for the
+   desktop composition, so the two cards sit side by side as they do on the
+   iPad Pro. The bar stays on the white page above them (the <=991 top
+   padding), and the phone layout below 768 is untouched.
+   =========================================================================== */
+@media (min-width: 768px) and (max-width: 991px) and (orientation: portrait) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    min-height: clamp(30rem, 66vw, 40rem);
+  }
+  .hero__visual {
+    order: 0;
+    height: auto;
+  }
+  .hero__model {
+    --hero-figure: 112%;
+    max-height: 100%;
+  }
+  /* Back to the desktop seat: top of the card, off-centre, clear of her. */
+  .hero__wordmark {
+    top: 7%;
+    bottom: auto;
+    left: 36%;
+    font-size: clamp(4.5rem, 12vw, 7rem);
+  }
+  .hero__panel {
+    padding: clamp(2rem, 4.5vw, 3rem) 1.25rem clamp(1.5rem, 3.5vw, 2.25rem)
+      calc(var(--gutter) + var(--nav-pad-x));
+  }
+  /* The longest line is ~7.2em wide; 5.4vw keeps it inside the narrower
+     panel on one line, which the per-line mask depends on. */
+  .hero__title {
+    font-size: 5.4vw;
+  }
+  /* Proof and the three packshots do not fit one row in this panel. */
+  .hero__foot {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .hero__shelf {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* Contact band hidden on every phone and tablet width (2026-12-24, requested).
+   It was already off at <=767; below 992 its photo columns are hidden too, so
+   it was a heading, the email and a link row on an empty field. Desktop
+   (>=992) keeps the band with its photos and the disc wipe. `#contact` has no
+   target below 992 - the drawer already falls back to the footer for that. */
+@media (max-width: 991px) {
+  .contact {
+    display: none;
+  }
+}
+
+/* Footer disclaimer as a tinted note at every width (2026-12-24, requested:
+   give it a background). Phones already had this from the 12-18 footer pass;
+   tablet and desktop drew it as bare text under a hairline. The box replaces
+   that rule, so `border-top` goes, and the old `padding-right` measure with
+   it - a filled box has to pad evenly or the tint runs wide of the text. */
+@media (min-width: 768px) {
+  .footer__disclaimer {
+    margin-top: 1.5rem;
+    padding: 1rem 1.25rem;
+    border-top: 0;
+    border-radius: var(--radius-md);
+    background: rgba(139, 30, 45, 0.06);
+    color: var(--color-fg);
+  }
+}
+
+/* ===========================================================================
+   FOOTER ON THE BRAND COLOUR (2026-12-24, requested: brand colour as the
+   footer background). The fill is `--brand-primary`, so everything that read
+   as ink on sand has to knock out. That is done by re-pointing the tokens the
+   footer's rules already read, rather than rewriting each rule - the device
+   the header uses. The 12-01 note said not to bring a local palette back; that
+   was about a re-point that restated the page's own values. This one exists
+   because the ground genuinely differs from the page.
+   - `--color-accent` becomes white and `--color-on-accent` burgundy, so the
+     Subscribe button is a white pill with burgundy type.
+   - Link hover cannot be the accent (it is already white), so it dims.
+   - Fields stay white, so their text is pinned to ink.
+   - <=767 the brand block is a white card: the tokens are pointed back to
+     the page's values inside it.
+   The contact band's disc is still sand; the join is now a plain colour
+   change between two bands, not a seam to hide.
+   =========================================================================== */
+.footer {
+  --color-fg: #ffffff;
+  --color-fg-dim: rgba(255, 255, 255, 0.8);
+  --color-fg-muted: rgba(255, 255, 255, 0.62);
+  --color-outline: rgba(255, 255, 255, 0.22);
+  --brand-border: rgba(255, 255, 255, 0.22);
+  --color-accent: #ffffff;
+  --color-on-accent: var(--brand-primary);
+  background: var(--brand-primary);
+  border-top: 0;
+  color: #ffffff;
+}
+.footer input,
+.footer textarea {
+  color: var(--brand-ink);
+}
+.footer input::placeholder {
+  color: var(--brand-muted);
+}
+.footer__brand-primary,
+.footer__brand-accent {
+  color: #ffffff;
+}
+.footer__links a:hover,
+.footer__socials a:hover,
+.footer__contacts a:hover {
+  color: #ffffff;
+  opacity: 0.7;
+}
+.footer__col-title {
+  color: rgba(255, 255, 255, 0.7);
+}
+.footer .footer__disclaimer {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+.footer__big {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (max-width: 767px) {
+  /* The white card: back to the page's own ink and hairlines. */
+  .footer__brand-block {
+    --color-fg: var(--brand-ink);
+    --color-fg-dim: #4a4746;
+    --color-fg-muted: var(--brand-muted);
+    --color-outline: #ddd6d3;
+    --brand-border: #e8e2e0;
+    --color-accent: var(--brand-primary);
+    --color-on-accent: #ffffff;
+    color: var(--brand-ink);
+  }
+  .footer__brand-block .footer__brand-primary {
+    color: var(--brand-ink);
+  }
+  .footer__brand-block .footer__brand-accent,
+  .footer__brand-block .footer__col-title {
+    color: var(--brand-primary);
+  }
+  .footer__contacts a:hover {
+    color: var(--brand-primary);
+  }
+  /* Follow chips are white pills, so their label is burgundy. */
+  .footer__socials a,
+  .footer__socials a:hover {
+    border-color: transparent;
+    color: var(--brand-primary);
+  }
+}
+
+/* ===========================================================================
+   ROUTE TRANSITIONS (2026-12-24). The browser cross-fade started by
+   `commitRoute` in `lib/viewTransition.ts`. Old and new page are snapshots
+   faded against each other, so there is no blank frame between routes.
+   - Equal durations on both halves, and the UA's `plus-lighter` blend is left
+     alone: together they keep the summed opacity at 1, which is what stops a
+     burgundy band dipping towards the white page mid-fade.
+   - The new page also rises 10px. The header and the announcement strip are
+     named separately so they hold still instead of rising with it.
+   - Under reduced motion the transition is never started in JS; the block
+     below is the belt to that brace.
+   =========================================================================== */
+.nav__shell {
+  view-transition-name: site-nav;
+}
+.announce {
+  view-transition-name: site-announce;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.34s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+::view-transition-old(root) {
+  animation-name: route-fade-out;
+}
+::view-transition-new(root) {
+  animation-name: route-fade-in, route-rise;
+}
+::view-transition-group(site-nav),
+::view-transition-group(site-announce) {
+  animation-duration: 0.34s;
+}
+
+@keyframes route-fade-out {
+  to { opacity: 0; }
+}
+@keyframes route-fade-in {
+  from { opacity: 0; }
+}
+@keyframes route-rise {
+  from { transform: translateY(10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

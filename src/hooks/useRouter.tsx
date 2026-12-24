@@ -4,12 +4,24 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { policies, type PolicySlug } from "../data/policies";
 import { isResearchAreaId, type ResearchVisualKey } from "../data/research";
 import { isScienceSection, type ScienceSection } from "../data/science";
+import {
+  claimNewEntry,
+  commitRoute,
+  initScrollMemory,
+  rememberScroll,
+  resolveEntry,
+  viewKey,
+} from "../lib/viewTransition";
+
+const scrollToY = (top: number) =>
+  window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
 
 export type View =
   | { name: "home" }
@@ -71,10 +83,27 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       : parse(window.location.hash),
   );
 
+  /* The page currently on screen, as `viewKey` names it. A hash change that
+     keeps this key (a shop filter, a Science section, a home anchor) swaps
+     state without replaying the page transition. */
+  const pageKey = useRef(viewKey(view));
+
   useEffect(() => {
+    initScrollMemory();
     const onHashChange = () => {
-      setView(parse(window.location.hash));
-      window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+      // Before anything moves: this is still the outgoing entry's position.
+      rememberScroll();
+      const next = parse(window.location.hash);
+      // A number on Back / Forward (restore it), null on a fresh navigation.
+      const restore = resolveEntry();
+      const key = viewKey(next);
+      const changedPage = key !== pageKey.current;
+      pageKey.current = key;
+      commitRoute(
+        changedPage,
+        () => setView(next),
+        () => scrollToY(restore ?? 0),
+      );
     };
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
@@ -127,13 +156,19 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     }
     if (hash === "") {
       if (window.location.hash) {
+        rememberScroll();
         history.pushState(
-          null,
+          claimNewEntry(),
           "",
           window.location.pathname + window.location.search,
         );
-        setView({ name: "home" });
-        window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+        const changedPage = pageKey.current !== "home";
+        pageKey.current = "home";
+        commitRoute(
+          changedPage,
+          () => setView({ name: "home" }),
+          () => scrollToY(0),
+        );
       }
     } else {
       window.location.hash = hash.slice(1);

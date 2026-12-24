@@ -88,6 +88,31 @@ Custom **hash router** in `src/hooks/useRouter.tsx`. A `View` union type is pars
 **Adding a route** means editing three places: the `View` union, `parse()`, and `navigate()` in
 `useRouter.tsx`, then the view switch in `App.tsx`.
 
+**Route transitions + scroll restoration (2026-12-24, requested)** — `src/lib/viewTransition.ts`,
+called from `useRouter.tsx`; CSS in the "ROUTE TRANSITIONS" block at the end of `portfolio.css`.
+The brief was written for Next.js + Framer Motion; this is a Vite hash-router SPA on GSAP, so it
+was built on the browser's **View Transitions API** with no new dependency.
+- `commitRoute()` wraps the router's `setView` in `document.startViewTransition` + `flushSync`:
+  the old page cross-fades into the new one (0.34s, new page rises 10px; `.nav__shell` and
+  `.announce` carry their own `view-transition-name` so they hold still). Where the API is
+  missing, the enter-only GSAP rise in `App.tsx` runs instead — it checks
+  `isViewTransitioning()` so the two never stack.
+- **Only a change of page transitions** (`viewKey`: name + product id / policy slug). A shop
+  filter, a Science `?s=` or a home anchor is the same page; the old `[view]` effect replayed
+  the fade on all of those.
+- **Back / Forward restore the scroll; a fresh navigation starts at the top.** Each history
+  entry gets a `routeKey` in `history.state`; the position is saved under the outgoing key on
+  `hashchange` and restored for an entry that already has one. In-memory, so a reload starts
+  at the top.
+- **⚠ `history.scrollRestoration = "manual"` must be set through
+  `ScrollTrigger.clearScrollMemory("manual")`.** ScrollTrigger flips the property during every
+  refresh and puts back the mode it remembers ("auto"), which silently undid a plain
+  assignment — the browser then restored the scroll before `hashchange` and every Back landed
+  one entry out.
+- Reduced motion: the transition is never started. Verified: all 11 routes hard-load, a 10-step
+  forward/back/forward walk restores every position, rapid triple navigation lands correctly,
+  0 page errors, ESLint still 9.
+
 The home view stays mounted and is hidden via `hidden`/`aria-hidden` when another view is active —
 this keeps GSAP ScrollTrigger pins from firing. `body.is-product-view` is toggled alongside it.
 
@@ -305,6 +330,25 @@ every other route (Shop, Science, About, PDP, cart/checkout/account). Two conseq
 ### Breakpoints
 Primary: **991px** (desktop→mobile nav), **767px**, **480px**. Secondary: 1199, 640, 374.
 Always `max-width` (desktop-first). Reuse these — don't invent new ones.
+
+### Mobile foundation (2026-12-23, requested)
+Token + utility layer in `index.css`. **Every desktop value equals what already rendered**, so
+it moved nothing above 767px; phone values override in the ≤767 / ≤480 `:root` blocks.
+- Tokens: `--space-1…16` (4px base), `--page-x` (the shared page-line calc — new rules read
+  this instead of restating it), `--stack-gap`, `--head-gap`, `--fs-2xs…md` + `--fs-lead`,
+  `--tap-min` 44px, `--btn-h`/`--btn-h-sm`/`--btn-pad-x`, `--radius-xl`/`-pill`/`-card`,
+  `--safe-top/right/bottom/left`.
+- Opt-in utilities (nothing carries them yet): `.page-x`, `.bleed-x`, `.stack`, `.cluster`,
+  `.grid-auto` (`--grid-min`, `--grid-gap`), `.rail-mobile` (`--rail-card`),
+  `.ratio-square/-portrait/-landscape/-wide`, `.tap`, `.safe-bottom`.
+- Global: `viewport-fit=cover` in `index.html` (this is what makes the existing
+  `env(safe-area-inset-bottom)` rules on the sheets actually apply), `body` pads the landscape
+  notch, and `.nav__shell`, `.cart__panel`/`.cart__footer`, `.mobnav`/`.mobnav__scroll` take
+  the insets (block at the end of `portfolio.css`). `text-size-adjust: 100%`, no tap
+  highlight, `touch-action: manipulation` on controls, and `.btn` is `min-height: 3rem` ≤767.
+- Verified: build passes, ESLint still 9, per-element overflow sweep of 10 routes at
+  1440 / 390 / 320 clean (only `.hero__frame` / `.sciband__photo`, which are clipped by their
+  own frames on purpose).
 
 ### Shared motion system (2026-10-20)
 
@@ -1130,7 +1174,9 @@ batches** this one holds as real data, so almost all of its content maps onto
 adopted — the visual identity stays ours** (burgundy on white, Oswald/Geist), an
 explicit choice when the pass was scoped.
 
-**Home sections, as mounted (2026-10-21, latest)** — `Hero`, `TrustBar`,
+**⚠ Order changed 2026-12-23 (requested):** `Hero`, `TrustBar`, `ProductRange` (Bestsellers is the second section), `BenchProgramme`, then `ShopCategories` — the rest as below.
+
+**Home sections, as mounted (2026-10-21)** — `Hero`, `TrustBar`,
 **`ShopCategories`** (remounted), `ProductRange`, **`BenchProgramme`** (new),
 `AboutBand`, `ScienceBand`, `FinalCta`, `Testimonials`, `WhyChoose`, `FAQ`,
 **`NewsletterBand`** (new), `Contact`, `Footer` — with **`AnnouncementBar`**
@@ -3595,6 +3641,8 @@ the band twice as it latched and released. Live state: **no pin at any width**; 
 timed 1.6s tween at `top 55%`, `toggleActions: "play none none reverse"`. Verified 0 `.pin-spacer`
 on the home view.
 
+**⚠ Contact is HIDDEN AT ≤991px as of 2026-12-24 (requested: off on all phones and tablets)** — last block of `portfolio.css`; desktop ≥992 keeps it. The 768–991 `min-height` rule from the same day is now moot. Earlier note: **hidden at ≤767px (2026-12-23, requested)** — one `display: none` rule at the end of `portfolio.css`; the newsletter band now runs straight into the footer on phones, and `#contact` scrolls nowhere there.
+
 **Contact** (`Contact.tsx`, `.contact__*`) — **rebuilt 2026-10-13 against the Vertical Webflow
 template’s contact/footer block**, replacing the 2026-10-12 enquiry-form version.
 
@@ -3636,6 +3684,14 @@ template’s contact/footer block**, replacing the 2026-10-12 enquiry-form versi
   wrong by construction: it recolours whole elements while the disc edge cuts through them.
   (The reference gets the same result with `backdrop-filter: invert(1)` on a circle *above*
   the content; that was built and reverted on request.)
+- **⚠ THE FOOTER IS `--brand-primary` AS OF 2026-12-24 (requested: brand colour as the footer
+  background), so the "same fill as the disc" rule below no longer holds** — the disc is still
+  sand and the join is a plain band change. "FOOTER ON THE BRAND COLOUR" block at the end of
+  `portfolio.css`: a token re-point on `.footer` (white ink, white-alpha hairlines,
+  `--color-accent` white / `--color-on-accent` burgundy so Subscribe is a white pill), link
+  hover dims instead of recolouring, field text pinned to ink, and **≤767 the white brand card
+  points the tokens back to the page's values**. The disclaimer is a white-alpha tinted box at
+  every width. Any new footer rule must read the tokens, not hard-code ink.
 - **The footer carries the same fill as the disc**, so the wipe runs to the bottom of the page
   as it does on the reference. **⚠ THE TWO MUST BE CHANGED TOGETHER** — a mismatch draws a seam
   across the join. Both are **`--brand-sand`** as of 2026-12-01; both were `#e6e5e1` before it.
@@ -3932,6 +3988,7 @@ back, `aria-expanded`), and the questions in a hairline list beside the portrait
 - Grid: `minmax(0, 26rem) minmax(0, 1fr)` with areas `title . / figure list / more list`;
   `.faq__intro` is `display: contents` so its three children take areas. ≤991px it stacks
   title → figure → list → View more.
+- **⚠ Image is `assets/faq/portrait-red.webp` as of 2026-12-23 (requested: red blazer).** The jacket was recoloured with Higgsfield (seedream edit of `latest-images/faq.png`, scaled back to 1397x1126 so it registers), then the **original pen pixels were composited back** with a colour-keyed mask — the model had re-rendered the pen's small print. Source PNG: `latest-images/faq-red-blazer.png`. **Live file is `portrait-red-v2.webp` (source `faq-red-blazer-v2.png`)**: v1 kept only neutral/green pixels at the pen's right end, and the generated pen sits ~5px left of the original, so the window and ALLUVI collar showed doubled. v2 pastes the original pen's full silhouette (x 884–993, per-column edges) over it. `portrait-latest.webp` and v1 stay on disk. The note below still describes the frame.
 - **⚠ Image: `assets/faq/portrait-latest.webp` as of 2026-10-27** — a straight webp
   conversion of the client drop `latest-images/faq.png`, a figure at a table holding a
   **BPC-157 & TB-500** pre-filled pen. That lot is **stocked** (`p3`), which **closes this
@@ -4202,6 +4259,68 @@ The repo directory itself is still `liorahealthcare/`. Product packaging photogr
 ## CURRENT PROJECT STATUS
 
 ### Completed
+
+- **Overlay system, 2026-12-23 (requested: every modal, sheet, drawer and popup).** The "OVERLAYS — shared system" block at the end of `portfolio.css`, plus:
+  - **`lib/scrollLock.ts`: one counted lock. Use it, and never toggle `scroll-lock` / `body.style.overflow` by hand again.** Overlays stack, and the old per-component toggles released the page as soon as the first of two closed. The lock does three things:
+    - stops Lenis;
+    - sets `html.is-scroll-locked` (overflow hidden on html and body);
+    - adds a non-passive `touchmove` guard that cancels drags outside a genuinely scrollable box, because iOS Safari rubber-bands through `overflow: hidden`.
+  - **A stopped Lenis cancels wheel events, so every overlay root carries `data-lenis-prevent`**, or its inner list cannot be wheel-scrolled.
+  - Body `position: fixed` was deliberately not used: it jumps the page and ScrollTrigger re-measures the pins against scroll 0.
+  - **`hooks/useOverlay.ts`** handles lock, Escape, Tab trap and focus return, on a module-level stack, so only the topmost overlay answers Escape.
+  - **`hooks/usePresence.ts`** keeps a node mounted for its exit. It gives the lab sheet, certificate modal and partner modal an `.is-leaving` exit (they used to vanish on close). The keyframes are `overlay-out` / `panel-out` / `sheet-down`.
+  - **`components/Sheet.tsx`** (`<Sheet variant="sheet|dialog|viewer">` + `<ConfirmDialog>`) is the primitive for new surfaces. It renders through a portal so a transformed ancestor cannot trap it. On phones the `sheet` variant is a bottom sheet you can drag down to dismiss (more than 110px, or a flick).
+  - **`hooks/useToast.tsx`** (`ToastProvider` in `App.tsx`) shows feedback popups. Toasts never take focus or lock the page, and the inline messages stay.
+  - **z-index is one scale** in `index.css`: `--z-nav 50 · --z-drawer 70 · --z-cart 90 · --z-modal 120 · --z-sheet 130 · --z-dialog 140 · --z-toast 150`. `.order-modal` came down from 1200 onto it. Also new: `--scrim` and `--ease-sheet`.
+  - **New, all wired to real behaviour:**
+    - **Shop:** a "Filter" bottom sheet at ≤767 that replaces the sort select there. Category options are real route links, so the sheet stays open across the route change and its button reads "Show N products". A **Quick view** sheet on every shop card shows image, purity, four specs, `safetyProtocol`, qty, add to cart (then hands off to the cart drawer) and a link to the PDP. The trigger is a hover pill on desktop and an icon on touch.
+    - **PDP:** a full-screen **image viewer** (tap the photo or the expand button; swipe between images on phones, arrows on desktop).
+    - **Sign out** now goes through a **confirmation** in both `AccountPage` and the header account menu. The safe action is focused first, and the dialog says the cart stays on the device (logout clears only the token and user).
+    - **Toasts:** cart removal (drawer and cart page) with **Undo** (re-adds at the same qty, at the end of the list). Subscribe success in both forms and newsletter failure. Promo code applied or failed.
+  - The cart drawer gained the scroll lock (it had none — the page scrolled under it), a focus trap and `inert` while closed; `useCart`'s class toggle is gone.
+  - **The PDP still auto-opens the lab summary on load** (pre-existing behaviour, untouched). Close it before testing anything else on that page.
+  - Verified at 390 and 1440: filter → category → sort → Escape; quick view → add (cart writes, drawer opens); remove → toast → Undo; viewer open/close; confirm cancel/confirm. The lock releases after every one and focus returns to the opener. Build passes, ESLint 9.
+  - **Not verifiable headless:** the partner-modal exit (the preloader never completes), and real iOS rubber-banding (only the `touchmove` cancel was checked, with a synthetic event).
+- **Mobile navigation drawer rebuilt, 2026-12-23 (requested, Veronica Beard reference).** `MobileNav.tsx` was rewritten and is now a `.mnav` block at the end of `portfolio.css`. **The old `.mobnav*` CSS is unused and was left in place.**
+  - The drawer is a left panel (`min(88vw, 24rem)`) over a dimmed scrim. The hamburger morphs into an X.
+  - It has a two-level track: level 1 is Home, Shop, Learn and Support, the "Shop by line" chips, and the account + utility links. Each of the three words drills into a level 2 pane with a "‹ SHOP" back header, thumbnail rows, group links and the "all" link. All of it is still data-driven from `data/navigation.ts`.
+  - Search filters `projects` into product tiles.
+  - The current page gets a burgundy dot or chip (`parse(href)` against `view`).
+  - Esc steps back one level, then closes. Tab is trapped in the panel. Swiping left more than 70px closes it. The scrim click closes it.
+  - Scroll lock = `body.scroll-lock` + `lenis.stop()`; focus returns to the toggle on close.
+  - **Anchor links (`#home`, `#faq`, `#contact`) go through `smoothScrollTo` (Lenis), retrying for up to 1s.** Lenis is stopped while the drawer is open and ignores `scrollTo`, and after a jump back to home the bands mount late. A target hidden at this width (Contact on phones) lands on `.footer` instead.
+  - Verified at 390: every rendered href resolves (18 routes + 3 anchors). Build passes, ESLint 9.
+- **PDP add-to-cart stages, 2026-12-23 (client reference, phone view).** `ProductDetail.tsx` replaced the `added` boolean with `stage: idle → adding (700ms) → added (until 2.3s) → idle`; **the cart is written on the tap**, the stages are feedback only, and a second tap mid-sequence is ignored. ≤767: the buy row is quantity on its own row + a full-width 52px Add to cart; `.pdp__stage` overlays the product image — three burgundy rings pulsing round a bag icon on a white veil while adding, then a green check disc that draws its tick + "Added"; the button reads "Adding…" (global spinner) then turns soft green `#e3f1e8` with a tick. The sticky bar button follows the same labels. Reduced motion skips straight to "added". Above 767 the overlay and tick are `display: none`; desktop only gains the "Adding…" label. **Screenshotting the stages needs the transitions disabled** — the harness throttles them so the overlay looks like it never appears.
+
+- **Phone PDP tidy pass, 2026-12-24 (requested).** "PHONE PDP, TIDY PASS" block at the end of `portfolio.css`, ≤767 only: both `.pdp__media-tag`s hidden (they sat on the carton beside the counter and zoom button), thumbs centred at 4rem, a hairline under the heading, the buy row is a "Quantity" label (`.pdp__buy::before`) left + stepper right with the button spanning below, and the research-use line is accent-ruled fine print instead of a box (copy unchanged, still directly under the button). Same day: `ProductRange` passes `start: "top bottom"` to `useReveal` — the band sits under a phone hero shorter than the screen, and at `top 85%` its head stayed parked at opacity 0, reading as a blank gap.
+
+- **Footer gap pass + phone shop card, 2026-12-24 (requested).** Three blocks at the end of `portfolio.css`. **Footer:** 768–1100 the brand block spans both rows with the four link columns 2 × 2 beside it (Client care used to drop under it and strand a cell); ≤767 Client care is full width with a 2-column link list and Follow is a chip row; ≥768 `.footer__big` caps at 9rem; ≥1280 the subscribe field and button share a row (below that the field shrinks to ~110px). **Shop card ≤767:** square tile with the packshot `contain`ed, "Lab verified" as a white chip, a 30px quick-view disc (44px hit area via `::after`), and price + a compact "Add" pill on one row — `ShopPage.tsx` wraps " to cart" in `.shop-card__add-rest`, hidden on phones (the `aria-label` keeps the full name).
+
+- **Home, in-between widths, 2026-12-24 (requested: no breakage on tablets / foldables).** "HOME, IN-BETWEEN WIDTHS" block at the end of `portfolio.css`. A 21-viewport per-element sweep of the home view (320 → 1366, incl. 344/882 foldable, 667x375 and 852x393 landscape) found **0 overflow**; the faults were layout between the phone pass and the desktop design. **481–767:** rail cards were sized as a share of a ~390px screen (a 70% category tile was 520x650 at 744) — `.cats__grid` 40%, `.range__rail` 46%, `.sciband__chips` 44%, `.bench__benefits` 46%, and `.aboutband__cta` stops stretching. **768–991:** `.contact` drops `min-height: 100svh` (photo columns are hidden there, so it was ~200px of empty ground). **992–1199:** `.contact__email` is `5vw` (the address is ~10.1× its font size wide and ran under both photo columns below 1200), `.whychoose__front`'s list track is 31% so the four labels hold one line, `.aboutband__row` is `0.4fr/0.6fr` at 14px. **A full-page Playwright screenshot shows lazy images as blank blocks** — scroll the page through first. **Portrait tablets ≥992 wide (iPad Pro 13, 1032x1376) get their own hero rule** (`min-width: 992px and orientation: portrait`, last block in the file): the desktop band's height tracks the screen while the figure tracks the card's width, so the photo card stood ~840px around a ~390px figure. There the band is `clamp(36rem, 60vw, 44rem)`, the split 56%, `--hero-figure` 112%. **Portrait tablets 768–991 (iPad Mini / Air) are side by side too** (the block after it): `1.2fr / 1fr`, title `5.4vw` so the longest line holds one line in the narrower panel, the shelf on its own row; the stacked hero now only applies below 768 and to landscape windows under 992. **Test tablets in portrait as well as landscape** — the 1024x768 sweep never showed this.
+
+- **Button & touch feedback, 2026-12-23 (requested).** "BUTTON & TOUCH FEEDBACK" block at the end of `portfolio.css`. **No control was added.**
+  - Press = the individual **`scale`** property (0.96 pills, 0.92 icon/close buttons), never `transform`, so it composes with GSAP and hover lifts. Full-width rows (FAQ, menu, report rows, rail links) dim to 0.6 instead of scaling; product tiles press to 0.985 on touch only.
+  - The listed pill controls get one transition list (`scale`, `transform`, `translate`, colours, `box-shadow`, `opacity`) — **it replaces their own transition lists**, so a control that animates anything else must be left off that list. Header controls are deliberately off it (the bar animates their size on scroll).
+  - **Loading:** `aria-busy` is now set beside every existing `disabled={…loading}` (Account, Checkout ×2, Footer, Login ×2, Newsletter, Track, Payment capture ×2); `button[aria-busy="true"]::after` draws a spinner next to the existing "Sending…" label.
+  - **Success / add to cart:** every add button carries `is-added` while it reads "Added" (shop and finder cards, PDP and its sticky bar; range and report rows already did) and turns `--color-success` with a short pop. The shop/finder `aria-label`s now say "… added to cart" in that state. The nav cart badge is **keyed on `totalQty`** so it remounts and pops on every change.
+  - Disabled: one style (0.5 opacity, `not-allowed`); busy buttons stay at 0.85. Touch (`pointer: coarse`): chips, policy links, back/remove/continue links and both qty steppers are ≥44px.
+  - Verified every action still does its job at 390: range/shop/PDP/sticky add write `liora.cart.v1` (range and shop open the drawer, PDP does not — unchanged), qty steppers, cart +/−/remove, drawer and menu open/close, FAQ toggle + View more, shop chips, PDP thumbs, policy switcher. Build passes, ESLint 9.
+
+- **Phone routes pass, 2026-12-23 (requested: every route).** "PHONE ROUTES PASS" block at the end of `portfolio.css` (≤767) plus three component changes. Checkout, login/create account and account already had their own phone passes (12-04 / 12-18) and were re-swept, not rebuilt. There is **no separate Contact or FAQ route** — both are home anchors (Contact is hidden on phones), so they had nothing to rebuild.
+  - **Shop**: 2-up grid (1-up ≤339), 4:3 packshot tiles, summary hidden, full-width burgundy Add to cart, search + sort on one row.
+  - **PDP** (`ProductDetail.tsx`): **swipe** between gallery images (touch handlers on `.pdp__media`, 40px threshold) with a `1 / 3` counter; a **fixed buy bar** (`.pdp__sticky`) that shows name, price × qty and Add to cart whenever `.pdp__buy` is off screen (IntersectionObserver). `.pdp` gets 5rem bottom padding so the bar never covers the page end. Both are `display: none` above 767.
+  - **About**: stats 3-up, quotes a snapped rail. **Science**: hero stats 3-up, the four standards a snapped rail.
+  - **Cart**: line is thumb + name, then stepper · line total, with Remove on its own row; 36px stepper buttons.
+  - **Policies** (`PolicyPage.tsx`): a chip rail of the sibling policies from `policyList` (read-only use of `policies.ts`), hidden above 767.
+  - Verified: per-element overflow clean on 12 routes at 390 / 320 / 1440 (only the footer honeypot, by design), swipe tested with synthesised TouchEvents, build passes, ESLint 9.
+
+- **Phone home pass, 2026-12-23 (requested: a mobile layout per section).** "PHONE HOME PASS" block at the end of `portfolio.css`, ≤767 only, plus a tap interaction in `Testimonials.tsx`. Hero, range, bench, categories and footer already had phone passes and were left alone; `TrustBar` stays hidden on phones because the hero badges carry its first three claims.
+  - **About band**: `.aboutband__panel`/`__row` go `display: contents` so the grid orders eyebrow → heading → a **collage** (the inset overlaps the tall photo's lower-right via `translate`, because the entrance tweens the frame) → paragraph + CTA. 825 → 739px.
+  - **Science band**: the four steps are a snapped, numbered rail (CSS counter) bleeding to the right edge; CTA full width. 1342 → 984px.
+  - **Final CTA**: full-width pills, the second link an outlined control. **FAQ**: 4/3 photo, title `9.2vw` (at 11vw "Asked" clipped), "View more" is a full-width pill. **Newsletter**: field + Join in one pill.
+  - **Reviews**: on touch a **tap opens the note** (`openKey` state, holds the marquee, a tap outside closes it); sticky `:hover` is neutralised under `(hover: none)` and the lead swaps "Hover over a card" for "Tap a card" there. Verified by stubbing `matchMedia("(hover: hover)")` — headless Chrome reports hover.
+  - **Bug fixed at every width:** the review note's quote/name/role inherited the light theme's ink on its dark card and were near-unreadable; now white-alpha.
+  - Verified at 390 / 320: 0 element overflow, FAQ lines fit; 1440 unchanged; build passes, ESLint 9.
 
 - **Checkout rebuilt for phones, 2026-12-18 (requested).** CSS only, all inside `@media (max-width: 767px)` bar two base-rule fixes below; **desktop is untouched** (re-checked at 1440 — cards, boxed compliance and the sticky summary all intact).
   - **Same finding as the auth page, and the two now share one block.** `.checkout__section` and `.field input` both read `--color-bg-elev`, so the form was three nested sand boxes deep (page → fieldset card → compliance card) and the inputs had no fill to read against. The **fieldsets stop being cards** at ≤767 — the legend becomes a block heading with a `--brand-border` rule under it, which is enough to separate Contact from Address — and the inputs take the sand fill. **The summary stays a card on purpose**: it is the receipt, and the one thing on the page that should read as an object.

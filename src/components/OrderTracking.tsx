@@ -212,7 +212,7 @@ export function OrderTracking() {
         <button
           type="submit"
           className="btn btn--primary track__submit"
-          disabled={state.kind === "loading"}
+          disabled={state.kind === "loading"} aria-busy={state.kind === "loading"}
           data-cursor
         >
           {state.kind === "loading" ? "Searching…" : "Track order"}

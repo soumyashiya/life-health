@@ -221,9 +221,9 @@ export function ProductFinder() {
                       </span>
                       <button
                         type="button"
-                        className="shop-card__add"
+                        className={addedId === match.product.id ? "shop-card__add is-added" : "shop-card__add"}
                         onClick={() => handleQuickAdd(match.product.id)}
-                        aria-label={`Add ${match.product.title} to cart`}
+                        aria-label={addedId === match.product.id ? `${match.product.title} added to cart` : `Add ${match.product.title} to cart`}
                         data-cursor
                       >
                         {addedId === match.product.id ? "Added" : "Add to cart"}

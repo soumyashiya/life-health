@@ -3,7 +3,9 @@ import { createPortal } from "react-dom";
 import { gsap } from "gsap";
 import { projects, site } from "../data/site";
 import { useRouter } from "../hooks/useRouter";
-import { getLenis } from "../hooks/useSmoothScroll";
+import { lockScroll } from "../lib/scrollLock";
+import { Sheet } from "./Sheet";
+import { usePresence } from "../hooks/usePresence";
 import { useCart } from "../hooks/useCart";
 import { productsKlymeStatusByName } from "../lib/api";
 
@@ -26,13 +28,28 @@ export function ProductDetail({ id }: Props) {
   const { navigate } = useRouter();
   const { addItem } = useCart();
   const [qty, setQty] = useState(1);
-  const [added, setAdded] = useState(false);
+  /* Add-to-cart runs in three visible stages (2026-12-23, client reference):
+     idle → adding (a short pulse over the product) → added (a check over the
+     product, the button confirms) → idle. The cart is written on the tap
+     itself; the stages are feedback only, so nothing waits on the animation. */
+  const [stage, setStage] = useState<"idle" | "adding" | "added">("idle");
+  const stageTimers = useRef<number[]>([]);
+  const added = stage === "added";
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const viewerSwipe = useRef<number | null>(null);
   const [klymeEligible, setKlymeEligible] = useState<boolean | null>(null);
   const [activeTab, setActiveTab] = useState<TabKey>("package");
   const [certOpen, setCertOpen] = useState(false);
   const [analysisOpen, setAnalysisOpen] = useState(false);
+  const certPresence = usePresence(certOpen);
+  const sheetPresence = usePresence(analysisOpen);
   const root = useRef<HTMLDivElement | null>(null);
+  /* Phone buy bar (2026-12-23): shown while the main buy row is off screen,
+     so price and Add to cart are always one tap away on a long page. */
+  const buyRow = useRef<HTMLDivElement | null>(null);
+  const [buyHidden, setBuyHidden] = useState(false);
+  const swipeX = useRef<number | null>(null);
   const sheetTrigger = useRef<HTMLButtonElement | null>(null);
   const sheetPanel = useRef<HTMLDivElement | null>(null);
   const sheetClose = useRef<HTMLButtonElement | null>(null);
@@ -46,6 +63,20 @@ export function ProductDetail({ id }: Props) {
     setAnalysisOpen(hasLab);
     setCertOpen(false);
   }, [id, product]);
+
+  useEffect(() => () => stageTimers.current.forEach(clearTimeout), []);
+
+  useEffect(() => {
+    const el = buyRow.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      // Only once the row has been scrolled past or not reached — never while
+      // it is on screen, or the page would show two Add buttons at once.
+      setBuyHidden(!entry.isIntersecting);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [id]);
 
   useEffect(() => {
     if (!product) return;
@@ -104,15 +135,11 @@ export function ProductDetail({ id }: Props) {
       else if (analysisOpen) setAnalysisOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    /* Lenis keeps scrolling through `overflow: hidden` (see PartnerModal). */
-    const lenis = getLenis();
-    lenis?.stop();
+    /* Shared counted lock: Lenis stopped, root locked, iOS rubber-band held. */
+    const release = lockScroll();
     return () => {
       window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = prevOverflow;
-      lenis?.start();
+      release();
     };
   }, [certOpen, analysisOpen]);
 
@@ -196,9 +223,38 @@ export function ProductDetail({ id }: Props) {
   const related = projects.filter((p) => p.id !== product.id).slice(0, 3);
 
   const handleAdd = () => {
+    if (stage !== "idle") return;
     addItem(product.id, qty);
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1400);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    stageTimers.current.forEach(clearTimeout);
+    if (reduced) {
+      setStage("added");
+      stageTimers.current = [window.setTimeout(() => setStage("idle"), 1600)];
+      return;
+    }
+    setStage("adding");
+    stageTimers.current = [
+      window.setTimeout(() => setStage("added"), 700),
+      window.setTimeout(() => setStage("idle"), 2300),
+    ];
+  };
+
+  /* Swipe between gallery images on touch. */
+  const onSwipeStart = (e: React.TouchEvent) => {
+    swipeX.current = e.touches[0].clientX;
+  };
+  const onSwipeEnd = (e: React.TouchEvent) => {
+    if (swipeX.current === null) return;
+    const dx = e.changedTouches[0].clientX - swipeX.current;
+    swipeX.current = null;
+    if (Math.abs(dx) < 40 || gallerySources.length < 2) return;
+    const n = gallerySources.length;
+    setActiveImageIdx((i) => (dx < 0 ? (i + 1) % n : (i - 1 + n) % n));
+  };
+
+  const stepImage = (dir: 1 | -1) => {
+    const n = gallerySources.length;
+    setActiveImageIdx((i) => (i + dir + n) % n);
   };
 
   const tabContent: Record<TabKey, string[] | undefined> = {
@@ -228,14 +284,31 @@ export function ProductDetail({ id }: Props) {
 
         <div className="pdp__grid">
           <div className="pdp__gallery">
-            <figure className="pdp__media">
-              <div className="pdp__media-inner">
+            <figure
+              className="pdp__media"
+              onTouchStart={onSwipeStart}
+              onTouchEnd={onSwipeEnd}
+            >
+              {/* A tap opens the full-screen viewer. A swipe does not: the
+                  browser fires no click after a touch that moved. */}
+              <div className="pdp__media-inner" onClick={() => setViewerOpen(true)}>
                 <img
                   key={activeImage}
                   src={activeImage}
                   alt={product.title}
                 />
               </div>
+              <button
+                type="button"
+                className="pdp__zoom"
+                onClick={() => setViewerOpen(true)}
+                aria-label="View image full screen"
+                aria-haspopup="dialog"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                  <path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" />
+                </svg>
+              </button>
               {/* Only over the plain packshot. The detail and lifestyle frames
                   carry their own headline and bullet list, so these corner tags
                   land on composed copy there — "Sealed & tested" sat across the
@@ -249,6 +322,30 @@ export function ProductDetail({ id }: Props) {
                     Sealed & tested
                   </span>
                 </>
+              )}
+              <span className={`pdp__stage pdp__stage--${stage}`} aria-hidden>
+                <span className="pdp__stage-rings">
+                  <span />
+                  <span />
+                  <span />
+                  <svg className="pdp__stage-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M6 7h12l-1 12H7L6 7Z" />
+                    <path d="M9 7a3 3 0 0 1 6 0" />
+                  </svg>
+                </span>
+                <span className="pdp__stage-done">
+                  <span className="pdp__stage-check">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  </span>
+                  <span className="pdp__stage-label">Added</span>
+                </span>
+              </span>
+              {gallerySources.length > 1 && (
+                <span className="pdp__media-count mono" aria-hidden>
+                  {activeImageIdx + 1} / {gallerySources.length}
+                </span>
               )}
             </figure>
             {gallerySources.length > 1 && (
@@ -434,7 +531,7 @@ export function ProductDetail({ id }: Props) {
               ))}
             </dl>
 
-            <div className="pdp__buy">
+            <div className="pdp__buy" ref={buyRow}>
               <div
                 className="pdp__qty"
                 role="group"
@@ -463,11 +560,18 @@ export function ProductDetail({ id }: Props) {
 
               <button
                 type="button"
-                className="pdp__add"
+                className={`pdp__add pdp__add--${stage}${added ? " is-added" : ""}`}
+                aria-busy={stage === "adding"}
                 onClick={handleAdd}
+                aria-live="polite"
                 data-cursor
               >
-                <span>{added ? "Added to cart" : "Add to cart"}</span>
+                <span>
+                  {stage === "adding" ? "Adding…" : added ? "Added to cart" : "Add to cart"}
+                </span>
+                <svg className="pdp__add-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden>
+                  <path d="M5 12.5l4.5 4.5L19 7.5" />
+                </svg>
               </button>
             </div>
 
@@ -475,6 +579,28 @@ export function ProductDetail({ id }: Props) {
               {RESEARCH_DISCLAIMER}
             </p>
           </div>
+        </div>
+
+        <div
+          className={buyHidden ? "pdp__sticky is-visible" : "pdp__sticky"}
+          aria-hidden={!buyHidden}
+        >
+          <div className="pdp__sticky-info">
+            <span className="pdp__sticky-name">{product.title}</span>
+            <span className="pdp__sticky-price">
+              {formatUsd(product.price * qty)}
+              {qty > 1 && <span className="mono"> · {qty} units</span>}
+            </span>
+          </div>
+          <button
+            type="button"
+            className={`pdp__sticky-add${added ? " is-added" : ""}`}
+            aria-busy={stage === "adding"}
+            onClick={handleAdd}
+            tabIndex={buyHidden ? 0 : -1}
+          >
+            {stage === "adding" ? "Adding…" : added ? "Added" : "Add to cart"}
+          </button>
         </div>
 
         <section className="related">
@@ -525,9 +651,9 @@ export function ProductDetail({ id }: Props) {
         </footer>
       </div>
 
-      {analysisOpen && labAnalysis &&
+      {sheetPresence.mounted && labAnalysis &&
         createPortal(
-        <div className="lab-sheet" onClick={() => setAnalysisOpen(false)}>
+        <div className={`lab-sheet${sheetPresence.leaving ? " is-leaving" : ""}`} onClick={() => setAnalysisOpen(false)} data-lenis-prevent>
           <div
             ref={sheetPanel}
             className="lab-sheet__paper"
@@ -633,10 +759,11 @@ export function ProductDetail({ id }: Props) {
         document.body,
       )}
 
-      {certOpen && labAnalysis &&
+      {certPresence.mounted && labAnalysis &&
         createPortal(
         <div
-          className="cert-modal"
+          className={`cert-modal${certPresence.leaving ? " is-leaving" : ""}`}
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-label={`Janoshik certificate for ${product.title}`}
@@ -699,6 +826,47 @@ export function ProductDetail({ id }: Props) {
         </div>,
         document.body,
       )}
+      <Sheet
+        open={viewerOpen}
+        onClose={() => setViewerOpen(false)}
+        title={`${product.title} — image ${activeImageIdx + 1} of ${gallerySources.length}`}
+        hideTitle
+        variant="viewer"
+      >
+        <div
+          className="viewer"
+          onTouchStart={(e) => {
+            viewerSwipe.current = e.touches.length === 1 ? e.touches[0].clientX : null;
+          }}
+          onTouchEnd={(e) => {
+            if (viewerSwipe.current === null) return;
+            const dx = e.changedTouches[0].clientX - viewerSwipe.current;
+            viewerSwipe.current = null;
+            if (Math.abs(dx) > 40 && gallerySources.length > 1) stepImage(dx < 0 ? 1 : -1);
+          }}
+        >
+          <img key={activeImage} className="viewer__img" src={activeImage} alt={product.title} />
+          {gallerySources.length > 1 && (
+            <>
+              <button type="button" className="viewer__nav viewer__nav--prev" onClick={() => stepImage(-1)} aria-label="Previous image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M15 5l-7 7 7 7" />
+                </svg>
+              </button>
+              <button type="button" className="viewer__nav viewer__nav--next" onClick={() => stepImage(1)} aria-label="Next image">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
+                  <path d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+              <div className="viewer__dots" aria-hidden>
+                {gallerySources.map((src, i) => (
+                  <span key={src} className={i === activeImageIdx ? "is-active" : undefined} />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </Sheet>
     </div>
   );
 }

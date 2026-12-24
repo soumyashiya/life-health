@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { site, testimonials } from "../data/site";
 import gymClip from "../assets/reviews/v2-gym.mp4";
@@ -62,6 +62,10 @@ const COLUMN_LIFTS = [1.5, -1, 2.25, 0, 1, -1.75];
 export function Testimonials() {
   const root = useRef<HTMLElement | null>(null);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const tweenRef = useRef<gsap.core.Tween | null>(null);
+  /* Touch has no hover, so on a phone a tap opens the review instead
+     (2026-12-23). One open at a time; the marquee holds while it is. */
+  const [openKey, setOpenKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (!trackRef.current) return;
@@ -76,6 +80,7 @@ export function Testimonials() {
         repeat: -1,
         modifiers: { x: (x) => `${parseFloat(x) % -half}px` },
       });
+      tweenRef.current = tween;
 
       /* Pausing on hover is what makes the review readable — it is revealed by
          the same gesture that would otherwise carry it off screen. */
@@ -92,6 +97,19 @@ export function Testimonials() {
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    const tween = tweenRef.current;
+    if (!tween) return;
+    gsap.to(tween, { timeScale: openKey ? 0 : 1, duration: openKey ? 0.4 : 0.6 });
+    if (!openKey) return;
+    /* A tap anywhere outside the open card closes it. */
+    const close = (e: PointerEvent) => {
+      if (!(e.target as Element).closest(".stories__card.is-open")) setOpenKey(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [openKey]);
 
   /* **Only the clips actually on screen are allowed to decode.** The rail
      renders 24 `<video>` elements and no browser will play that many at once;
@@ -166,7 +184,14 @@ export function Testimonials() {
       REVIEW_CLIPS[clipIndex] ??
       REVIEW_CLIPS[Math.floor(REVIEW_CLIPS.length / 2)];
     return (
-      <article className="stories__card" key={key}>
+      <article
+        className={openKey === key ? "stories__card is-open" : "stories__card"}
+        key={key}
+        onClick={() => {
+          if (window.matchMedia("(hover: hover)").matches) return;
+          setOpenKey((k) => (k === key ? null : key));
+        }}
+      >
         {/* Replaced the portrait on 2026-10-16. Muted and silent by encode —
             these are spoken pieces to camera, but the rail is a marquee and
             the written quote is what the hover reveals. */}
@@ -217,7 +242,8 @@ export function Testimonials() {
             otherwise undiscoverable. */}
         <p className="stories__lead">
           Customers on what arrived, how it was packed, and how fast someone
-          replied. Hover over a card to read the review.
+          replied. <span className="stories__hint--hover">Hover over a card</span>
+          <span className="stories__hint--tap">Tap a card</span> to read the review.
         </p>
       </div>
 

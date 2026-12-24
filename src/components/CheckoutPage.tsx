@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { projects } from "../data/site";
+import { useToast } from "../hooks/useToast";
 import { useCart } from "../hooks/useCart";
 import { useRouter } from "../hooks/useRouter";
+import { lockScroll } from "../lib/scrollLock";
 import { useAuth, type Order } from "../hooks/useAuth";
 import {
   ApiError,
@@ -45,6 +47,7 @@ export function CheckoutPage() {
   const { items, subtotal, clear } = useCart();
   const { navigate } = useRouter();
   const { account, addOrderWithRef } = useAuth();
+  const toast = useToast();
 
   const [form, setForm] = useState<FormState>(() => ({
     ...emptyForm,
@@ -62,13 +65,13 @@ export function CheckoutPage() {
 
   useEffect(() => {
     if (!placed) return;
-    document.body.classList.add("scroll-lock");
+    const release = lockScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") navigate({ name: "home" });
     };
     window.addEventListener("keydown", onKey);
     return () => {
-      document.body.classList.remove("scroll-lock");
+      release();
       window.removeEventListener("keydown", onKey);
     };
   }, [placed, navigate]);
@@ -159,6 +162,7 @@ export function CheckoutPage() {
       const percent = res.percent ?? 0;
       const amount = Math.round((subtotal * percent) / 100);
       setPromoApplied({ code, amount, percent });
+      toast({ tone: "success", message: `${code} applied — ${percent}% off` });
     } catch (err) {
       setPromoApplied(null);
       const msg =
@@ -168,6 +172,7 @@ export function CheckoutPage() {
             ? err.message
             : "Could not validate promo code.";
       setError(msg);
+      toast({ tone: "error", message: msg });
       window.setTimeout(() => setError(null), 2500);
     } finally {
       setPromoBusy(false);
@@ -424,7 +429,7 @@ export function CheckoutPage() {
                 value={promo}
                 onChange={(e) => setPromo(e.target.value)}
               />
-              <button type="button" onClick={applyPromo} disabled={promoBusy}>
+              <button type="button" onClick={applyPromo} disabled={promoBusy} aria-busy={promoBusy}>
                 {promoBusy ? "Checking…" : "Apply"}
               </button>
             </div>
@@ -465,7 +470,7 @@ export function CheckoutPage() {
             type="submit"
             form="checkout-form"
             className="btn btn--primary checkout__submit"
-            disabled={submitting}
+            disabled={submitting} aria-busy={submitting}
           >
             {submitting ? "Placing order…" : "Place order"}
           </button>
@@ -476,6 +481,7 @@ export function CheckoutPage() {
     {placed && (
       <div
         className="order-modal"
+        data-lenis-prevent
         role="dialog"
         aria-modal="true"
         aria-labelledby="order-modal-title"

@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { newsletterCopy } from "../data/site";
+import { useToast } from "../hooks/useToast";
 import { subscribeNewsletter } from "../lib/api";
 
 /**
@@ -25,6 +26,7 @@ export function NewsletterBand() {
     "idle",
   );
   const [already, setAlready] = useState(false);
+  const toast = useToast();
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -39,9 +41,14 @@ export function NewsletterBand() {
       });
       setAlready(Boolean(res.already_subscribed));
       setState("done");
+      toast({
+        tone: "success",
+        message: res.already_subscribed ? "You are already on the list." : "Subscribed. Watch your inbox.",
+      });
       setEmail("");
     } catch {
       setState("error");
+      toast({ tone: "error", message: "Could not subscribe. Please try again." });
     }
   };
 
@@ -88,7 +95,7 @@ export function NewsletterBand() {
             type="submit"
             className="newsband__submit"
             data-cursor
-            disabled={state === "sending"}
+            disabled={state === "sending"} aria-busy={state === "sending"}
           >
             {state === "sending" ? "Joining…" : newsletterCopy.submitLabel}
           </button>

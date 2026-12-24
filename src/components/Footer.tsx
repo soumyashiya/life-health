@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import { useToast } from "../hooks/useToast";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { site } from "../data/site";
 import { researchAreaHref, researchAreas } from "../data/research";
@@ -17,6 +18,7 @@ export function Footer() {
   const [website, setWebsite] = useState(""); // honeypot
   const [status, setStatus] = useState<SubscribeStatus>("idle");
   const [message, setMessage] = useState("");
+  const toast = useToast();
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,11 +39,11 @@ export function Footer() {
         website,
       });
       setStatus("success");
-      setMessage(
-        res.already_subscribed
-          ? "You're already on the list — thanks!"
-          : "You're subscribed. Watch your inbox.",
-      );
+      const done = res.already_subscribed
+        ? "You're already on the list — thanks!"
+        : "You're subscribed. Watch your inbox.";
+      setMessage(done);
+      toast({ tone: "success", message: done });
       setEmail("");
     } catch (err) {
       setStatus("error");
@@ -156,7 +158,7 @@ export function Footer() {
                 <button
                   type="submit"
                   className="footer__subscribe-btn"
-                  disabled={status === "loading"}
+                  disabled={status === "loading"} aria-busy={status === "loading"}
                   data-cursor
                 >
                   {status === "loading" ? "…" : "Subscribe"}

@@ -67,7 +67,11 @@ export function ProductRange() {
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
   const railRef = useRef<HTMLDivElement | null>(null);
-  const revealRef = useReveal<HTMLElement>();
+  /* `top bottom`, not the default `top 85%`: this band sits directly under the
+     hero, and on a phone the hero is shorter than the screen, so its head is
+     already in view on arrival. At 85% everything in that bottom strip stayed
+     parked at opacity 0 and the page read as a blank gap under the hero. */
+  const revealRef = useReveal<HTMLElement>({ start: "top bottom" });
 
   /* Bestsellers first (2026-10-21). The band is headed "Bestsellers" after the
      reference, and the client named one lot — so the rail opens on it rather

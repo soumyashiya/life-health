@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useAuth, type OrderStatus } from "../hooks/useAuth";
 import { useRouter } from "../hooks/useRouter";
+import { ConfirmDialog } from "./Sheet";
 import {
   ApiError,
   getAffiliateDashboard,
@@ -68,6 +69,7 @@ const getInitials = (name: string) =>
 
 export function AccountPage() {
   const { account, logout, advanceOrderStatus } = useAuth();
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const { navigate } = useRouter();
 
   const [wallet, setWallet] = useState<WalletResponse | null>(null);
@@ -308,10 +310,7 @@ export function AccountPage() {
             <button
               type="button"
               className="account-btn account-btn--danger"
-              onClick={() => {
-                logout();
-                navigate({ name: "home" });
-              }}
+              onClick={() => setConfirmLogout(true)}
               data-cursor
             >
               Log out
@@ -455,7 +454,7 @@ export function AccountPage() {
               <button
                 type="submit"
                 className="btn btn--primary"
-                disabled={affSubmitting}
+                disabled={affSubmitting} aria-busy={affSubmitting}
               >
                 {affSubmitting ? "Submitting…" : "Request affiliate"}
               </button>
@@ -697,6 +696,19 @@ export function AccountPage() {
           </ul>
         )}
       </div>
+      <ConfirmDialog
+        open={confirmLogout}
+        title="Sign out?"
+        message="You will need to sign in again to see your orders and saved details. Your cart stays on this device."
+        confirmLabel="Sign out"
+        danger
+        onCancel={() => setConfirmLogout(false)}
+        onConfirm={() => {
+          setConfirmLogout(false);
+          logout();
+          navigate({ name: "home" });
+        }}
+      />
     </section>
   );
 }

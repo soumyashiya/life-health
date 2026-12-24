@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { isViewTransitioning, viewKey } from "./lib/viewTransition";
 import { Preloader } from "./components/Preloader";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
@@ -35,6 +36,7 @@ import { PaymentCapturePage } from "./components/PaymentCapturePage";
 import { CartProvider } from "./hooks/useCart";
 import { RouterProvider, useRouter } from "./hooks/useRouter";
 import { AuthProvider } from "./hooks/useAuth";
+import { ToastProvider } from "./hooks/useToast";
 import { getLenis, useSmoothScroll } from "./hooks/useSmoothScroll";
 import { gsap } from "gsap";
 import { EASE_REVEAL, prefersReducedMotion, safeRefreshScrollTriggers } from "./lib/motion";
@@ -86,12 +88,18 @@ function AppShell() {
      keeps the old limit and every ScrollTrigger keeps its old start/end. The
      rAF waits for the new view to be laid out.
 
-     The same frame carries the route transition. It is **enter-only**: the
-     hash router swaps views synchronously, and holding the old one on screen
-     to play it out would mean delaying an unmount behind an animation — that
-     is what breaks back/forward. A short rise on arrival costs nothing and
-     cannot interfere with history. `useRouter` has already put the scroll at
-     the top by this point. */
+     The same frame carries the **fallback** route transition. The real one is
+     the browser cross-fade `commitRoute` starts in `lib/viewTransition.ts`
+     (old page fades out as the new one fades and rises in, no blank frame
+     between them). This GSAP rise only runs where that API is missing, and it
+     is **enter-only**: holding the old view on screen to play it out would
+     mean delaying an unmount behind an animation — that is what breaks
+     back/forward. Two guards keep it from doubling up:
+     - it stands down while a browser transition is running;
+     - it only fires when the *page* changed (`viewKey`), not on every new
+       `view` object — a shop filter or a home anchor used to replay it. */
+  const page = viewKey(view);
+  const lastPage = useRef(page);
   useEffect(() => {
     /* **Deferred and guarded — see `safeRefreshScrollTriggers`.** Calling
        `ScrollTrigger.refresh()` inline here threw on a hard load of any
@@ -101,7 +109,9 @@ function AppShell() {
     const frame = requestAnimationFrame(() => {
       getLenis()?.resize();
 
-      if (prefersReducedMotion()) return;
+      const changedPage = lastPage.current !== page;
+      lastPage.current = page;
+      if (!changedPage || isViewTransitioning() || prefersReducedMotion()) return;
       const entering = document.querySelector<HTMLElement>("main.view:not([hidden])");
       if (!entering) return;
       gsap.fromTo(
@@ -114,7 +124,7 @@ function AppShell() {
       cancelAnimationFrame(frame);
       cancelRefresh();
     };
-  }, [view]);
+  }, [view, page]);
 
   useEffect(() => {
     void sendFingerprintOnce();
@@ -152,12 +162,6 @@ function AppShell() {
         <Hero ready={ready} />
         {/* Quiet credential strip spanning the hero's two cards */}
         <TrustBar />
-        {/* ⚠ `ShopCategories` REMOUNTED 2026-10-21. The reference runs a
-            "shop by line" band between its trust strip and its bestsellers,
-            which is exactly this band's job; `ProductRange` keeps its own
-            four category tiles at its foot, so the two overlap by design —
-            this one is the browsable row, those are the shortcut. */}
-        <ShopCategories />
         {/* The home shop band — the reference's **Bestsellers** slot. Products
             and categories combined (2026-10-20, built to a client reference).
             Carries `id="work"`, so the Products nav anchor still resolves.
@@ -171,6 +175,13 @@ function AppShell() {
             the discount needs the cart, the checkout and `lib/api.ts`'s order
             payload. See `benchCopy` in `data/site.ts`. */}
         <BenchProgramme />
+        {/* Order 2026-12-23 (requested): Bestsellers is the second section,
+            then Bench Programme, then this band. ⚠ `ShopCategories` REMOUNTED 2026-10-21. The reference runs a
+            "shop by line" band between its trust strip and its bestsellers,
+            which is exactly this band's job; `ProductRange` keeps its own
+            four category tiles at its foot, so the two overlap by design —
+            this one is the browsable row, those are the shortcut. */}
+        <ShopCategories />
         {/* About band, built to two client references — the layout of one and
             the scroll word-reveal of the other. Its paragraph is read from
             `aboutCopy`, not restated, so this band and the `#/about` page
@@ -406,7 +417,9 @@ function App() {
     <RouterProvider>
       <AuthProvider>
         <CartProvider>
-          <AppShell />
+          <ToastProvider>
+            <AppShell />
+          </ToastProvider>
         </CartProvider>
       </AuthProvider>
     </RouterProvider>

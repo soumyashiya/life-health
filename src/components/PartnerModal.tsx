@@ -8,7 +8,8 @@ import {
 import clsx from "clsx";
 import { partnerModal } from "../data/site";
 import { parse, useRouter } from "../hooks/useRouter";
-import { getLenis } from "../hooks/useSmoothScroll";
+import { lockScroll } from "../lib/scrollLock";
+import { usePresence } from "../hooks/usePresence";
 import packShot from "../assets/products/retatrutide-20mg.webp";
 
 /** Read once, at the first render — see the note on `seen` below. */
@@ -50,6 +51,7 @@ export function PartnerModal({ ready }: { ready: boolean }) {
   const [seen] = useState(wasSeen);
   const [closed, setClosed] = useState(false);
   const open = ready && !seen && !closed;
+  const presence = usePresence(open, 320);
 
   const dialog = useRef<HTMLDivElement | null>(null);
   const { navigate } = useRouter();
@@ -71,8 +73,7 @@ export function PartnerModal({ ready }: { ready: boolean }) {
   useEffect(() => {
     if (!open) return;
     dialog.current?.focus();
-    const lenis = getLenis();
-    lenis?.stop();
+    const release = lockScroll();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
@@ -81,11 +82,11 @@ export function PartnerModal({ ready }: { ready: boolean }) {
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.classList.remove("has-modal");
-      lenis?.start();
+      release();
     };
   }, [open, close]);
 
-  if (!open) return null;
+  if (!presence.mounted) return null;
 
   const go = (href: string) => (e: MouseEvent) => {
     e.preventDefault();
@@ -95,7 +96,8 @@ export function PartnerModal({ ready }: { ready: boolean }) {
 
   return (
     <div
-      className="partner"
+      className={clsx("partner", presence.leaving && "is-leaving")}
+      data-lenis-prevent
       role="dialog"
       aria-modal="true"
       aria-labelledby="partner-title"

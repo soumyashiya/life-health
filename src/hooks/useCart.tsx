@@ -58,10 +58,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }
   }, [items]);
 
-  useEffect(() => {
-    document.body.classList.toggle("scroll-lock", isOpen);
-    return () => document.body.classList.remove("scroll-lock");
-  }, [isOpen]);
+  /* The drawer locks the page itself, through the shared counted lock
+     (`useOverlay` in CartDrawer) — a second toggle here used to release it. */
 
   const open = useCallback(() => setIsOpen(true), []);
   const close = useCallback(() => setIsOpen(false), []);

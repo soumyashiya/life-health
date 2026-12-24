@@ -9,6 +9,9 @@ import { useAuth } from "../hooks/useAuth";
 import { parse, useRouter } from "../hooks/useRouter";
 import { MegaMenuPanel } from "./MegaMenu";
 import { MobileNav } from "./MobileNav";
+import { getLenis, smoothScrollTo } from "../hooks/useSmoothScroll";
+import { lockScroll } from "../lib/scrollLock";
+import { ConfirmDialog } from "./Sheet";
 
 /** Grace period so a diagonal mouse path to the panel doesn't close it. */
 const CLOSE_DELAY = 140;
@@ -33,10 +36,13 @@ export function Navbar() {
 
   const { totalQty, open: openCart } = useCart();
   const { account, logout } = useAuth();
+  const [confirmLogout, setConfirmLogout] = useState(false);
   const { view, navigate } = useRouter();
 
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
   const shellRef = useRef<HTMLDivElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const drawerWasOpen = useRef(false);
   const brandRef = useRef<HTMLAnchorElement | null>(null);
   const coverRef = useRef<HTMLDivElement | null>(null);
   const triggerRefs = useRef<Partial<Record<NavId, HTMLButtonElement | null>>>({});
@@ -160,9 +166,16 @@ export function Navbar() {
   }, []);
 
   /* ---- body scroll lock for the mobile drawer ---------------------------- */
+  /* The shared counted lock (lib/scrollLock): stops Lenis, locks the root and
+     blocks iOS rubber-banding. Focus goes back to the menu button on close. */
   useEffect(() => {
-    document.body.classList.toggle("scroll-lock", drawerOpen);
-    return () => document.body.classList.remove("scroll-lock");
+    if (!drawerOpen) {
+      if (drawerWasOpen.current) toggleRef.current?.focus({ preventScroll: true });
+      drawerWasOpen.current = false;
+      return;
+    }
+    drawerWasOpen.current = true;
+    return lockScroll();
   }, [drawerOpen]);
 
   /* ---- account dropdown: outside click ----------------------------------- */
@@ -212,17 +225,38 @@ export function Navbar() {
         return;
       }
 
+      /* Lenis owns the scroll, so a native scrollIntoView is overridden on
+         its next tick — go through Lenis instead. Two things can still be
+         missing on the first try: Lenis is stopped while the drawer is open
+         (restarted by the effect above once it closes), and after a jump
+         back to home the bands mount a frame or two late. So retry briefly
+         until both are ready. */
+      const started = performance.now();
       const scrollToTarget = () => {
-        if (href === "#home") {
-          window.scrollTo({ top: 0, behavior: "smooth" });
+        const lenis = getLenis();
+        if (lenis?.isStopped && performance.now() - started < 1000) {
+          window.setTimeout(scrollToTarget, 50);
           return;
         }
-        const el = document.querySelector(href);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (href === "#home") {
+          if (lenis) lenis.scrollTo(0, { duration: 1.2 });
+          else window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        let el = document.querySelector<HTMLElement>(href);
+        if (!el && performance.now() - started < 1000) {
+          window.setTimeout(scrollToTarget, 50);
+          return;
+        }
+        /* A band hidden at this width (Contact is display:none on phones)
+           has nothing to scroll to; the footer carries the same contact
+           details, so land there instead of doing nothing. */
+        if (el && el.offsetParent === null) el = document.querySelector<HTMLElement>(".footer");
+        if (el) smoothScrollTo(el);
       };
 
       if (view.name === "home") {
-        scrollToTarget();
+        window.setTimeout(scrollToTarget, 0);
       } else {
         navigate({ name: "home" });
         window.setTimeout(scrollToTarget, 120);
@@ -455,8 +489,7 @@ export function Navbar() {
                       className="nav__account-menu-danger"
                       onClick={() => {
                         setAccountMenuOpen(false);
-                        logout();
-                        navigate({ name: "home" });
+                        setConfirmLogout(true);
                       }}
                     >
                       Logout
@@ -485,7 +518,9 @@ export function Navbar() {
                   <circle cx="17.5" cy="20.25" r="1.25" fill="currentColor" />
                 </svg>
                 {totalQty > 0 && (
-                  <span className="nav__cart-badge" aria-hidden>
+                  /* Keyed on the count so it remounts — and replays its pop —
+                     each time something is added. */
+                  <span className="nav__cart-badge" aria-hidden key={totalQty}>
                     {totalQty}
                   </span>
                 )}
@@ -498,10 +533,11 @@ export function Navbar() {
 
               <button
                 className="nav__toggle"
-                aria-label="Open menu"
+                aria-label={drawerOpen ? "Close menu" : "Open menu"}
                 aria-expanded={drawerOpen}
                 aria-controls="mobile-nav"
-                onClick={() => setDrawerOpen(true)}
+                onClick={() => setDrawerOpen((o) => !o)}
+                ref={toggleRef}
                 data-cursor
                 type="button"
               >
@@ -531,6 +567,20 @@ export function Navbar() {
           onNavigate={go}
         />
       </div>
+
+      <ConfirmDialog
+        open={confirmLogout}
+        title="Sign out?"
+        message="You will need to sign in again to see your orders and saved details. Your cart stays on this device."
+        confirmLabel="Sign out"
+        danger
+        onCancel={() => setConfirmLogout(false)}
+        onConfirm={() => {
+          setConfirmLogout(false);
+          logout();
+          navigate({ name: "home" });
+        }}
+      />
 
     </>
   );

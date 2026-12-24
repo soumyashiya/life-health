@@ -8,6 +8,7 @@ import {
   type ResearchVisualKey,
 } from "../data/research";
 import { useCart } from "../hooks/useCart";
+import { Sheet } from "./Sheet";
 
 const formatUsd = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -52,6 +53,11 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
   const [addedId, setAddedId] = useState<string | null>(null);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortId>("featured");
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [quickId, setQuickId] = useState<string | null>(null);
+  /* Kept after close so the sheet still has content during its exit slide. */
+  const [quickLast, setQuickLast] = useState<string | null>(null);
+  const [quickQty, setQuickQty] = useState(1);
 
   const area = research ? getResearchArea(research) : undefined;
 
@@ -83,6 +89,25 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
   }, [area, query, sort]);
 
   const filtered = Boolean(area) || query.trim().length > 0;
+
+  const openQuick = (id: string) => {
+    setQuickId(id);
+    setQuickLast(id);
+    setQuickQty(1);
+  };
+  const quick = projects.find((p) => p.id === quickLast) ?? null;
+  const quickLab = quick && "labAnalysis" in quick ? quick.labAnalysis : undefined;
+
+  /* Adds, then hands over to the cart drawer once the sheet has slid away —
+     two overlays animating at once read as a glitch. */
+  const addFromQuick = () => {
+    if (!quick) return;
+    addItem(quick.id, quickQty);
+    setQuickId(null);
+    window.setTimeout(openCart, 320);
+  };
+
+  const activeFilters = (area ? 1 : 0) + (sort !== "featured" ? 1 : 0);
 
   const handleQuickAdd = (id: string) => {
     addItem(id, 1);
@@ -185,6 +210,23 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
                 <path d="M7 10l5 5 5-5" />
               </svg>
             </div>
+
+            {/* Phones only: the sort select and category chips fold into one
+                bottom sheet. Above 767 this button is hidden. */}
+            <button
+              type="button"
+              className="shop-page__filter-btn"
+              onClick={() => setFiltersOpen(true)}
+              aria-haspopup="dialog"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+                <circle cx="16" cy="7" r="2" />
+                <circle cx="10" cy="17" r="2" />
+              </svg>
+              Filter
+              {activeFilters > 0 && <span className="shop-page__filter-count">{activeFilters}</span>}
+            </button>
           </div>
         </div>
 
@@ -238,6 +280,19 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
                     <img src={p.image} alt={p.title} loading="lazy" decoding="async" />
                     {hasLab && <span className="shop-card__badge">Lab verified</span>}
                   </a>
+                  <button
+                    type="button"
+                    className="shop-card__quick"
+                    onClick={() => openQuick(p.id)}
+                    aria-label={`Quick view ${p.title}`}
+                    aria-haspopup="dialog"
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+                      <path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" />
+                      <circle cx="12" cy="12" r="2.8" />
+                    </svg>
+                    <span className="shop-card__quick-label">Quick view</span>
+                  </button>
                   <div className="shop-card__body">
                     <span className="mono shop-card__sector">{p.sector}</span>
                     <a href={`#/product/${p.id}`} className="shop-card__name" data-cursor>
@@ -248,12 +303,21 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
                       <span className="shop-card__price">{formatUsd(p.price)}</span>
                       <button
                         type="button"
-                        className="shop-card__add"
+                        className={addedId === p.id ? "shop-card__add is-added" : "shop-card__add"}
                         onClick={() => handleQuickAdd(p.id)}
-                        aria-label={`Add ${p.title} to cart`}
+                        aria-label={addedId === p.id ? `${p.title} added to cart` : `Add ${p.title} to cart`}
                         data-cursor
                       >
-                        {addedId === p.id ? "Added" : "Add to cart"}
+                        {/* "to cart" is dropped on phones, where the button
+                            shares a row with the price; the aria-label
+                            carries the full name either way. */}
+                        {addedId === p.id ? (
+                          "Added"
+                        ) : (
+                          <>
+                            Add<span className="shop-card__add-rest"> to cart</span>
+                          </>
+                        )}
                       </button>
                     </div>
                   </div>
@@ -262,6 +326,122 @@ export function ShopPage({ research }: { research?: ResearchVisualKey } = {}) {
             })}
           </div>
         )}
+
+        <Sheet
+          open={filtersOpen}
+          onClose={() => setFiltersOpen(false)}
+          title="Filter & sort"
+          className="filters"
+          footer={
+            <>
+              <a
+                className="sheet__btn sheet__btn--ghost"
+                href="#/shop"
+                onClick={() => {
+                  setSort("featured");
+                  setQuery("");
+                }}
+              >
+                Reset
+              </a>
+              <button type="button" className="sheet__btn sheet__btn--primary" onClick={() => setFiltersOpen(false)}>
+                Show {results.length} product{results.length === 1 ? "" : "s"}
+              </button>
+            </>
+          }
+        >
+          <fieldset className="filters__group">
+            <legend className="filters__legend mono">Category</legend>
+            {/* Real links, as the chips are — the category stays in the route. */}
+            <a className={clsx("filters__option", !area && "is-active")} href="#/shop" aria-current={!area ? "page" : undefined}>
+              All products
+              <span className="filters__tick" aria-hidden />
+            </a>
+            {researchAreas.map((a) => (
+              <a
+                key={a.id}
+                className={clsx("filters__option", area?.id === a.id && "is-active")}
+                href={`#/shop?research=${a.id}`}
+                aria-current={area?.id === a.id ? "page" : undefined}
+              >
+                {a.name.replace(/\s+research$/i, "")}
+                <span className="filters__meta mono">{a.productIds.length}</span>
+                <span className="filters__tick" aria-hidden />
+              </a>
+            ))}
+          </fieldset>
+          <fieldset className="filters__group">
+            <legend className="filters__legend mono">Sort by</legend>
+            {SORTS.map((o) => (
+              <label key={o.id} className={clsx("filters__option", sort === o.id && "is-active")}>
+                <input
+                  type="radio"
+                  name="shop-sort-sheet"
+                  className="sr-only"
+                  checked={sort === o.id}
+                  onChange={() => setSort(o.id)}
+                />
+                {o.label}
+                <span className="filters__tick" aria-hidden />
+              </label>
+            ))}
+          </fieldset>
+        </Sheet>
+
+        <Sheet
+          open={quickId !== null}
+          onClose={() => setQuickId(null)}
+          title={quick?.title ?? "Product"}
+          hideTitle
+          className="quick"
+          footer={
+            quick && (
+              <>
+                <div className="quick__qty" role="group" aria-label="Quantity">
+                  <button type="button" onClick={() => setQuickQty((q) => Math.max(1, q - 1))} disabled={quickQty <= 1} aria-label="Decrease quantity">
+                    −
+                  </button>
+                  <span aria-live="polite">{quickQty}</span>
+                  <button type="button" onClick={() => setQuickQty((q) => q + 1)} aria-label="Increase quantity">
+                    +
+                  </button>
+                </div>
+                <button type="button" className="sheet__btn sheet__btn--primary quick__add" onClick={addFromQuick}>
+                  Add to cart · {formatUsd(quick.price * quickQty)}
+                </button>
+              </>
+            )
+          }
+        >
+          {quick && (
+            <div className="quick__body">
+              <div className="quick__media">
+                <img src={quick.image} alt={quick.title} decoding="async" />
+                {quickLab?.purity && <span className="quick__purity">{quickLab.purity} purity</span>}
+              </div>
+              <div className="quick__info">
+                <span className="mono quick__sector">{quick.sector}</span>
+                <p className="quick__name" aria-hidden>
+                  {quick.title}
+                </p>
+                <p className="quick__price">{formatUsd(quick.price)}</p>
+                <p className="quick__summary">{quick.summary}</p>
+                <dl className="quick__specs">
+                  {quick.specs.slice(0, 4).map((sp) => (
+                    <div key={sp.label}>
+                      <dt>{sp.label}</dt>
+                      <dd>{sp.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="quick__note">{quick.safetyProtocol}</p>
+                <a className="quick__more" href={`#/product/${quick.id}`} onClick={() => setQuickId(null)}>
+                  View full details and lab report
+                </a>
+              </div>
+            </div>
+          )}
+        </Sheet>
 
         <p className="compliance-note shop-page__disclaimer">
           All products are supplied strictly for laboratory research and educational

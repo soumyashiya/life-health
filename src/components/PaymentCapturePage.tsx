@@ -379,7 +379,7 @@ export function PaymentCapturePage({ token }: { token: string }) {
                 <button
                   type="button"
                   onClick={() => void applyPromo()}
-                  disabled={promoLoading}
+                  disabled={promoLoading} aria-busy={promoLoading}
                 >
                   {promoLoading ? "…" : "Apply"}
                 </button>
@@ -471,7 +471,7 @@ export function PaymentCapturePage({ token }: { token: string }) {
             type="button"
             className="btn btn--primary paycap__submit"
             onClick={() => void uploadScreenshot()}
-            disabled={!file || uploadStatus === "uploading"}
+            disabled={!file || uploadStatus === "uploading"} aria-busy={uploadStatus === "uploading"}
             data-cursor
           >
             {uploadStatus === "uploading" ? (

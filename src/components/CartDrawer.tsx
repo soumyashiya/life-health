@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useRef } from "react";
 import clsx from "clsx";
 import { projects } from "../data/site";
 import { useCart } from "../hooks/useCart";
 import { useRouter } from "../hooks/useRouter";
+import { useOverlay } from "../hooks/useOverlay";
+import { useToast } from "../hooks/useToast";
 
 const formatUsd = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -12,16 +14,21 @@ const formatUsd = (n: number) =>
   }).format(n);
 
 export function CartDrawer() {
-  const { items, isOpen, close, setQty, remove, subtotal } = useCart();
+  const { items, isOpen, close, setQty, remove, addItem, subtotal } = useCart();
   const { navigate } = useRouter();
+  const toast = useToast();
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") close();
-    };
-    if (isOpen) window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen, close]);
+  /* Scroll lock, Escape, focus trap and focus return — the drawer used to
+     handle Escape only, so the page scrolled under it and Tab walked out
+     into the page behind. */
+  useOverlay(isOpen, close, panelRef, { initialFocus: closeRef });
+
+  const removeLine = (id: string, qty: number, title: string) => {
+    remove(id);
+    toast({ message: `${title} removed`, action: { label: "Undo", onClick: () => addItem(id, qty) } });
+  };
 
   const lines = items
     .map((line) => {
@@ -45,6 +52,8 @@ export function CartDrawer() {
     <div
       className={clsx("cart", isOpen && "is-open")}
       aria-hidden={!isOpen}
+      inert={!isOpen}
+      data-lenis-prevent
     >
       <button
         type="button"
@@ -54,7 +63,9 @@ export function CartDrawer() {
         tabIndex={isOpen ? 0 : -1}
       />
       <aside
+        ref={panelRef}
         className="cart__panel"
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-label="Shopping cart"
@@ -68,6 +79,7 @@ export function CartDrawer() {
           </div>
           <button
             type="button"
+            ref={closeRef}
             className="cart__close"
             onClick={close}
             aria-label="Close"
@@ -150,7 +162,7 @@ export function CartDrawer() {
                   <button
                     type="button"
                     className="cart__remove"
-                    onClick={() => remove(product.id)}
+                    onClick={() => removeLine(product.id, line.qty, product.title)}
                     aria-label={`Remove ${product.title}`}
                   >
                     ×

@@ -1,6 +1,7 @@
 import { projects } from "../data/site";
 import { useCart } from "../hooks/useCart";
 import { useRouter } from "../hooks/useRouter";
+import { useToast } from "../hooks/useToast";
 
 const formatUsd = (n: number) =>
   new Intl.NumberFormat("en-US", {
@@ -10,7 +11,8 @@ const formatUsd = (n: number) =>
   }).format(n);
 
 export function CartPage() {
-  const { items, setQty, remove, subtotal } = useCart();
+  const { items, setQty, remove, addItem, subtotal } = useCart();
+  const toast = useToast();
   const { navigate } = useRouter();
 
   const lines = items
@@ -117,7 +119,13 @@ export function CartPage() {
                     <button
                       type="button"
                       className="cart-line__remove"
-                      onClick={() => remove(product.id)}
+                      onClick={() => {
+                        remove(product.id);
+                        toast({
+                          message: `${product.title} removed`,
+                          action: { label: "Undo", onClick: () => addItem(product.id, line.qty) },
+                        });
+                      }}
                     >
                       Remove
                     </button>
